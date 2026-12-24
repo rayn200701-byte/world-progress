@@ -2,7 +2,7 @@
 {
 const NAV = [['home','地球','旋轉、點擊，走進任何一個領域'],['overview','總覽','所有主題走到哪個階段'],['domains','領域','20 個領域與全部主題'],['cross','關聯','影響追蹤、關聯證據與融合'],['future','文明進程','過去、現在與三段可能的未來'],['unknown','未知問題','人類還不知道什麼'],['research','研究','論文、已知與未解問題'],['radar','雷達','44 個訊號、趨勢與情境'],['global','全球','七個地區的相對位置'],['culture','文化','娛樂、遊戲、音樂與創作'],['business','機會','依你的權重排序'],['brief','週報','每週未來報告'],['watch','我的探索','收藏、比較、路線、筆記與備份'],['data','資料','來源、品質檢查與判斷標準']], MAIN = 9;
 /* 每一頁需要的大型資料，進到那一頁才載入 */
-const NEED = { overview:['map'], global:['map','proof'], domains:[], business:['proof'], culture:['proof'], t:['proof','measure','unknown','future','frontier','live'], d:['proof','measure','unknown','frontier'], future:['proof','future'], unknown:['proof','unknown'], watch:['proof','measure','frontier'], research:['proof','frontier'], cross:['proof','frontier'], data:['proof','measure','unknown','future','frontier','baseline','live','map'] };
+const NEED = { overview:['map'], global:['map','proof'], domains:[], business:['proof'], culture:['proof'], t:['proof','measure','unknown','future','frontier','depth','live'], d:['proof','measure','unknown','frontier','depth'], future:['proof','future'], unknown:['proof','unknown'], watch:['proof','measure','frontier','depth'], research:['proof','frontier','depth'], cross:['proof','frontier','depth'], data:['proof','measure','unknown','future','frontier','baseline','depth','live','map'] };
 const root = document.documentElement;
 const ROUTE = { d:'domains', t:'domains', s:'radar', f:'cross', x:'cross', o:'business', r:'research', q:'research', e:'future', u:'unknown' };
 let last = '', then = '', here = 'home';

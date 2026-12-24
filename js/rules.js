@@ -2,8 +2,10 @@
 const Rules = (() => {
   const okId = /^[a-z][a-z0-9]*$/i, STRONG = ['ma','rep','pf'], OFFICIAL = ['統計或報告原文'], COURT = ['thaler'];
   /* 一筆來源實際能算什麼。沒讀到內容的「直接支持」最多只算間接 */
+  /* 期刊表達關切或撤稿的論文，不能當直接證據，也不計入研究品質 */
+  const flagged = (W, id) => ['concern','retraction'].includes(W.notices?.[id]?.[0]);
   const pair = (W, [s, rel]) => {
-    const p = s.startsWith('r:'), m = p ? W.refMeta[s.slice(2)] : W.srcMeta[s], read = m ? (p ? m[1] : m[1] >= 2 ? 2 : 0) : 0;
+    const p = s.startsWith('r:'), m = p ? W.refMeta[s.slice(2)] : W.srcMeta[s], read = p && flagged(W, s.slice(2)) ? 0 : m ? (p ? m[1] : m[1] >= 2 ? 2 : 0) : 0;
     return { rel: rel === 'D' && !read ? 'I' : rel, read, strong: read === 2 && !!m && (p ? STRONG.includes(m[0]) : OFFICIAL.includes(m[0]) || COURT.includes(s)) };
   };
   /* 關聯的證據等級與可信度。引用幾篇不影響結果；要看有沒有直接支持、方法是否能整合多項研究、來源是否互相獨立 */
@@ -22,11 +24,11 @@ const Rules = (() => {
   /* 第二個資料庫（PubMed）的熱度，只有生醫主題有 */
   const heat2 = (W, id) => { const p = W.frontier.topics[id]?.[2]?.pm, a = W.frontier.pmAll; return p && p[0] ? p[1]/p[0]*a[0]/a[1] : null; };
   /* 一個主題的研究證據。逐項列出，不合成分數；代表論文少於 3 篇時 level 為 few，畫面必須顯示「資料不足」 */
-  const REVIEW = ['ma','sr','rv'], OTHER = ['fw','db'];
+  const REVIEW = ['ma','sr','rv'], OTHER = ['fw','db','cm'];
   const evidence = (W, id) => {
-    const l = (W.refsOf[id] || []).map(r => [r, W.refMeta[r]]).filter(x => x[1]), n = l.length, ty = x => x[1][0], tier = n ? Math.max(...l.map(x => W.designs[ty(x)][1])) : -1, dist = {}; l.forEach(x => dist[ty(x)] = (dist[ty(x)] || 0)+1);
+    const l = (W.refsOf[id] || []).map(r => [r, W.refMeta[r]]).filter(x => x[1]), ty = x => x[1][0], bad = l.filter(x => flagged(W, x[0])), core = l.filter(x => ty(x) !== 'cm' && !flagged(W, x[0])), n = core.length, tier = n ? Math.max(...core.map(x => W.designs[ty(x)][1])) : -1, dist = {}; l.forEach(x => dist[ty(x)] = (dist[ty(x)] || 0)+1);
     const f = W.frontier.topics[id]?.[2] || null, st = W.status[id] || [], ids = l.map(x => x[0]), same = W.sameTeam.filter(p => ids.includes(p[0]) && ids.includes(p[1])), firms = ids.filter(r => W.refTeam[r]?.[1]).map(r => [r, W.refTeam[r]]), old = n && l.every(x => +String(W.refs[x[0]][4]).slice(0, 4) < +W.checked.slice(0, 4)-10);
-    const o = { list:l, n, level:!n ? 'none' : n < 3 ? 'few' : 'ok', tier, top:l.filter(x => W.designs[ty(x)][1] === tier).length, dist, orig:l.filter(x => !REVIEW.includes(ty(x)) && !OTHER.includes(ty(x))).length, rev:l.filter(x => REVIEW.includes(ty(x))).length, synth:l.filter(x => ['ma','sr'].includes(ty(x))).length, pool:f, proof:st[0], same, firms, limits:[] }, L = o.limits;
+    const o = { list:l, n, level:!n ? 'none' : n < 3 ? 'few' : 'ok', tier, all:l.length, bad, lead:W.topAuthor?.[id] || null, top:core.filter(x => W.designs[ty(x)][1] === tier).length, dist, orig:core.filter(x => !REVIEW.includes(ty(x)) && !OTHER.includes(ty(x))).length, rev:core.filter(x => REVIEW.includes(ty(x))).length, comm:l.filter(x => ty(x) === 'cm').length, synth:core.filter(x => ['ma','sr'].includes(ty(x))).length, pool:f, proof:st[0], same, firms, limits:[] }, L = o.limits;
     if (!n) L.push('本站還沒有代表論文'); else if (n < 3) L.push(`只有 ${n} 篇代表論文，看不出整個主題的研究品質`);
     if (st[0] === 'P') L.push('還沒有其他團隊重複做出來'); if (st[0] === 'M') L.push('不同研究的結果不一致'); if (st[0] === 'N') L.push('還沒有可以檢驗的證據');
     if (n && !o.orig) L.push('代表論文都是綜述或概念說明，沒有原始研究');
@@ -34,6 +36,7 @@ const Rules = (() => {
     if (dist.cs) L.push('有代表論文只包含個案或極少數樣本'); if (dist.tr) L.push('臨床試驗沒有隨機分組，不能排除其他原因');
     if (same.length) L.push(`${same.length === 1 ? '有兩篇' : '有幾篇'}代表論文的作者重疊，不能當成互相獨立的證據`);
     if (firms.length) L.push(`${firms.length} 篇代表論文有企業作者（${[...new Set(firms.flatMap(x => x[1][2].split('、')))].slice(0, 3).join('、')}）`);
+    bad.forEach(x => L.push(`${W.refs[x[0]][1]} 的論文已被期刊表達關切，不計入研究品質`)); if (o.lead && o.lead[1] >= 3 && o.lead[1]/o.lead[2] >= .4) L.push(`${o.lead[2]} 篇代表論文中有 ${o.lead[1]} 篇出自同一位作者（${o.lead[0]}），獨立驗證沒有看起來那麼多`);
     if (l.some(x => x[1][1] === 0)) L.push('有代表論文沒有取得摘要'); if (old) L.push('代表論文都超過十年，不一定反映現況');
     return o;
   };
@@ -62,11 +65,25 @@ const Rules = (() => {
     add('主題', '指標掛到不存在的主題', 'error', Object.keys(W.marks).length+Object.keys(W.status).length, [...Object.keys(W.marks), ...Object.keys(W.status), ...Object.keys(W.refsOf), ...Object.keys(W.frontier.topics)].filter(i => !TT[i]).map(i => [i]), '');
     add('主題', '狀態互相矛盾', 'warn', W.tech.length, W.tech.filter(t => { const s = W.status[t.id]; if (!s) return false; const st = t.stage; return t.kind !== 'R' && ((st >= 5 && s[1] !== 'k' && s[1] < 3) || (st <= 2 && s[1] !== 'k' && s[1] >= 3)) || (s[0] === 'N' && s[1] !== 'k' && s[1] >= 3); }).map(t => [`${t.name}：第 ${t.stage} 階段，${W.uses[W.status[t.id][1]][0]}`, 't-'+t.id]), '例如標為高階段，應用狀態卻還在試用');
     add('主題', '可信度高但證據不足', 'warn', W.tech.length, W.tech.filter(t => t.conf === '高' && ['P','N'].includes(W.status[t.id]?.[0])).map(t => [`${t.name}：${W.proofs[W.status[t.id][0]][0]}`, 't-'+t.id]), '舊的可信度是指「資料正確」，不是「技術已證實」，兩者不同時列出');
-    add('主題', '代表論文少於三篇', 'info', W.tech.length, W.tech.filter(t => { const n = (W.refsOf[t.id] || []).length; return n > 0 && n < 3; }).map(t => [`${t.name}：${W.refsOf[t.id].length} 篇`, 't-'+t.id]), '研究品質顯示「資料不足」，不推估整個主題');
+    add('主題', '代表論文少於三篇', 'info', W.tech.length, W.tech.filter(t => { const n = evidence(W, t.id).n; return n > 0 && n < 3; }).map(t => [`${t.name}：${evidence(W, t.id).n} 篇`, 't-'+t.id]), '研究品質顯示「資料不足」，不推估整個主題');
     add('主題', '代表論文的作者重疊', 'info', W.sameTeam.length, W.sameTeam.map(p => { const t = Object.keys(W.refsOf).find(i => W.refsOf[i].includes(p[0]) && W.refsOf[i].includes(p[1])); return [`${tn(t)}：${W.refs[p[0]][1]} 與 ${W.refs[p[1]][1]}，共同作者 ${p[2]} 人`, 't-'+t]; }), '不能當成互相獨立的證據');
     add('主題', '沒有代表論文', 'info', W.tech.length, W.tech.filter(t => !(W.refsOf[t.id] || []).length).map(t => [t.name, 't-'+t.id]), '多半是產業型主題');
     const deg = {}; L.forEach(l => [l.a, l.b].forEach(i => deg[i] = (deg[i] || 0)+1));
     add('主題', '沒有任何關聯', 'warn', W.tech.length, W.tech.filter(t => !deg[t.id]).map(t => [t.name, 't-'+t.id]), '');
+    /* 知識深度 */
+    const PN = W.paperNotes, PL = W.paperLinks, DP = Object.entries(W.depth), yr = k => String(W.refs[k]?.[4] || ''), RT = W.routes;
+    add('知識深度', '論文說明不完整', 'error', Object.keys(PN).length, Object.entries(PN).filter(([k, n]) => !W.refs[k] || !W.roles[n.role] || !['a','e','o'].includes(n.by) || !['full','abs','none'].includes(n.read) || ['m','f','c','l'].some(x => !n[x])).map(([k]) => [W.refs[k]?.[0] || k]), '每篇都要有角色、方法、發現、貢獻、限制與讀取程度');
+    add('知識深度', '代表論文缺少說明', 'error', DP.length, DP.flatMap(([t]) => (W.refsOf[t] || []).filter(r => !PN[r]).map(r => [`${tn(t)}：${W.refs[r]?.[0] || r}`, 't-'+t])), '有發展脈絡的主題，每篇代表論文都要說明');
+    add('知識深度', '讀取程度和登錄不符', 'error', Object.keys(PN).length, Object.entries(PN).filter(([k, n]) => { const r = W.refMeta[k]?.[1]; return (n.read === 'full' && !n.src) || (n.read === 'none') !== (r === 0) || (n.read !== 'none' && !r); }).map(([k, n]) => [`${W.refs[k]?.[0] || k}：標為 ${n.read}`]), '說讀過全文就要寫明全文出處；沒讀到摘要的不能標成讀過');
+    add('知識深度', '論文關係不成立', 'error', PL.length, PL.filter(([a, b, k, w, e]) => !W.refs[a] || !W.refs[b] || a === b || !W.paperRel[k] || !w || !['T','E'].includes(e) || yr(a).slice(0, 4) > yr(b).slice(0, 4)).map(([a, b]) => [`${a} → ${b}`]), '兩篇都要存在，而且後者不能比前者早');
+    add('知識深度', '論文關係重複', 'error', PL.length, dup(PL.map(x => x[0]+'>'+x[1])).map(x => [x]), '');
+    add('知識深度', '脈絡引用了不存在的論文', 'error', DP.length, DP.flatMap(([t, d]) => [...d.threads.flatMap(x => x.refs), ...d.views.flatMap(v => v.sides.flatMap(x => x[1])), ...d.open.flatMap(o => o[2]), ...d.apply.flatMap(x => x[3])].filter(r => !W.refs[r]).map(r => [`${tn(t)}：${r}`, 't-'+t])), '');
+    add('知識深度', '觀點比較只有一方', 'error', DP.reduce((a, [, d]) => a+d.views.length, 0), DP.flatMap(([t, d]) => d.views.filter(v => v.sides.length < 2 || !v.now).map(v => [`${tn(t)}：${v.q}`, 't-'+t])), '至少要有兩種立場，並寫出目前的狀態');
+    add('知識深度', '跨領域步驟沒有標明依據', 'error', RT.reduce((a, r) => a+r.steps.length-1, 0), [...RT.flatMap(r => r.steps.slice(1).filter(s => !TT[s[1]] || !['D','I','X'].includes(s[2]) || !s[3] || (s[2] !== 'X' && !s[4]?.length) || (s[4] || []).some(x => !W.refs[x])).map(s => [`${r.n}：${s[0]}`])), ...DP.flatMap(([t, d]) => d.apply.filter(x => !TT[x[0]] || !['D','I','X'].includes(x[2]) || (x[2] !== 'X') !== !!x[3].length).map(x => [`${tn(t)} → ${tn(x[0])}`, 't-'+t]))], '直接與間接證據要附論文，編輯推論不能附論文充數');
+    add('知識深度', '被期刊表達關切的論文當成證據', 'error', Object.keys(W.notices).length, L.filter(l => l.base === 'D' && (W.support[l.id] || []).some(s => s[1] === 'D' && s[0].startsWith('r:') && flagged(W, s[0].slice(2)))).map(l => [ln(l), 'x-'+l.a]), '表達關切或撤稿的論文不能支持任何關聯');
+    add('知識深度', '論文有期刊的正式聲明', 'info', Object.keys(W.refs).length, Object.entries(W.notices).map(([k, n]) => [`${W.refs[k]?.[1] || k}：${W.noticeKinds[n[0]]}，${n[1]}`]), '更正多半不影響結論；表達關切代表期刊正在處理問題');
+    add('知識深度', '代表論文集中在同一位作者', 'info', Object.keys(W.topAuthor).length, Object.entries(W.topAuthor).filter(([, x]) => x[1] >= 3 && x[1]/x[2] >= .4).map(([t, x]) => [`${tn(t)}：${x[0]} 占 ${x[2]} 篇中的 ${x[1]} 篇`, 't-'+t]), '多篇論文互相支持，不等於多個團隊互相支持');
+    add('知識深度', '有代表論文，但還沒有發展脈絡', 'info', W.tech.length, W.tech.filter(t => (W.refsOf[t.id] || []).length > 2 && !W.depth[t.id]).map(t => [t.name, 't-'+t.id]), '');
     /* 3 來源與論文 */
     const holders = [['主題', W.tech, 't'], ['訊號', W.signals, 's'], ['近期研究', W.papers, 'r'], ['未解問題', W.problems, 'q'], ['機會', W.opps, 'o'], ['融合', W.fusions, 'f'], ['趨勢', W.trends, '']], refUse = [...holders.flatMap(([n, l, p]) => l.map(x => [n, x.name || x.id, x.src, p && p+'-'+x.id])), ...W.domains.flatMap(d => d.breaks.map(b => ['領域突破', d.name, b[1], 'd-'+d.id])), ...L.flatMap(l => l.srcs.map(s => ['關聯', ln(l), s, 'x-'+l.a])), ...W.futures.flatMap(f => f.src.map(s => ['未來情境', f.name, s, 'e-'+f.id])), ...Object.entries(W.unknown).flatMap(([d, u]) => u.src.map(s => ['未知問題', DD[d]?.name || d, s, 'u-'+d])), ...Object.entries(W.srcMore).flatMap(([t, l]) => l.map(s => ['主題補充', tn(t), s, 't-'+t])), ...Object.entries(W.refsOf).flatMap(([t, l]) => l.map(s => ['代表論文', tn(t), 'r:'+s, 't-'+t]))];
     add('來源', '引用了不存在的來源或論文', 'error', refUse.length, refUse.filter(x => !src(x[2])).map(x => [`${x[0]}「${x[1]}」引用 ${x[2]}`, x[3]]), '所有引用都要找得到對應的登錄');
@@ -118,6 +135,6 @@ const Rules = (() => {
     add('研究趨勢', '不適合用論文數衡量', 'info', W.tech.length, W.tech.filter(t => !W.frontier.topics[t.id] && W.frontier.skip[t.id]).map(t => [`${t.name}：${W.frontier.skip[t.id]}`, 't-'+t.id]), '');
     return out;
   };
-  return { pair, judge, heat, heat2, evidence, stale, months, audit };
+  return { pair, flagged, judge, heat, heat2, evidence, stale, months, audit };
 })();
 if (typeof globalThis !== 'undefined') globalThis.Rules = Rules;

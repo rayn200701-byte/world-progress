@@ -1,4 +1,4 @@
-/* 關聯複核（2026-12-24）：172 條逐條回答三件事。來源的支持程度在 status.js，這裡記錄關係本身的性質。
+/* 關聯複核（2026-12-24）：原本 172 條逐條回答三件事。來源的支持程度在 status.js，這裡記錄關係本身的性質。
    natures  關係的性質：因果、採用、間接、相關、比較，或無法判定
    states   發生了沒有。依引用的來源判斷，不用常識補
    linkReview 關聯 id: [性質, 狀態, 方向]；方向 0 和來源一致、1 來源也支持反方向、9 沒有來源可以確認
@@ -54,4 +54,9 @@ WP.supportFix = {
 166:[["r:lnprev", "", "D", "複核時補上"]],
 170:[["r:stanchev", "", "D", "複核時補上"]]
 };
+/* 知識深度擴充 */
+WP.linkReview.push(['U',2,0], ['U',2,0], ['U',1,0], ['U',2,0], ['U',1,0], ['U',2,0]);
+WP.srcAdd[55] = 'r:termite'; WP.supportFix[55].push(['r:termite','','D','補上仿白蟻的機器人研究']);
+/* 主題狀態的更動：[原本的證據狀態, 原本的理由, 更動原因, 日期] */
+WP.statusFix = { insect:['P','展翅機制來自單一團隊的一項研究','原本只看一篇論文。補上飛行器、摺翅、附著、視覺四條研究線後，已有多個互不重疊的團隊以實驗支持，但獨立重複仍不完整','2026-12-24'] };
 WP.links.forEach(l => { const f = WP.linkFix[l.id]; if (f) for (const k in f) { l[k+'0'] = l[k]; l[k] = f[k][0]; } [l.nat, l.st, l.dir] = WP.linkReview[l.id]; if (WP.srcAdd[l.id]) l.srcs.push(WP.srcAdd[l.id]); });

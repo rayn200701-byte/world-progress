@@ -210,6 +210,15 @@ WP.linkEv = {
   ['storage','hydrogen','都想解決電力儲存，優勢時長不同','cmp','中','r:hydrogen',1],
   ['solar','nuclear','爭取低碳電力的投資，成本走勢相反','cmp','中','r:way',1]
 ].forEach(([a, b, why, t, c, s, two]) => { const id = WP.links.length; WP.links.push({ id, a, b, why, ev:t === 'pot' ? (c === '低' ? 'D' : 'C') : 'A', two:!!two }); WP.linkEv[id] = [t, c, s]; });
+/* 知識深度擴充時新增的關聯（編號接在 171 之後，原本 172 條不變） */
+[
+  ['insect','robocontrol','昆蟲的視覺導航方法用在微型無人機','app','中','r:decroon,r:antroute'],
+  ['locomotion','flapping','拍翅的原理與控制方式用來設計微型飛行器','sci','中','r:wood,r:karasek'],
+  ['flapping','locomotion','機器人反過來檢驗動物飛行的假說','sci','中','r:karasek'],
+  ['entomology','biomaterial','昆蟲的腳毛與鞘翅成為附著與接合材料的範本','sci','中','r:gorbtape,r:elytra'],
+  ['entomology','psych','完整的昆蟲大腦線路圖，用來研究神經如何控制行為','sci','中','r:flywire,r:bates'],
+  ['entomology','insect','昆蟲的眼睛與飛行行為變成感測器與控制器','sci','中','r:franceschini,r:curvace']
+].forEach(([a, b, why, t, c, s]) => { const id = WP.links.length; WP.links.push({ id, a, b, why, ev:'A', two:false }); WP.linkEv[id] = [t, c, s]; });
 WP.links.forEach(l => { const [type, conf, s] = WP.linkEv[l.id]; Object.assign(l, { type, conf, srcs:s ? s.split(',') : [] }); });
 /* 新增的代表路徑，接在原本 13 條之後，舊網址的編號不變 */
 WP.chains.push(
