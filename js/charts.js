@@ -8,16 +8,38 @@ const avg = id => { const l = ofDom(id); return l.reduce((a, t) => a + stageOf(t
 const ordered = () => WP.groups.flatMap(g => g[3]).map(dom);
 const SHORT = ['基礎', '實驗', '原型', '工程', '商業', '普及'], RSHORT = ['提問', '模型', '初證', '重現', '接受', '基礎'];
 
-/* 證據標記：實心＝已實現，半滿＝研究中，空心＝推論，橘色虛線＝未驗證 */
-function evShape(ev, x, y, r) {
-  if (ev === 'A') return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ink)"/>`;
-  if (ev === 'B') return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="var(--ink)"/>`;
-  if (ev === 'C') return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`;
-  return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="2.6 2"/>`;
+/* 證據分類。cls：A 已實驗驗證、B 已實際應用、C 研究或開發中、D 推測或預測；warn＝沒有足夠證據的假設 */
+const KNOW = ['science','ecology','humanities'];
+const clsOf = (ev, d, fix) => fix || (ev === 'A' ? KNOW.includes(d) ? 'A' : 'B' : ev === 'B' ? 'C' : 'D');
+const clsT = t => clsOf(t.ev, t.kind === 'R' ? 'science' : '', WP.clsFix.t[t.id]);
+function evShape(c, x, y, r, warn) {
+  if (c === 'B') return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ink)"/>`;
+  if (c === 'A') return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="var(--ink)"/>`;
+  if (c === 'C') return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="var(--ink)"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--${warn ? 'warn' : 'mute'})" stroke-width="1.8" stroke-dasharray="2.6 2"/>`;
 }
-const evIcon = ev => `<svg class="ic" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">${evShape(ev, 7, 7, 6)}</svg>`;
-const evTag = ev => `<span class="ev">${evIcon(ev)}${WP.evidence[ev][0]}</span>`;
-const evLeg = () => Object.keys(WP.evidence).map(k => `<span>${evIcon(k)}${WP.evidence[k][0]}</span>`).join('');
+const evIcon = (c, warn) => `<svg class="ic" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">${evShape(c, 7, 7, 6, warn)}</svg>`;
+const cTag = (c, old = '') => `<span class="ev" data-tip="${WP.classes[c][0]}|${c === 'D' && old ? (old === 'D' ? '沒有足夠證據的假設' : '依現有資料延伸的推論') : WP.classes[c][1]}">${evIcon(c, old === 'D')}${WP.classes[c][0]}</span>`;
+const evTag = (ev, d, fix) => cTag(clsOf(ev, d, fix), ev);
+const tTag = t => cTag(clsT(t), t.ev);
+/* 時間軸事件：已經發生的事不套用證據分類 */
+const whenCls = e => e[0] > 2026 ? 'D' : e[2] === 'A' ? 'B' : e[2] === 'B' ? 'C' : 'D';
+const whenTag = e => { const c = whenCls(e); return c === 'B' ? `<span class="ev">${evIcon('B')}已發生</span>` : cTag(c, e[2]); };
+const evLeg = () => Object.keys(WP.classes).map(k => `<span>${evIcon(k, k === 'D')}${WP.classes[k][0]}</span>`).join('');
+const whenLeg = () => `<span>${evIcon('B')}已發生</span><span>${evIcon('C')}研究或開發中</span><span>${evIcon('D')}推論</span><span>${evIcon('D', 1)}未驗證假設</span>`;
+
+/* 大型資料用到才載入。need(['proof']) 回傳 Promise；都載好了回傳 null */
+const LAZY = { proof:'refs', measure:'marks', unknown:'unknown', future:'futures', map:'map' }, waits = {};
+const need = l => { const m = l.filter(n => !WP[LAZY[n]]); return m.length ? Promise.all(m.map(n => waits[n] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `data/${n}.js`; s.onload = ok; s.onerror = () => { delete waits[n]; s.remove(); no(new Error(n)); }; document.head.append(s); }))) : null; };
+
+/* 20 個領域的圖示：同一套細線，形狀各自不同 */
+const GLYPH = {
+  science:'M12 3v18M3 12h18M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M5.6 5.6l12.8 12.8', ecology:'M12 21V10M12 14c-5 0-7-3-7-8c5 0 7 3 7 8ZM12 11c0-4 2-7 7-8c0 5-2 8-7 8', earth:'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M4 9c5 2 11 2 16 0M4 15c5-2 11-2 16 0', humanities:'M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1ZM20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1Z',
+  ai:'M12 5v4M12 15v4M5 12h4M15 12h4M9 9h6v6H9ZM5 5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M19 19m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0', robotics:'M5 20h7M8 20v-5l5-4M13 11l5-5M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 15m-1.8 0a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0', bio:'M7 3c0 6 10 6 10 12s0 6 0 6M17 3c0 6-10 6-10 12s0 6 0 6M8.5 6h7M8.5 18h7M10 12h4', bionic:'M12 6v13M12 9C8 3 3 4 3 8s5 5 9 4M12 9c4-6 9-5 9-1s-5 5-9 4M12 14c-3 0-6 2-5 5M12 14c3 0 6 2 5 5',
+  energy:'M13 3L6 13h5l-1 8l8-11h-5Z', space:'M12 3c4 4 4 9 2 13h-4c-2-4-2-9 2-13ZM10 14l-4 4M14 14l4 4M12 16v5', materials:'M12 3l8 4.5v9L12 21l-8-4.5v-9ZM12 12l8-4.5M12 12v9M12 12L4 7.5', mobility:'M4 15l2-6h12l2 6v3H4ZM7.5 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M16.5 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 14h16',
+  health:'M3 12h4l2-6l4 12l3-8l1.5 2H21', cities:'M4 21V9l5-3v15M9 21V4l7 3v14M16 11l4 2v8M3 21h18M12 10v1M12 14v1', education:'M2 9l10-5l10 5l-10 5ZM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6', society:'M8 8m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M17 9m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M2.5 20c0-8 11-8 11 0M15 14c4-1.5 7 1.5 7 5',
+  finance:'M3 20h18M5 16l5-5l3 3l6-8M15 6h4v4', business:'M4 8h16v12H4ZM9 8V5h6v3M4 13h16M12 12v3', entertainment:'M4 5h16v14H4ZM10 9l5 3l-5 3Z', art:'M12 3c-5 0-9 4-9 9s4 9 8 9c2 0 2-2 1-3s0-3 2-3h3c2 0 4-2 4-4c0-5-4-8-9-8ZM8 10h.01M12 7.5h.01M16 10h.01' };
+const glyph = (d, s = 22) => `<svg class="gly" data-g="${grpOf(d)}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${GLYPH[d]}"/></svg>`;
 const stLeg = (names = WP.stages) => names.map((s, i) => `<span><i class="sw t${i+1}"></i>${s}</span>`).join('');
 /* 領域五大類的顏色。CSS 用 data-g 取 --gc；地球用同一組十六進位值 */
 const GC = { know:'#cfe8f6', tech:'#1fa294', life:'#f09aa8', econ:'#e9c46a', cult:'#857bea' };
@@ -60,7 +82,7 @@ function drawCurve(svg, items, sel, names) {
   const cnt = {}; let last = '';
   const ss = sel && items.find(t => t.id === sel), sst = ss && stageOf(ss);
   [...items].sort((a, b) => (b.id === sel)-(a.id === sel)).forEach(t => { const s = stageOf(t), k = cnt[s] = (cnt[s] || 0)+1, [x, y0] = xy(u(s)), y = y0-(k-1)*17-(s === sst && k > 1 ? 6 : 0), on = t.id === sel;
-    const m = `<a href="#t-${t.id}" class="hit" aria-label="${esc(t.name)}" data-tip="${esc(t.name)}|${names[s-1]}"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/>${on ? `<circle cx="${x}" cy="${y}" r="11" fill="var(--navy)"/>` : evShape(t.ev, x, y, 6)}</a>`;
+    const m = `<a href="#t-${t.id}" class="hit" aria-label="${esc(t.name)}" data-tip="${esc(t.name)}|${names[s-1]}"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/>${on ? `<circle cx="${x}" cy="${y}" r="11" fill="var(--navy)"/>` : evShape(clsT(t), x, y, 6, t.ev === 'D')}</a>`;
     if (on) { const e = s > 3; last = m + `<text x="${x+(e ? -18 : 18)}" y="${y+5}" text-anchor="${e ? 'end' : 'start'}" style="fill:var(--ink);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--bg);stroke-width:5px">${esc(t.name)}</text>`; } else g += m; });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g + last;
 }
@@ -73,7 +95,7 @@ function drawTime(svg, only, sel) {
   let g = `<rect x="${X(2026.98)}" y="${Tt-6}" width="${W-X(2026.98)}" height="${H-Tt}" fill="var(--sunk)"/>`;
   (W < 620 ? [1950, 2000, 2026, 2050] : [1850, 1900, 1950, 1975, 2000, 2010, 2020, 2026, 2030, 2040, 2050]).forEach(y => g += `<path d="M${X(y)} ${Tt-6}V${H}" stroke="var(--line)"/><text x="${X(y)}" y="16" text-anchor="middle">${y}</text>`);
   ds.forEach((d, i) => { const y = Tt+(i+.5)*rh; g += `<path d="M0 ${Tt+(i+1)*rh}H${W}" stroke="var(--line)"/><a href="#d-${d.id}" class="hit"><rect x="0" y="${y-rh/2}" width="${L}" height="${rh}" fill="transparent"/><text x="0" y="${y+5}" style="fill:var(--ink);font-size:${W < 620 ? 13 : 15}px">${d.short}</text></a>`;
-    d.tl.forEach((e, k) => { const id = d.id+k, on = sel === id; g += `<g class="hit" role="button" tabindex="0" data-te="${id}" aria-label="${e[0]} ${esc(e[1])}" data-tip="${e[0]} ${d.short}|${esc(e[1])}"><circle cx="${X(e[0])}" cy="${y}" r="13" fill="transparent"/>${on ? `<circle cx="${X(e[0])}" cy="${y}" r="11" fill="none" stroke="var(--blue)" stroke-width="2.5"/>` : ''}${evShape(e[2], X(e[0]), y, 5.5)}</g>`; }); });
+    d.tl.forEach((e, k) => { const id = d.id+k, on = sel === id; g += `<g class="hit" role="button" tabindex="0" data-te="${id}" aria-label="${e[0]} ${esc(e[1])}" data-tip="${e[0]} ${d.short}|${esc(e[1])}"><circle cx="${X(e[0])}" cy="${y}" r="13" fill="transparent"/>${on ? `<circle cx="${X(e[0])}" cy="${y}" r="11" fill="none" stroke="var(--blue)" stroke-width="2.5"/>` : ''}${evShape(whenCls(e), X(e[0]), y, 5.5, e[2] === 'D')}</g>`; }); });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
 }
 
@@ -122,15 +144,15 @@ function drawEgo(svg, id) {
   if (!svg) return; const W = svg.clientWidth, gv = d => `var(--g-${grpOf(d)})`; if (!W) return;
   if (W < 640) { /* 窄螢幕改成直向的樹：上面影響它，下面被它影響 */
     const m = T(id), I = WP.links.filter(l => l.b === id), O = WP.links.filter(l => l.a === id), h = 56, y0 = I.length*h+34; let q = '';
-    [...I.map((l, k) => [l, T(l.a), k*h+26, 1]), ...O.map((l, k) => [l, T(l.b), y0+48+k*h, 0])].forEach(([l, o, y, up]) => { q += `<path class="dr" pathLength="1" d="M16 ${y0}V${up ? y+12 : y-12}Q16 ${y} 28 ${y}H38" fill="none" stroke="${gv(up ? o.dom : m.dom)}" stroke-width="1.5"${l.ev === 'A' ? '' : ' opacity=".6"'}/><a href="#t-${o.id}" class="hit" aria-label="${esc(o.name)}：${esc(l.why)}"><rect x="30" y="${y-h/2}" width="${W-30}" height="${h}" fill="transparent"/><circle cx="43" cy="${y}" r="5" fill="${gv(o.dom)}"/><text x="60" y="${y-1}" style="fill:var(--ink);font-size:16px;font-weight:600">${esc(o.name)}</text><text x="60" y="${y+18}" style="font-size:14px">${esc(l.why)}</text></a>`; });
+    [...I.map((l, k) => [l, T(l.a), k*h+26, 1]), ...O.map((l, k) => [l, T(l.b), y0+48+k*h, 0])].forEach(([l, o, y, up]) => { q += `<path class="dr" pathLength="1" d="M16 ${y0}V${up ? y+12 : y-12}Q16 ${y} 28 ${y}H38" fill="none" stroke="${gv(up ? o.dom : m.dom)}" stroke-width="1.5"${l.conf === '高' ? '' : l.conf === '中' ? ' opacity=".62"' : ' opacity=".34"'}/><a href="#t-${o.id}" class="hit" aria-label="${esc(o.name)}：${esc(l.why)}"><rect x="30" y="${y-h/2}" width="${W-30}" height="${h}" fill="transparent"/><circle cx="43" cy="${y}" r="5" fill="${gv(o.dom)}"/><text x="60" y="${y-1}" style="fill:var(--ink);font-size:16px;font-weight:600">${esc(o.name)}</text><text x="60" y="${y+18}" style="font-size:14px">${esc(l.why)}</text></a>`; });
     const H = y0+48+Math.max(0, O.length-1)*h+36; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = q+`<circle cx="16" cy="${y0}" r="12" fill="var(--bg)" stroke="${gv(m.dom)}" stroke-width="1.4"/><circle cx="16" cy="${y0}" r="5.5" fill="${gv(m.dom)}"/><text x="38" y="${y0+6}" style="fill:var(--ink);font-size:17px;font-weight:600">${esc(m.name)}</text>`; return; }
   const me = T(id), inn = WP.links.filter(l => l.b === id), out = WP.links.filter(l => l.a === id), sm = false, rh = 54, H = Math.max(inn.length, out.length, 2)*rh+36, cx = W/2, cy = H/2, xi = sm ? 8 : W*.27, xo = sm ? W-8 : W*.73;
   const y = (l, i) => H/2+(i-(l.length-1)/2)*rh; let g = '', d = '<defs>';
   const side = (l, k, right) => { const o = T(right ? l.b : l.a), Y = y(right ? out : inn, k), x = right ? xo : xi, a = gv(right ? me.dom : o.dom), b = gv(right ? o.dom : me.dom), gid = 'eg'+l.id, sx = right ? cx+30 : x+(sm ? 0 : 12), ex = right ? x-(sm ? 0 : 12) : cx-30, y1 = right ? cy : Y, y2 = right ? Y : cy;
     d += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${sx}" x2="${ex}" y1="0" y2="0"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-    g += `<path class="dr" pathLength="1" d="M${sx} ${y1}C${(sx+ex)/2} ${y1} ${(sx+ex)/2} ${y2} ${ex} ${y2}" fill="none" stroke="url(#${gid})" stroke-width="1.6"${l.ev === 'A' ? '' : ' opacity=".6"'}/>`;
+    g += `<path class="dr" pathLength="1" d="M${sx} ${y1}C${(sx+ex)/2} ${y1} ${(sx+ex)/2} ${y2} ${ex} ${y2}" fill="none" stroke="url(#${gid})" stroke-width="1.6"${l.conf === '高' ? '' : l.conf === '中' ? ' opacity=".62"' : ' opacity=".34"'}/>`;
     const an = sm ? (right ? 'end' : 'start') : right ? 'start' : 'end', tx = sm ? x : right ? x+6 : x-6;
-    g += `<a href="#t-${o.id}" class="hit" data-tip="${esc(o.name)}|${esc(l.why)}（${WP.evidence[l.ev][0]}）" aria-label="${esc(o.name)}：${esc(l.why)}"><rect x="${right ? (sm ? cx+34 : x) : 0}" y="${Y-rh/2+3}" width="${sm ? cx-34 : W*.27}" height="${rh-6}" fill="transparent"/><circle cx="${sm ? (right ? x-3 : x+3) : x}" cy="${sm ? Y+13 : Y}" r="4.5" fill="${gv(o.dom)}"/><text x="${tx+(sm ? 0 : right ? 6 : -6)}" y="${Y-1}" text-anchor="${an}" style="fill:var(--ink);font-size:${sm ? 14 : 16}px;font-weight:600">${esc(sm && o.name.length > 9 ? o.name.slice(0, 8)+'…' : o.name)}</text><text x="${tx+(sm ? (right ? -10 : 10) : right ? 6 : -6)}" y="${Y+18}" text-anchor="${an}" style="font-size:13px">${esc(l.why.length > (sm ? 11 : 18) ? l.why.slice(0, sm ? 10 : 17)+'…' : l.why)}</text></a>`; };
+    g += `<a href="#t-${o.id}" class="hit" data-tip="${esc(o.name)}|${esc(l.why)}（${WP.linkTypes[l.type][0]}，可信度${l.conf}）" aria-label="${esc(o.name)}：${esc(l.why)}"><rect x="${right ? (sm ? cx+34 : x) : 0}" y="${Y-rh/2+3}" width="${sm ? cx-34 : W*.27}" height="${rh-6}" fill="transparent"/><circle cx="${sm ? (right ? x-3 : x+3) : x}" cy="${sm ? Y+13 : Y}" r="4.5" fill="${gv(o.dom)}"/><text x="${tx+(sm ? 0 : right ? 6 : -6)}" y="${Y-1}" text-anchor="${an}" style="fill:var(--ink);font-size:${sm ? 14 : 16}px;font-weight:600">${esc(sm && o.name.length > 9 ? o.name.slice(0, 8)+'…' : o.name)}</text><text x="${tx+(sm ? (right ? -10 : 10) : right ? 6 : -6)}" y="${Y+18}" text-anchor="${an}" style="font-size:13px">${esc(l.why.length > (sm ? 11 : 18) ? l.why.slice(0, sm ? 10 : 17)+'…' : l.why)}</text></a>`; };
   inn.forEach((l, k) => side(l, k, false)); out.forEach((l, k) => side(l, k, true)); const c = gv(me.dom);
   g += `<circle cx="${cx}" cy="${cy}" r="30" fill="${c}" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="${cx}" cy="${cy}" r="8" fill="${c}"/>${sm ? '' : `<text x="${cx}" y="${cy+52}" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:600">${esc(me.name)}</text>`}`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H+(sm ? 0 : 30)}`); svg.setAttribute('height', H+(sm ? 0 : 30)); svg.innerHTML = d+'</defs>'+g;

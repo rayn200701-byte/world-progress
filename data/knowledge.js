@@ -10,7 +10,7 @@ Object.assign(WP.sources, {
   desiw: ['滑鐵盧大學：暗能量可能正在變弱', 'https://uwaterloo.ca/physics-astronomy/node/1090', '2025-03-20', '高', 1],
   cpb: ['Physics World：首次在重子中觀察到 CP 破壞', 'https://physicsworld.com/a/cp-violation-in-baryons-is-seen-for-the-first-time-at-cern/', '2025', '高', 1],
   penguin: ['Scientific American：LHC 企鵝衰變偏離標準模型', 'https://scientificamerican.com/article/these-exotic-particles-could-break-physics/', '2026', '高', 1],
-  cernnews: ['CERN：2026 年物理新聞', 'https://home.web.cern.ch/news/news/physics', '2026-03', '高', 1],
+  cernnews: ['CERN 新聞（原頁面已搬移）', 'https://home.cern/news', '機構入口', '高', 0],
   asgard: ['Nature 652：阿斯加德古菌的氧代謝', 'https://research.wur.nl/en/publications/oxygen-metabolism-in-descendants-of-the-archaeal-eukaryotic-ances', '2026-02-18', '高', 1],
   asgard2: ['ConnectSci：古菌與細菌以奈米管接觸', 'https://connectsci.au/news/news-parent/9165/Asgards-living-fossil-microbes-shed-light-on-plant', '2026-04-09', '高', 1],
   invasive: ['The Debrief：入侵物種與昆蟲減少（Nature Communications）', 'https://thedebrief.org/science/global-study-finds-invasive-species-are-helping-drive-sharp-insect-losses', '2026-01-26', '中', 1],

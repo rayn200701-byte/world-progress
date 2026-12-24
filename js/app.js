@@ -1,14 +1,19 @@
 /* 路由、分析面板、搜尋、提示、深淺色與啟動 */
 {
-const NAV = [['home','地球','旋轉、點擊，走進任何一個領域'],['overview','總覽','所有主題走到哪個階段'],['radar','未來雷達','44 個訊號、趨勢與情境'],['research','學術研究','論文、已知與未解問題'],['cross','跨領域','影響追蹤與融合網絡'],['domains','領域','20 個領域與全部主題'],['global','全球','七個地區的相對位置'],['culture','文化','娛樂、遊戲、音樂與創作'],['business','機會','依你的權重排序'],['brief','週報','每週未來報告'],['watch','我的追蹤','收藏的主題、訊號與觀察'],['data','資料','來源、限制與判斷標準']], MAIN = 9;
+const NAV = [['home','地球','旋轉、點擊，走進任何一個領域'],['overview','總覽','所有主題走到哪個階段'],['domains','領域','20 個領域與全部主題'],['cross','關聯','影響追蹤、關聯證據與融合'],['future','文明進程','過去、現在與三段可能的未來'],['unknown','未知問題','人類還不知道什麼'],['research','研究','論文、已知與未解問題'],['radar','雷達','44 個訊號、趨勢與情境'],['global','全球','七個地區的相對位置'],['culture','文化','娛樂、遊戲、音樂與創作'],['business','機會','依你的權重排序'],['brief','週報','每週未來報告'],['watch','我的探索','收藏、比較、路線、筆記與備份'],['data','資料','來源、品質檢查與判斷標準']], MAIN = 9;
+/* 每一頁需要的大型資料，進到那一頁才載入 */
+const NEED = { overview:['map'], global:['map','proof'], domains:[], business:['proof'], culture:['proof'], t:['proof','measure','unknown','future'], d:['proof','measure','unknown'], future:['proof','future'], unknown:['proof','unknown'], watch:['proof','measure'], data:['proof','measure','unknown','future'] };
 const root = document.documentElement;
-const ROUTE = { d:'domains', t:'domains', s:'radar', f:'cross', x:'cross', o:'business', r:'research', q:'research' };
+const ROUTE = { d:'domains', t:'domains', s:'radar', f:'cross', x:'cross', o:'business', r:'research', q:'research', e:'future', u:'unknown' };
 let last = '', then = '', here = 'home';
 window.go = h => { location.hash = h; };
 window.toast = t => { $$('.toast').forEach(x => x.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2600); };
+let turn = 0;
 window.render = keep => {
-  const h = location.hash.slice(1) || 'home', gm = Explore.is(h), m = h.match(/^([dtsfoxrq])-([a-z0-9]+)$/), key = gm ? 'home' : m ? (m[1] === 'd' || m[1] === 't' ? m[1] : ROUTE[m[1]]) : Object.hasOwn(V, h) ? h : 'home', fn = V[key], y = scrollY;
+  const h = location.hash.slice(1) || 'home', gm = Explore.is(h), m = h.match(/^([dtsfoxrqeu])-([a-z0-9]+)$/), key = gm ? 'home' : m ? (m[1] === 'd' || m[1] === 't' ? m[1] : ROUTE[m[1]]) : Object.hasOwn(V, h) ? h : 'home', fn = V[key], y = scrollY;
   if (key === 'home' && Explore.live) { if (keep) Explore.refresh(); else { closeSig(); Explore.nav(h); last = h; here = 'home'; pop(''); } return; }
+  const wait = key === 'home' ? null : need(NEED[key] || ['proof']), my = ++turn;
+  if (wait) { $('#main').setAttribute('aria-busy', 'true'); wait.then(() => my === turn && render(keep), () => { if (my !== turn) return; Explore.leave(); root.removeAttribute('data-globe'); $('#main').removeAttribute('aria-busy'); $('#main').innerHTML = '<div class="wrap phead"><h1 class="cn">這一頁的資料沒有載入</h1><p>可能是網路中斷。</p><div class="acts"><button type="button" class="btn pri" id="again">再試一次</button><a class="btn" href="#home">回到地球</a></div></div>'; $('#again').onclick = () => render(); }); return; }
   const paint = () => {
     ros.forEach(r => r.disconnect()); ros = []; if (!keep) closeSig();
     Explore.leave(); root.toggleAttribute('data-globe', key === 'home');
@@ -31,7 +36,7 @@ const pop = w => { const o = $('.pop'); if (o) o.remove(); ['menu','set'].forEac
 const look = () => { const q = conf('wp-quality'), m = conf('wp-motion'); q ? root.dataset.quality = q : delete root.dataset.quality; m ? root.dataset.motion = m : delete root.dataset.motion; }; look();
 $('#btn-menu').onclick = () => pop(popped === 'menu' ? '' : 'menu'); $('#btn-set').onclick = () => pop(popped === 'set' ? '' : 'set');
 document.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b) { const k = b.dataset.set, v = b.dataset.v, old = cfg(k); if (v === old) return; keep_('wp-'+k, v); if (k === 'mode') { v === 'dark' ? root.dataset.mode = 'dark' : delete root.dataset.mode; if (Explore.live) toast(v === 'dark' ? '其他頁面使用深色' : '其他頁面使用淺色，地球維持深色'); } look(); $$(`[data-set="${k}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); if ((k === 'quality' || k === 'globe') && Globe.ready) { toast('重新載入地球以套用設定'); setTimeout(() => location.reload(), 700); } else Globe.refresh?.(); return; } if (popped && !e.target.closest('#pop,#btn-menu,#btn-set')) pop(''); }, true);
-const badge = () => { const n = Store.watch.size; $('#n-watch').textContent = n || ''; $('#btn-watch').setAttribute('aria-label', `我的追蹤，${n} 項`); };
+const badge = () => { const n = Store.watch.size; $('#n-watch').textContent = n || ''; $('#btn-watch').setAttribute('aria-label', `我的探索，收藏 ${n} 項`); };
 /* 圖表進入畫面時才依序呈現；不支援或減少動態時直接顯示 */
 let io; const reveal = () => { io?.disconnect(); const m = conf('wp-motion'); if (m === 'less' || (m !== 'full' && matchMedia('(prefers-reduced-motion:reduce)').matches) || !('IntersectionObserver' in window)) return; const v = innerHeight; io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('wait'); io.unobserve(x.target); } }), { rootMargin:'0px 0px -8% 0px' }); $$('#main .chart,#main .led,#main .ring').forEach(c => { if (c.getBoundingClientRect().top > v*.9) { c.classList.add('wait'); io.observe(c); } }); };
 addEventListener('hashchange', () => { closeSearch(); render(); });
@@ -49,7 +54,7 @@ document.addEventListener('click', async e => {
   if (n) { then = n.dataset.then; if (location.hash === n.getAttribute('href')) { document.getElementById(then)?.scrollIntoView(); then = ''; } }
   if (g) openSig(g.dataset.sig); else if (c('close') || ($('#drawer') && !e.target.closest('#drawer') && !e.target.closest('.toast'))) closeSig();
   if (j) document.getElementById(j.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-  if (w) { const k = w.dataset.watch, had = Store.watch.has(k); try { await Store.toggle(k); toast(had ? '已取消追蹤' : '已加入追蹤'); setTimeout(() => { if (w.isConnected) { w.textContent = Store.watch.has(k) ? '取消追蹤' : '加入追蹤'; w.setAttribute('aria-pressed', Store.watch.has(k)); } }, 250); } catch (x) { toast('這個檢視沒有連上資料庫，無法追蹤'); } }
+  if (w) { const k = w.dataset.watch, had = Store.watch.has(k); try { await Store.toggle(k); toast(had ? '已取消收藏' : '已收藏'); setTimeout(() => { if (w.isConnected) { w.textContent = Store.watch.has(k) ? '取消收藏' : '收藏'; w.setAttribute('aria-pressed', Store.watch.has(k)); } }, 250); } catch (x) { toast('這個檢視沒有連上資料庫，無法收藏'); } }
   if (d) { if (d.dataset.sure) { try { await Store.del(d.dataset.del); toast('紀錄已刪除'); } catch (x) { toast('沒有刪除，權限不足'); } } else { d.dataset.sure = 1; d.textContent = '確定刪除'; } }
 });
 document.addEventListener('keydown', e => {
@@ -63,6 +68,7 @@ document.addEventListener('pointermove', e => { const t = e.pointerType === 'mou
   const [a, b] = t.dataset.tip.split('|'); tip.firstChild.textContent = a; tip.lastChild.textContent = b || ''; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(e.clientX+14, innerWidth-r.width-8)+'px'; tip.style.top = (e.clientY+r.height+26 > innerHeight ? e.clientY-r.height-12 : e.clientY+16)+'px'; });
 
 /* 全站搜尋 */
+let deep = 0;
 const INDEX = [
   ...WP.domains.map(d => ['領域', d.name, d.line, 'd-'+d.id, d.en+d.status]), ...WP.tech.map(t => [t.kind === 'R' ? '研究' : '主題', t.name, t.brk, 't-'+t.id, t.orgs+t.cos+t.neck+t.id+(t.focus || '')+(t.schools || '')+(t.known || '')]),
   ...WP.papers.map(p => ['論文', p.name, `${p.date}，${p.venue}。${p.what}`, 'r-'+p.id, p.why]), ...WP.problems.map(q => ['問題', q.name, q.known, 'q-'+q.id, q.camps+q.test]),
@@ -70,6 +76,8 @@ const INDEX = [
 ];
 let box, sel = 0, sback;
 const closeSearch = () => { if (box) { box.remove(); box = null; document.body.style.overflow = ''; sback?.isConnected && sback.focus(); } };
+/* 論文、未知問題與未來情境在第一次搜尋時才載入 */
+const more = async () => { if (deep) return; await need(['proof','unknown','future']); if (deep) return; deep = 1; INDEX.push(...Object.entries(WP.unknown).flatMap(([d, u]) => u.core.map(q => ['問題', q, dom(d).name, 'u-'+d, u.lack.join()+u.dir.join()])), ...WP.futures.map(f => ['情境', f.name, `推測。必須先發生：${f.need}`, 'e-'+f.id, f.block+f.path.join()]), ...Object.entries(WP.refsOf).flatMap(([t, l]) => l.map(r => ['論文', WP.refs[r][0], `${WP.refs[r][1]}，${WP.refs[r][3]}，${WP.refs[r][4].slice(0, 4)}。${WP.refs[r][6]}`, 't-'+t, T(t).name]))); };
 const openSearch = () => {
   if (box) return; sback = document.activeElement; box = document.createElement('div'); box.className = 'search'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '搜尋');
   box.innerHTML = '<div class="box glass"><div class="hd"><input id="sq" type="search" aria-label="搜尋全站" placeholder="搜尋任何領域、研究或問題" autocomplete="off"><button type="button" class="tbtn" id="sx">關閉</button></div><div id="sr"></div></div>';
@@ -77,10 +85,10 @@ const openSearch = () => {
   const run = () => { const k = $('#sq').value.trim().toLowerCase().split(/\s+/).filter(Boolean); sel = 0;
     const l = k.length ? INDEX.map(x => { const n = x[1].toLowerCase(), all = (x[1]+x[2]+x[4]).toLowerCase(); return k.every(w => all.includes(w)) ? [k.every(w => n.includes(w)) ? 0 : 1, x] : null; }).filter(Boolean).sort((a, b) => a[0]-b[0]).slice(0, 30).map(x => x[1]) : INDEX.filter(x => ['d-science','t-entomology','q-q1','s-s34','r-r1','t-games','o-o13'].includes(x[3]));
     const to = h => Explore.live && /^[dtso]-/.test(h) ? 'g-'+h : h;
-    const dot = x => { const [p, i] = [x[3][0], x[3].slice(2)], d = p === 'd' ? i : p === 't' ? T(i).dom : p === 's' ? by(WP.signals, i).dom : p === 'o' ? by(WP.opps, i).dom : p === 'q' ? by(WP.problems, i).dom : p === 'r' ? T(by(WP.papers, i).topic).dom : ''; return d ? ` data-g="${grpOf(d)}"` : ''; }, kinds = [...new Set(l.map(x => x[0]))]; let n = 0;
-    const item = x => `<a href="#${to(x[3])}" class="${n ? '' : 'sel'}" style="animation-delay:${Math.min(n++, 9)*18}ms"><i class="gd0"${dot(x)}></i><span><b>${x[1]}</b><small>${x[2]}</small></span>${x[3][0] === 't' ? mst(stageOf(T(x[3].slice(2)))) : '<span></span>'}</a>`;
+    const dot = x => { const [p, i] = [x[3][0], x[3].slice(2)], d = p === 'd' ? i : p === 't' ? T(i).dom : p === 's' ? by(WP.signals, i).dom : p === 'o' ? by(WP.opps, i).dom : p === 'q' ? by(WP.problems, i).dom : p === 'r' ? T(by(WP.papers, i).topic).dom : p === 'u' ? i : p === 'e' ? T(by(WP.futures, i).topic).dom : ''; return d ? ` data-g="${grpOf(d)}"` : ''; }, kinds = [...new Set(l.map(x => x[0]))]; let n = 0;
+    const item = x => `<a href="#${to(x[3])}" class="${n ? '' : 'sel'}" style="animation-delay:${Math.min(n++, 9)*18}ms"><i class="gd0"${dot(x)}></i><span><b>${x[1]}</b><small>${x[2]}</small></span>${x[3][0] === 't' && x[0] !== '論文' ? mst(stageOf(T(x[3].slice(2)))) : '<span></span>'}</a>`;
     $('#sr').innerHTML = !l.length ? '<p class="empty" style="padding:24px 14px">找不到相關內容。試試較短的詞，例如「昆蟲」或「台積電」。</p>' : k.length ? kinds.map(t => `<div><h4>${t}</h4>${l.filter(x => x[0] === t).map(item).join('')}</div>`).join('') : `<div><h4>可以從這些開始</h4>${l.map(item).join('')}</div>`; };
-  $('#sq').oninput = run; $('#sx').onclick = closeSearch; run(); $('#sq').focus(); box.onclick = e => { if (e.target === box || e.target.closest('a')) setTimeout(closeSearch); };
+  $('#sq').oninput = run; $('#sx').onclick = closeSearch; run(); $('#sq').focus(); more().then(() => box && $('#sq').value && run()).catch(() => {}); box.onclick = e => { if (e.target === box || e.target.closest('a')) setTimeout(closeSearch); };
   box.onkeydown = e => { const a = $$('#sr a'); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(a.length-1, sel+(e.key === 'ArrowDown' ? 1 : -1))); a.forEach((x, i) => x.classList.toggle('sel', i === sel)); a[sel]?.scrollIntoView({ block:'nearest' }); } if (e.key === 'Enter' && e.target.id === 'sq' && a[sel]) a[sel].click();
     if (e.key === 'Tab') { const f = $$('input,button,a', box); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } } };
 };
