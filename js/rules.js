@@ -44,6 +44,21 @@ const Rules = (() => {
   const months = (a, b) => (+b.slice(0, 4)-+a.slice(0, 4))*12+(+b.slice(5, 7) || 1)-(+a.slice(5, 7) || 1);
   const stale = (W, today) => Object.entries(W.sources).filter(([k, s]) => W.srcMeta[k]?.[0] === '統計或報告原文' && /^\d{4}/.test(s[2]) && months(s[2], today) > 18).map(([k, s]) => [k, s[0], s[2], months(s[2], today)]);
 
+  /* 全站統計的唯一出處。網頁、README 與 tools/stats.js 都由這裡取數字，不另外手寫 */
+  const stats = W => {
+    const count = (l, f) => l.reduce((c, x) => { const k = f(x); c[k] = (c[k] || 0)+1; return c; }, {}), R = Object.keys(W.refs), L = W.links, PN = Object.values(W.paperNotes || {}), RC = Object.values(W.recheck?.items || {});
+    const byTopic = Object.fromEntries(W.tech.map(t => { const l = W.refsOf[t.id] || [], bad = l.filter(r => flagged(W, r)), cm = l.filter(r => W.refMeta[r]?.[0] === 'cm' && !flagged(W, r)); return [t.id, { all:l.length, usable:l.length-bad.length-cm.length, comment:cm.length, flagged:bad.length }]; })), T = Object.values(byTopic);
+    const lk = count(L, l => l.base), cf = count(L, l => l.conf), nat = count(L, l => l.nat), st = count(L, l => l.st), rd = count(PN, n => n.read), nt = count(Object.values(W.notices || {}), n => n[0]), F = W.frontier?.topics || {};
+    return { domains:W.domains.length, topics:W.tech.length, links:L.length, papers:R.length, sources:Object.keys(W.sources).length, unknown:Object.values(W.unknown || {}).reduce((a, u) => a+u.core.length, 0), futures:(W.futures || []).length,
+      direct:lk.D || 0, indirect:lk.I || 0, unrelated:lk.E || 0, noSource:lk.X || 0, high:cf['高'] || 0, mid:cf['中'] || 0, low:cf['低'] || 0,
+      natC:nat.C || 0, natU:nat.U || 0, natM:nat.M || 0, natR:nat.R || 0, natK:nat.K || 0, natN:nat.N || 0, st1:st[1] || 0, st2:st[2] || 0, st0:st[0] || 0, st9:st[9] || 0,
+      noAbstract:R.filter(r => !W.refMeta[r]?.[1]).length, shallow:Object.keys(W.sources).filter(k => (W.srcMeta[k]?.[1] ?? 0) < 2).length, topicsWithPapers:T.filter(x => x.all).length, topicsNoPapers:T.filter(x => !x.all).length, topicsFew:T.filter(x => x.all && x.usable < 3).length, topicsEnough:T.filter(x => x.usable > 2).length,
+      notes:PN.length, readFull:rd.full || 0, readAbs:rd.abs || 0, readNone:rd.none || 0, relations:(W.paperLinks || []).length, relText:(W.paperLinks || []).filter(x => x[4] === 'T').length, relEdit:(W.paperLinks || []).filter(x => x[4] === 'E').length, depth:Object.keys(W.depth || {}).length, noDepth:W.tech.length-Object.keys(W.depth || {}).length, routes:(W.routes || []).length,
+      concern:(nt.concern || 0)+(nt.retraction || 0), correction:nt.correction || 0, addendum:nt.addendum || 0, samePairs:(W.sameTeam || []).length, concentrated:Object.values(W.topAuthor || {}).filter(x => x[1] >= 3 && x[1]/x[2] >= .4).length,
+      frontier:Object.keys(F).length, skipped:Object.keys(W.frontier?.skip || {}).length, requery:Object.keys(W.frontier?.was || {}).length, pubmed:Object.values(F).filter(f => f[2]?.pm).length,
+      recheck:RC.length, recheckFull:RC.filter(x => x.basis === 'full').length, recheckAbs:RC.filter(x => x.basis === 'abs').length, recheckFix:RC.filter(x => x.final !== 'keep').length, second:RC.filter(x => x.second).length, noRecheck:PN.length-RC.length, byTopic };
+  };
+
   /* 完整性檢查。每一項回傳 { g 類別, n 名稱, sev error|warn|info, total 檢查數, bad: [[說明, 網址]] , how 怎麼檢查 } */
   const audit = W => {
     const out = [], add = (g, n, sev, total, bad, how) => out.push({ g, n, sev, total, bad, how }), dup = l => { const c = {}; l.forEach(x => c[x] = (c[x] || 0)+1); return Object.keys(c).filter(k => c[k] > 1); };
@@ -84,6 +99,20 @@ const Rules = (() => {
     add('知識深度', '論文有期刊的正式聲明', 'info', Object.keys(W.refs).length, Object.entries(W.notices).map(([k, n]) => [`${W.refs[k]?.[1] || k}：${W.noticeKinds[n[0]]}，${n[1]}`]), '更正多半不影響結論；表達關切代表期刊正在處理問題');
     add('知識深度', '代表論文集中在同一位作者', 'info', Object.keys(W.topAuthor).length, Object.entries(W.topAuthor).filter(([, x]) => x[1] >= 3 && x[1]/x[2] >= .4).map(([t, x]) => [`${tn(t)}：${x[0]} 占 ${x[2]} 篇中的 ${x[1]} 篇`, 't-'+t]), '多篇論文互相支持，不等於多個團隊互相支持');
     add('知識深度', '有代表論文，但還沒有發展脈絡', 'info', W.tech.length, W.tech.filter(t => (W.refsOf[t.id] || []).length > 2 && !W.depth[t.id]).map(t => [t.name, 't-'+t.id]), '');
+    /* 複核與統計 */
+    const RC = Object.entries(W.recheck.items), FINAL = W.recheck.finals;
+    add('複核', '複核紀錄不完整', 'error', RC.length, RC.filter(([k, x]) => !PN[k] || !x.first || !x.again || !['full','abs'].includes(x.basis) || x.q?.length !== 6 || x.q.some(a => !W.recheck.marks[a[0]] || !a[1]) || !W.recheck.splits[x.split?.[0]] || !x.split[1] || !FINAL[x.final] || !x.todo?.length).map(([k]) => [W.refs[k]?.[0] || k]), '初次判讀、第二次判讀、依據、分歧、最終狀態與尚待確認都要有，六個問題都要回答');
+    add('複核', '沒有全文卻標成完成複核', 'error', RC.length, RC.filter(([k, x]) => (x.basis === 'full') !== (PN[k]?.read === 'full') || (x.basis !== 'full') !== (x.final === 'pre')).map(([k]) => [W.refs[k]?.[0] || k]), '沒讀到全文的只能標為初步複核');
+    add('複核', '第二人複核沒有署名', 'error', RC.length, RC.filter(([, x]) => x.second !== null && !(x.second?.by && x.second.by !== W.recheck.by && !/claude/i.test(x.second.by) && x.second.date && x.second.result)).map(([k]) => [W.refs[k]?.[0] || k]), '同一個判讀者重看，不能算成第二人');
+    add('複核', '還沒有第二人複核', 'info', Object.keys(PN).length, Object.keys(PN).filter(k => !W.recheck.items[k]?.second).map(k => [`${W.refs[k][1]} ${yr(k).slice(0, 4)}${W.recheck.items[k] ? '：同一判讀者重看過' : ''}`]), '沒有真正的第二個人看過，就一直顯示未複核');
+    const DR = DP.flatMap(([t, d]) => (d.drivers || []).map(x => [t, x]));
+    add('複核', '原因比較不完整', 'error', DR.length, DR.filter(([, x]) => !x.n || !W.driverEv[x.ev] || !x.now || (x.ev !== 'none' && !x.rows.length) || x.rows.some(r => !W.refs[r[0]] || !W.driverKind[r[1]] || !r[2] || !r[3] || !r[4] || flagged(W, r[0]))).map(([t, x]) => [`${tn(t)}：${x.n}`, 't-'+t]), '每一列都要有結論、範圍與限制，並標明是關聯、推測還是沒有量測');
+    const S = stats(W), sum = (n, a, b) => a === b ? [] : [[`${n}：${a} 與 ${b}`]];
+    add('統計', '分項加總和總數不符', 'error', 9, [...sum('關聯的支持程度', S.direct+S.indirect+S.unrelated+S.noSource, S.links), ...sum('關聯的可信度', S.high+S.mid+S.low, S.links), ...sum('關聯的性質', S.natC+S.natU+S.natM+S.natR+S.natK+S.natN, S.links), ...sum('關聯的狀態', S.st1+S.st2+S.st0+S.st9, S.links), ...sum('論文說明的讀取程度', S.readFull+S.readAbs+S.readNone, S.notes), ...sum('論文關係的依據', S.relText+S.relEdit, S.relations), ...sum('主題的論文數', S.topicsEnough+S.topicsFew+S.topicsNoPapers, S.topics), ...sum('論文前沿的主題', S.frontier+S.skipped, S.topics), ...sum('期刊聲明', S.concern+S.correction+S.addendum, Object.keys(W.notices).length)], '由資料重新加總');
+    add('統計', '論文摘述有兩個版本', 'error', Object.keys(PN).length, Object.keys(PN).filter(k => W.refs[k] && W.refs[k][6] !== PN[k].f).map(k => [W.refs[k][0]]), '論文清單與論文說明要寫同一句話');
+    add('統計', '查詢核對用的論文數過期', 'error', Object.keys(W.frontier.topics).length, Object.entries(W.frontier.topics).filter(([t, f]) => (f[2]?.rec ? f[2].rec[1] : 0) !== (W.refsOf[t] || []).length).map(([t]) => [tn(t), 't-'+t]), '漏收率的分母要等於目前的代表論文數');
+    add('統計', '作者集中的分母過期', 'error', Object.keys(W.topAuthor).length, Object.entries(W.topAuthor).filter(([t, x]) => x[2] !== (W.refsOf[t] || []).length).map(([t]) => [tn(t), 't-'+t]), '');
+    add('統計', '撤稿檢查沒有涵蓋全部論文', 'error', 1, sum('檢查篇數', W.retractionCheck.checked, S.papers), '');
     /* 3 來源與論文 */
     const holders = [['主題', W.tech, 't'], ['訊號', W.signals, 's'], ['近期研究', W.papers, 'r'], ['未解問題', W.problems, 'q'], ['機會', W.opps, 'o'], ['融合', W.fusions, 'f'], ['趨勢', W.trends, '']], refUse = [...holders.flatMap(([n, l, p]) => l.map(x => [n, x.name || x.id, x.src, p && p+'-'+x.id])), ...W.domains.flatMap(d => d.breaks.map(b => ['領域突破', d.name, b[1], 'd-'+d.id])), ...L.flatMap(l => l.srcs.map(s => ['關聯', ln(l), s, 'x-'+l.a])), ...W.futures.flatMap(f => f.src.map(s => ['未來情境', f.name, s, 'e-'+f.id])), ...Object.entries(W.unknown).flatMap(([d, u]) => u.src.map(s => ['未知問題', DD[d]?.name || d, s, 'u-'+d])), ...Object.entries(W.srcMore).flatMap(([t, l]) => l.map(s => ['主題補充', tn(t), s, 't-'+t])), ...Object.entries(W.refsOf).flatMap(([t, l]) => l.map(s => ['代表論文', tn(t), 'r:'+s, 't-'+t]))];
     add('來源', '引用了不存在的來源或論文', 'error', refUse.length, refUse.filter(x => !src(x[2])).map(x => [`${x[0]}「${x[1]}」引用 ${x[2]}`, x[3]]), '所有引用都要找得到對應的登錄');
@@ -135,6 +164,6 @@ const Rules = (() => {
     add('研究趨勢', '不適合用論文數衡量', 'info', W.tech.length, W.tech.filter(t => !W.frontier.topics[t.id] && W.frontier.skip[t.id]).map(t => [`${t.name}：${W.frontier.skip[t.id]}`, 't-'+t.id]), '');
     return out;
   };
-  return { pair, flagged, judge, heat, heat2, evidence, stale, months, audit };
+  return { pair, flagged, judge, heat, heat2, evidence, stats, stale, months, audit };
 })();
 if (typeof globalThis !== 'undefined') globalThis.Rules = Rules;

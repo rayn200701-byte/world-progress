@@ -627,3 +627,12 @@ code{font:400 .92em/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--g
 .rte .nd1::before{content:"";position:absolute;left:-27px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--navy)}
 .stp1{padding:14px 0 16px}.stp1 p{line-height:1.7;margin:2px 0}.stp1 span{font-size:14px}.stp1 .bD,.kv .bD{color:var(--ink)}.stp1 .bX,.kv .bX{color:var(--warn)}.stp1 .bI,.kv .bI{color:var(--mute)}
 @media(max-width:860px){.ths,.rtes{grid-template-columns:minmax(0,1fr)}.vws{grid-template-columns:minmax(0,1fr)}.rtes .rte+.rte{margin-top:0}.pcd>div{padding-left:0}}
+
+/* 3.7.1 複核紀錄與原因比較 */
+.drv .aud.pl summary{grid-template-columns:minmax(0,1fr) auto;padding:14px 0;row-gap:4px}
+.drv .aud summary small{grid-column:1/-1;font-size:16px;line-height:1.75;color:var(--mute);max-width:44em}
+.drv .aud summary span{font-size:15px}
+.drv td{line-height:1.7}.drv .aud>div{max-width:none}
+.pcd h4{margin-top:28px}
+.rcq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue)}
+.rcq li small{margin-left:10px}.rcq li p{margin-top:2px}
