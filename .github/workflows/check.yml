@@ -17,4 +17,5 @@ jobs:
           node-version: 22
       - run: node tools/check.js
       - run: node tools/stats.js
+      - run: node tools/history.js
       - run: node tools/test-check.js

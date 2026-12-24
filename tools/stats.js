@@ -19,7 +19,8 @@ function authors(W) {
     if (l.length < 3) return; const people = []; l.forEach(r => (A[r] || []).forEach((x, i) => { const at = (i+1)/A[r].length; const g = people.find(p => p.who.some(y => alike(x, y, (A[r] || []).length > 30 || p.big))); if (g) { g.in.add(r); g.who.push(x); g.at += at; g.big ||= A[r].length > 30; } else people.push({ who:[x], in:new Set([r]), at, big:A[r].length > 30 }); }));
     const m = Math.max(...people.map(p => p.in.size)), best = people.filter(p => p.in.size === m).sort((a, b) => b.at-a.at); if (m > 1) top[t] = [last(best[0].who[0][1]), m, l.length, best.length];
   });
-  return { same, top, miss };
+  const claim = [], cs = new Set(); (W.claims || []).forEach(c => { const l = c.ev.filter(e => e[0].startsWith('r:')).map(e => e[0].slice(2)); l.forEach((a, i) => l.slice(i+1).forEach(b => { const k = [a, b].sort().join(); if (cs.has(k)) return; cs.add(k); const n = share(a, b); if (n) claim.push([a, b, n]); })); });
+  return { same, top, miss, claim };
 }
 /* ── 比對 ── */
 function run(fake = {}) {
@@ -29,6 +30,7 @@ function run(fake = {}) {
   const file = (f, fn) => { const a = rd(f), b = fn(a); if (a !== b) { if (wr) fs.writeFileSync(P(f), b); else out.push([f, '內容和資料不一致，請執行 node tools/stats.js --write']); } };
   if (au.miss.length) out.push(['tools/authors.json', `缺少 ${au.miss.length} 篇論文的作者：${au.miss.slice(0, 5).join('、')}`]);
   if (norm(au.same) !== norm(W.sameTeam) || JSON.stringify(au.top) !== JSON.stringify(W.topAuthor)) file('data/frontier.js', s => s.replace(/WP\.sameTeam = .*?;\n/, () => `WP.sameTeam = ${JSON.stringify(au.same)};\n`).replace(/WP\.topAuthor = .*?;\n/, () => `WP.topAuthor = ${JSON.stringify(au.top)};\n`));
+  file('data/frontier.js', s => { const l = `WP.claimSame = ${JSON.stringify(au.claim)};\n`; return /WP\.claimSame = /.test(s) ? s.replace(/WP\.claimSame = .*?;\n/, () => l) : s.replace(/WP\.topAuthor = .*?;\n/, m => m+'/* 同一個知識主張裡，作者重疊的論文：[論文, 論文, 共同作者數]。由 tools/stats.js 計算 */\n'+l); });
   file('data/proof.js', s => { Object.entries(W.paperNotes).forEach(([k, n]) => { const r = W.refs[k]; if (r && r[6] !== n.f) s = s.split(JSON.stringify(r[6])).join(JSON.stringify(n.f)); }); return s; });
   if (wr) ({ W, Rules } = fresh());
   const S = { ...Rules.stats(W), checks:Rules.audit(W).length }, used = new Set();
