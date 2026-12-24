@@ -636,3 +636,8 @@ code{font:400 .92em/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--g
 .pcd h4{margin-top:28px}
 .rcq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue)}
 .rcq li small{margin-left:10px}.rcq li p{margin-top:2px}
+
+/* 3.7.2 單篇論文的分項呈現 */
+.who{margin-left:12px;font-weight:400;font-size:14px}.who.mute{color:var(--mute)}.who.warn{color:var(--warn)}.who.blue{color:var(--blue)}
+.deep .vws .who{margin-left:0;display:block}.deep .vws{margin-top:14px}.deep .vws>div>p.small{margin-top:12px;overflow-wrap:anywhere}
+.deep h4:first-of-type{margin-top:22px}.deep .tb td,.deep .tb th{line-height:1.7}
