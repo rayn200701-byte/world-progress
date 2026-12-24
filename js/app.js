@@ -1,18 +1,21 @@
 /* 路由、分析面板、搜尋、提示、深淺色與啟動 */
 {
-const NAV = [['home','總覽'],['radar','未來雷達'],['research','學術研究'],['cross','跨領域'],['domains','領域'],['global','全球'],['culture','文化'],['business','機會'],['brief','週報'],['data','資料']];
+const NAV = [['home','地球'],['overview','總覽'],['radar','未來雷達'],['research','學術研究'],['cross','跨領域'],['domains','領域'],['global','全球'],['culture','文化'],['business','機會'],['brief','週報'],['data','資料']];
+const root = document.documentElement;
 const ROUTE = { d:'domains', t:'domains', s:'radar', f:'cross', x:'cross', o:'business', r:'research', q:'research' };
 let last = '', then = '';
 window.go = h => { location.hash = h; };
 window.toast = t => { $$('.toast').forEach(x => x.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2600); };
 window.render = keep => {
-  const h = location.hash.slice(1) || 'home', m = h.match(/^([dtsfoxrq])-([a-z0-9]+)$/), key = m ? (m[1] === 'd' || m[1] === 't' ? m[1] : ROUTE[m[1]]) : h, fn = Object.hasOwn(V, key) ? V[key] : V.home, y = scrollY;
+  const h = location.hash.slice(1) || 'home', gm = Explore.is(h), m = h.match(/^([dtsfoxrq])-([a-z0-9]+)$/), key = gm ? 'home' : m ? (m[1] === 'd' || m[1] === 't' ? m[1] : ROUTE[m[1]]) : Object.hasOwn(V, h) ? h : 'home', fn = V[key], y = scrollY;
+  if (key === 'home' && Explore.live) { if (keep) Explore.refresh(); else { closeSig(); Explore.nav(h); last = h; menu(false); } return; }
   const paint = () => {
     ros.forEach(r => r.disconnect()); ros = []; if (!keep) closeSig();
-    const v = fn(m ? m[2] : '', m ? m[1] : ''); $('#main').innerHTML = v.html;
-    const cur = m ? ROUTE[m[1]] : Object.hasOwn(V, h) ? h : 'home', nav = NAV.map(([k, t]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ''}>${t}</a>`).join(''); $('#nav').innerHTML = nav; $('#fnav').innerHTML = nav;
+    Explore.leave(); root.toggleAttribute('data-globe', key === 'home');
+    const v = key === 'home' ? Explore.view(h) : fn(m ? m[2] : '', m ? m[1] : ''); $('#main').innerHTML = v.html;
+    const cur = m && !gm ? ROUTE[m[1]] : key, nav = NAV.map(([k, t]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ''}>${t}</a>`).join(''); $('#nav').innerHTML = nav; $('#fnav').innerHTML = nav;
     if (!keep) scrollTo(0, 0); v.mount && v.mount(); if (keep) scrollTo(0, y);
-    if (last && !keep) { const t = $('#main h1'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll:true }); } }
+    if (last && !keep && !(key === 'home' && location.hash.includes('-'))) { const t = $('#main h1'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll:true }); } }
     if (then) { const i = then; then = ''; requestAnimationFrame(() => document.getElementById(i)?.scrollIntoView()); }
     last = h; menu(false); spy();
   };
@@ -23,8 +26,8 @@ $('#btn-menu').onclick = () => menu(!$('#nav').classList.contains('open'));
 addEventListener('hashchange', () => { closeSearch(); render(); });
 
 /* 深色分析模式 */
-const root = document.documentElement, modeText = () => { $('#btn-mode').textContent = root.dataset.mode === 'dark' ? '淺色' : '深色'; $('#btn-mode').setAttribute('aria-label', root.dataset.mode === 'dark' ? '切換成淺色介面' : '切換成深色分析模式'); };
-$('#btn-mode').onclick = () => { root.dataset.mode === 'dark' ? delete root.dataset.mode : root.dataset.mode = 'dark'; try { localStorage.setItem('wp-mode', root.dataset.mode || 'light'); } catch (e) {} modeText(); }; modeText();
+const modeText = () => { $('#btn-mode').textContent = root.dataset.mode === 'dark' ? '淺色' : '深色'; $('#btn-mode').setAttribute('aria-label', root.dataset.mode === 'dark' ? '切換成淺色介面' : '切換成深色分析模式'); };
+$('#btn-mode').onclick = () => { root.dataset.mode === 'dark' ? delete root.dataset.mode : root.dataset.mode = 'dark'; if (Explore.live) toast(root.dataset.mode === 'dark' ? '其他頁面使用深色' : '其他頁面使用淺色，地球維持深色'); try { localStorage.setItem('wp-mode', root.dataset.mode || 'light'); } catch (e) {} modeText(); }; modeText();
 
 /* 訊號分析面板 */
 let back;
@@ -66,7 +69,8 @@ const openSearch = () => {
   document.body.append(box); document.body.style.overflow = 'hidden';
   const run = () => { const k = $('#sq').value.trim().toLowerCase().split(/\s+/).filter(Boolean); sel = 0;
     const l = k.length ? INDEX.map(x => { const n = x[1].toLowerCase(), all = (x[1]+x[2]+x[4]).toLowerCase(); return k.every(w => all.includes(w)) ? [k.every(w => n.includes(w)) ? 0 : 1, x] : null; }).filter(Boolean).sort((a, b) => a[0]-b[0]).slice(0, 40).map(x => x[1]) : INDEX.filter(x => ['d-science','t-entomology','q-q1','s-s34','r-r1','t-games','o-o13'].includes(x[3]));
-    $('#sr').innerHTML = (k.length ? '' : '<p class="small mute" style="margin-bottom:8px">可以從這些開始</p>') + (l.map((x, i) => `<a href="#${x[3]}" class="${i ? '' : 'sel'}"><span class="mute">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></a>`).join('') || '<p class="empty">找不到相關內容。試試較短的詞，例如「昆蟲」或「台積電」。</p>'); };
+    const to = h => Explore.live && /^[dtso]-/.test(h) ? 'g-'+h : h;
+    $('#sr').innerHTML = (k.length ? '' : '<p class="small mute" style="margin-bottom:8px">可以從這些開始</p>') + (l.map((x, i) => `<a href="#${to(x[3])}" class="${i ? '' : 'sel'}"><span class="mute">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></a>`).join('') || '<p class="empty">找不到相關內容。試試較短的詞，例如「昆蟲」或「台積電」。</p>'); };
   $('#sq').oninput = run; $('#sx').onclick = closeSearch; run(); $('#sq').focus(); box.onclick = e => { if (e.target.closest('a')) setTimeout(closeSearch); };
   box.onkeydown = e => { const a = $$('#sr a'); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(a.length-1, sel+(e.key === 'ArrowDown' ? 1 : -1))); a.forEach((x, i) => x.classList.toggle('sel', i === sel)); a[sel]?.scrollIntoView({ block:'nearest' }); } if (e.key === 'Enter' && e.target.id === 'sq' && a[sel]) a[sel].click();
     if (e.key === 'Tab') { const f = $$('input,button,a', box); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } } };

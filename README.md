@@ -4,6 +4,8 @@ Understanding the evolution of human civilization.
 
 繁體中文的全球文明與科技發展情報網站，收錄 20 個領域、131 個主題，並記錄它們如何互相影響。
 
+首頁是一顆可以旋轉、縮放、點擊的 3D 地球。同一顆地球有七種看法：知識網絡、影響路徑、最新突破、未來雷達、時間軸、全球競爭、商業機會。節點離得近代表互相影響較多，不是地理位置。瀏覽器不支援 3D 時，會自動改用平面繪製的地球；網址加上 `?globe=2d` 可以直接看這個版本。
+
 ## 怎麼開啟
 
 純 HTML、CSS、JavaScript，不需要安裝或編譯。用 GitHub Pages 發布，或直接用瀏覽器打開 `index.html`。
@@ -14,6 +16,8 @@ Understanding the evolution of human civilization.
 |---|---|
 | `index.html` | 網頁入口 |
 | `css/site.css` | 版面與配色，含深色模式 |
+| `js/globe.js` | 地球的繪製與操作 |
+| `js/explore.js` | 地球首頁的七種看法、面板與路徑 |
 | `js/charts.js` | 圖表 |
 | `js/store.js` | 觀察紀錄與追蹤清單的儲存 |
 | `js/views.js` | 每一頁的內容 |
@@ -22,7 +26,9 @@ Understanding the evolution of human civilization.
 | `data/tech.js`、`data/domains.js` | 最初的 91 項技術與 15 個領域 |
 | `data/intel.js` | 訊號、趨勢、國家比較、商業機會、週報 |
 | `data/knowledge.js` | 後來擴充的領域、研究主題、論文、未解問題、影響關係 |
+| `data/earth.js` | 海岸線、地區位置、階段判斷標準、跨領域集合 |
 | `data/map.js` | 世界地圖外形（Natural Earth，公有領域） |
+| `vendor/three.min.js` | Three.js r188（MIT 授權），只打包用到的部分 |
 
 ## 資料限制
 

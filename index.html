@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>World Progress</title>
-<meta name="claude:search" content="World Progress 是繁體中文的全球文明與科技發展情報平台。讀者可以查看 20 個領域、131 個主題的進展，包含基礎科學、生態、技術、娛樂文化與人文社會；操作未來雷達優先矩陣、世界地圖、國家比較、商業機會排序與預測帳本；瀏覽重要論文與未解問題，並從任何主題一路追蹤它影響了哪些領域。每筆資料附來源、日期與證據等級。暖灰白底、襯線大標題的國際研究刊物風格，可切換深色模式。">
+<meta name="claude:search" content="World Progress 是繁體中文的人類文明探索網站，首頁是一顆可以旋轉、縮放、點擊的 3D 地球。20 個領域與 131 個主題以發光節點分布在地球外層，用連線呈現互相影響；同一顆地球可以切換影響路徑、最新突破、未來雷達、文明時間軸、七個地區的全球競爭與商業機會。每個主題都有成熟度、判斷依據、未解問題與來源。黑藍色系的科學探索風格。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{if(localStorage.getItem('wp-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
+<script>try{if(localStorage.getItem('wp-mode')!=='light')document.documentElement.dataset.mode='dark'}catch(e){document.documentElement.dataset.mode='dark'}if(!location.hash||location.hash==='#home'||/^#g-/.test(location.hash))document.documentElement.setAttribute('data-globe','')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+TC:wght@400;600;700&display=swap">
@@ -17,7 +17,8 @@
   <nav class="nav" id="nav" aria-label="主選單"></nav>
   <div class="tools"><button class="tbtn" id="btn-search" type="button">搜尋</button><button class="tbtn" id="btn-mode" type="button">深色</button><button class="tbtn menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="nav">選單</button></div>
 </div></header>
-<main id="main"><div class="wrap hero"><h1><span class="en">How far has humanity come?</span><span class="zh">人類已經知道什麼，正在研究什麼，還有什麼沒有答案</span></h1><p class="mute">正在載入資料。</p></div></main>
+<main id="main"><p class="wrap" style="padding-block:40vh 50vh;color:var(--mute)">正在載入地球。</p></main>
+<noscript><p style="padding:40px">這個網站需要 JavaScript 才能顯示地球與資料。</p></noscript>
 <footer class="foot deep"><div class="wrap">
   <p class="en">Understanding the evolution of human civilization.</p>
   <div class="cols"><nav id="fnav" aria-label="頁尾選單"></nav><div><p>內容整理於 2026 年 12 月 24 日。標為背景知識的項目未逐條重查。成熟度、國家位置與機會分數是編輯判斷，不是投資建議。</p><p style="margin-top:12px"><a class="link" href="#data">來源、資料限制與更新方式</a></p></div></div>
@@ -28,9 +29,13 @@
 <script src="data/intel.js"></script>
 <script src="data/knowledge.js"></script>
 <script src="data/map.js"></script>
+<script src="data/earth.js"></script>
+<script src="vendor/three.min.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/store.js"></script>
+<script src="js/globe.js"></script>
 <script src="js/views.js"></script>
+<script src="js/explore.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
