@@ -19,6 +19,12 @@ const evIcon = ev => `<svg class="ic" width="13" height="13" viewBox="0 0 14 14"
 const evTag = ev => `<span class="ev">${evIcon(ev)}${WP.evidence[ev][0]}</span>`;
 const evLeg = () => Object.keys(WP.evidence).map(k => `<span>${evIcon(k)}${WP.evidence[k][0]}</span>`).join('');
 const stLeg = (names = WP.stages) => names.map((s, i) => `<span><i class="sw t${i+1}"></i>${s}</span>`).join('');
+/* 領域五大類的顏色。CSS 用 data-g 取 --gc；地球用同一組十六進位值 */
+const GC = { know:'#cfe8f6', tech:'#1fa294', life:'#f09aa8', econ:'#e9c46a', cult:'#857bea' };
+const grpOf = d => WP.groups.find(g => g[3].includes(d))[0];
+/* 成熟度環：六段圓環，填滿的段數就是階段；領域平均可以填到一半 */
+const ring = (v, g, size = 96, txt) => { const R = 42, gap = .13, a = i => -Math.PI/2+i*Math.PI/3, P = (t, r = R) => `${(50+r*Math.cos(t)).toFixed(2)} ${(50+r*Math.sin(t)).toFixed(2)}`, arc = (i, k) => { const s = a(i)+gap/2, e = s+(Math.PI/3-gap)*k; return `M${P(s)}A${R} ${R} 0 0 1 ${P(e)}`; };
+  return `<svg class="ring" data-g="${g}" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="第 ${v} 階段，共 6 階段">${[0,1,2,3,4,5].map(i => `<path d="${arc(i, 1)}" class="rb"/>${v > i ? `<path d="${arc(i, Math.min(1, v-i))}" class="rf" style="--i:${i}"/>` : ''}`).join('')}<text x="50" y="${txt ? 56 : 62}" text-anchor="middle" class="rn">${Number.isInteger(v) ? v : v.toFixed(1)}</text>${txt ? `<text x="50" y="73" text-anchor="middle" class="rt">${txt}</text>` : ''}</svg>`; };
 const mst = s => `<span class="mst" aria-hidden="true">${[1,2,3,4,5,6].map(i => `<i class="${i <= s ? 't'+s : ''}"></i>`).join('')}</span>`;
 
 /* 圖表框：標題、單位與資料時間、圖例、圖、來源 */
@@ -47,8 +53,10 @@ function range(id) {
 function drawCurve(svg, items, sel, names) {
   if (!svg) return; const W = svg.clientWidth; if (!W) return; const sm = W < 560, H = sm ? 250 : 330, L = 4, R = 4, B = 44, Tt = 44, iw = W-L-R, ih = H-B-Tt;
   const f = u => 1/(1+Math.exp(-8*(u-.5))), xy = u => [L+u*iw, H-B-f(u)*ih], u = s => (s-.5)/6, sh = names === WP.rstages ? RSHORT : SHORT;
-  let g = ''; for (let i = 0; i < 6; i++) { const x = L+i*iw/6; g += `<rect x="${x}" y="${Tt-14}" width="${iw/6-2}" height="${H-B-Tt+14}" fill="var(--s${i+1})" opacity=".16"/><text x="${x+iw/12}" y="${H-16}" text-anchor="middle">${sm ? sh[i] : names[i]}</text>`; }
-  g += `<path d="${Array.from({ length:61 }, (_, i) => (i ? 'L' : 'M')+xy(i/60).join(' ')).join('')}" fill="none" stroke="var(--navy)" stroke-width="2.5"/>`;
+  let g = `<defs><linearGradient id="cvg" x1="0" x2="1"><stop offset="0" stop-color="var(--s3)" stop-opacity=".02"/><stop offset="1" stop-color="var(--s5)" stop-opacity=".26"/></linearGradient><linearGradient id="cvs" x1="0" x2="1"><stop offset="0" stop-color="var(--s2)"/><stop offset="1" stop-color="var(--s6)"/></linearGradient></defs>`;
+  for (let i = 0; i < 6; i++) { const x = L+i*iw/6; g += `${i ? `<path d="M${x} ${Tt-14}V${H-B}" stroke="var(--line)"/>` : ''}<text x="${x+iw/12}" y="${H-16}" text-anchor="middle">${sm ? sh[i] : names[i]}</text>`; }
+  const line = Array.from({ length:61 }, (_, i) => (i ? 'L' : 'M')+xy(i/60).join(' ')).join('');
+  g += `<path d="${line}L${L+iw} ${H-B}L${L} ${H-B}Z" fill="url(#cvg)"/><path d="M${L} ${H-B}H${L+iw}" stroke="var(--line)"/><path class="dr" pathLength="1" d="${line}" fill="none" stroke="url(#cvs)" stroke-width="2"/>`;
   const cnt = {}; let last = '';
   const ss = sel && items.find(t => t.id === sel), sst = ss && stageOf(ss);
   [...items].sort((a, b) => (b.id === sel)-(a.id === sel)).forEach(t => { const s = stageOf(t), k = cnt[s] = (cnt[s] || 0)+1, [x, y0] = xy(u(s)), y = y0-(k-1)*17-(s === sst && k > 1 ? 6 : 0), on = t.id === sel;
@@ -83,7 +91,7 @@ function drawNet(svg, sel, node) {
   if (!svg) return; const W = svg.clientWidth; if (!W) return; const ds = ordered(), L = W < 480 ? 74 : 118, rh = 36, H = ds.length*rh+8, Y = id => 4+(ds.findIndex(d => d.id === id)+.5)*rh, av = W-L-16;
   const cur = by(WP.fusions, sel); let g = '', top = '';
   WP.fusions.forEach((f, i) => { const a = Y(f.a), b = Y(f.b), r = Math.abs(a-b)/H*av*1.28+26, d = `M${L} ${a}C${L+r} ${a} ${L+r} ${b} ${L} ${b}`, on = f.id === sel, dim = (node && f.a !== node && f.b !== node) || (cur && !on && !node);
-    const s = `<g class="hit" data-fus="${f.id}" tabindex="0" role="button" aria-label="${esc(f.name)}" data-tip="${esc(f.name)}|${WP.stages[f.stage-1]}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path class="a" d="${d}" fill="none" stroke="var(--${on ? 'navy' : 's4'})" stroke-width="${on ? 4 : 1.8}" opacity="${node && dim ? .12 : on ? 1 : cur && !node ? .42 : .9}"/></g>`; on ? top += s : g += s; });
+    const s = `<g class="hit" data-fus="${f.id}" tabindex="0" role="button" aria-label="${esc(f.name)}" data-tip="${esc(f.name)}|${WP.stages[f.stage-1]}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path class="a" d="${d}" fill="none" stroke="var(--${on ? 'navy' : 's4'})" stroke-width="${on ? 2.6 : 1.2}" opacity="${node && dim ? .12 : on ? 1 : cur && !node ? .42 : .9}"/></g>`; on ? top += s : g += s; });
   g += top;
   ds.forEach(d => { const y = Y(d.id), n = WP.fusions.filter(f => f.a === d.id || f.b === d.id).length, on = node === d.id || (cur && (cur.a === d.id || cur.b === d.id)); g += `<g class="hit" role="button" tabindex="0" data-node="${d.id}" aria-label="${d.name}，${n} 組融合"><rect x="0" y="${y-rh/2}" width="${L+10}" height="${rh}" fill="transparent"/><circle cx="${L}" cy="${y}" r="${n ? 3+Math.sqrt(n)*2.2 : 3}" fill="var(--${on ? 'navy' : n ? 's4' : 'line'})"/><text x="${L-16}" y="${y+5}" text-anchor="end" style="fill:var(--ink);font-size:${W < 480 ? 13 : 15}px;font-weight:${on ? 700 : 400}">${d.short}</text></g>`; });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
@@ -94,13 +102,36 @@ function drawLed(svg) {
   const l = by(WP.ledger, svg.dataset.led), p = l.track.filter(t => t[2] != null), W = svg.clientWidth, H = 132; if (!W) return;
   const v = p.map(t => t[2]), lo = Math.min(...v), hi = Math.max(...v), pad = (hi-lo) || 1, X = i => 34+i*(W-92)/(p.length-1), Y = x => 92-(x-lo)/pad*52;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = `<path d="M0 108H${W}" stroke="var(--line)"/><path d="${p.map((t, i) => (i ? 'L' : 'M')+X(i)+' '+Y(t[2])).join('')}" fill="none" stroke="var(--s4)" stroke-width="2.5"/>` + p.map((t, i) => { const e = i === p.length-1; return `<circle cx="${X(i)}" cy="${Y(t[2])}" r="${e ? 7 : 5}" fill="var(--${e ? 'navy' : 's4'})"/><text x="${X(i)}" y="${Y(t[2])-14}" text-anchor="middle" class="en" style="font-size:21px;fill:var(--ink)">${t[2].toLocaleString('en-US', { useGrouping: l.unit !== '年' })}</text><text x="${X(i)}" y="126" text-anchor="middle" style="font-size:13px">${t[0].slice(0, 7)}</text>`; }).join('');
+  svg.innerHTML = `<path d="M0 108H${W}" stroke="var(--line)"/><path d="${p.map((t, i) => (i ? 'L' : 'M')+X(i)+' '+Y(t[2])).join('')}" fill="none" stroke="var(--s4)" stroke-width="1.8" class="dr" pathLength="1"/>` + p.map((t, i) => { const e = i === p.length-1; return `<circle cx="${X(i)}" cy="${Y(t[2])}" r="${e ? 7 : 5}" fill="var(--${e ? 'navy' : 's4'})"/><text x="${X(i)}" y="${Y(t[2])-14}" text-anchor="middle" class="en" style="font-size:21px;fill:var(--ink)">${t[2].toLocaleString('en-US', { useGrouping: l.unit !== '年' })}</text><text x="${X(i)}" y="126" text-anchor="middle" style="font-size:13px">${t[0].slice(0, 7)}</text>`; }).join('');
 }
 
 /* 小圖 */
 const yl = s => s.replace('2024.5', '2024/5').replace('2026.3', '2026/3');
 function trend(t) {
-  const max = Math.max(...t.pts.map(p => p[1])), f = v => v.toLocaleString('en-US'), fc = t.pts.some(p => p[2]), time = /^\d/.test(t.pts[0][0]);
-  return chart({ t: t.name, u: `單位：${t.unit}${time ? `，資料時間：${yl(t.pts[0][0])} 至 ${yl(t.pts.at(-1)[0])}` : ''}`, leg: `<span><i class="sw t5"></i>${fc ? '實際值' : '統計值'}</span>${fc ? '<span><i class="sw hatch"></i>預測或估計</span>' : ''}`,
-    body: `<div class="bars" role="img" aria-label="${t.pts.map(p => `${yl(p[0])} 為 ${f(p[1])}`).join('，')}">${t.pts.map(p => `<div data-tip="${yl(p[0])}|${f(p[1])}${p[2] ? '（預測）' : ''}"><b class="num">${f(p[1])}</b><i class="${p[2] ? 'f' : ''}" style="height:${p[1]/max*142}px"></i></div>`).join('')}</div><div class="xl">${t.pts.map(p => `<span>${yl(p[0])}</span>`).join('')}</div>`, foot: `${t.note}。${src(t.src)}` });
+  const v = t.pts.map(p => p[1]), max = Math.max(...v), f = x => x.toLocaleString('en-US'), fc = t.pts.some(p => p[2]), time = /^\d/.test(t.pts[0][0]), g = grpOf(t.dom);
+  const u = `單位：${t.unit}${time ? `，資料時間：${yl(t.pts[0][0])} 至 ${yl(t.pts.at(-1)[0])}` : ''}`, foot = `${t.note}。${src(t.src)}`, say = `role="img" aria-label="${t.pts.map(p => `${yl(p[0])} 為 ${f(p[1])}`).join('，')}"`;
+  if (!time) return chart({ t: t.name, u, body: `<div class="lol" data-g="${g}" ${say}>${t.pts.map(p => `<div><span>${p[0]}</span><i><b style="width:${p[1]/max*100}%"></b></i><span class="num">${f(p[1])}</span></div>`).join('')}</div>`, foot });
+  /* 線從零開始，橫軸依實際年份排列；虛線是預測或估計 */
+  const W = 360, H = 190, x0 = +t.pts[0][0], x1 = +t.pts.at(-1)[0], X = p => 26+(+p[0]-x0)/(x1-x0)*(W-62), Y = p => 154-p[1]/max*112, L = (a, b) => `M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}`, an = i => t.pts[i+1] && X(t.pts[i+1])-X(t.pts[i]) < 46 ? 'end' : i && X(t.pts[i])-X(t.pts[i-1]) < 46 ? 'start' : 'middle', dx = i => ({ end:3, start:-3, middle:0 })[an(i)];
+  return chart({ t: t.name, u, leg: fc ? '<span><i class="ln"></i>實際值</span><span><i class="ln d"></i>預測或估計</span>' : '',
+    body: `<svg class="trd" data-g="${g}" viewBox="0 0 ${W} ${H}" ${say}><path d="M${X(t.pts[0])} 154${t.pts.map(p => `L${X(p)} ${Y(p)}`).join('')}V154Z" class="ar"/><path d="M8 154H${W-8}" stroke="var(--line)"/>${t.pts.slice(1).map((p, i) => `<path d="${L(t.pts[i], p)}" class="${p[2] ? 'pj' : 'dr'}" pathLength="1"/>`).join('')}${t.pts.map((p, i) => `<circle cx="${X(p)}" cy="${Y(p)}" r="4" class="${p[2] ? 'po' : 'pt'}"/><text x="${X(p)+dx(i)}" y="${Y(p)-13}" text-anchor="${an(i)}" class="en" style="font-size:19px;fill:var(--ink)">${f(p[1])}</text><text x="${X(p)+dx(i)}" y="177" text-anchor="${an(i)}">${yl(p[0])}</text>`).join('')}</svg>`, foot });
+}
+
+/* 關聯圖：左邊影響它，右邊被它影響；線的顏色由起點領域過渡到終點領域 */
+function drawEgo(svg, id) {
+  if (!svg) return; const W = svg.clientWidth, gv = d => `var(--g-${grpOf(d)})`; if (!W) return;
+  if (W < 640) { /* 窄螢幕改成直向的樹：上面影響它，下面被它影響 */
+    const m = T(id), I = WP.links.filter(l => l.b === id), O = WP.links.filter(l => l.a === id), h = 56, y0 = I.length*h+34; let q = '';
+    [...I.map((l, k) => [l, T(l.a), k*h+26, 1]), ...O.map((l, k) => [l, T(l.b), y0+48+k*h, 0])].forEach(([l, o, y, up]) => { q += `<path class="dr" pathLength="1" d="M16 ${y0}V${up ? y+12 : y-12}Q16 ${y} 28 ${y}H38" fill="none" stroke="${gv(up ? o.dom : m.dom)}" stroke-width="1.5"${l.ev === 'A' ? '' : ' opacity=".6"'}/><a href="#t-${o.id}" class="hit" aria-label="${esc(o.name)}：${esc(l.why)}"><rect x="30" y="${y-h/2}" width="${W-30}" height="${h}" fill="transparent"/><circle cx="43" cy="${y}" r="5" fill="${gv(o.dom)}"/><text x="60" y="${y-1}" style="fill:var(--ink);font-size:16px;font-weight:600">${esc(o.name)}</text><text x="60" y="${y+18}" style="font-size:14px">${esc(l.why)}</text></a>`; });
+    const H = y0+48+Math.max(0, O.length-1)*h+36; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = q+`<circle cx="16" cy="${y0}" r="12" fill="var(--bg)" stroke="${gv(m.dom)}" stroke-width="1.4"/><circle cx="16" cy="${y0}" r="5.5" fill="${gv(m.dom)}"/><text x="38" y="${y0+6}" style="fill:var(--ink);font-size:17px;font-weight:600">${esc(m.name)}</text>`; return; }
+  const me = T(id), inn = WP.links.filter(l => l.b === id), out = WP.links.filter(l => l.a === id), sm = false, rh = 54, H = Math.max(inn.length, out.length, 2)*rh+36, cx = W/2, cy = H/2, xi = sm ? 8 : W*.27, xo = sm ? W-8 : W*.73;
+  const y = (l, i) => H/2+(i-(l.length-1)/2)*rh; let g = '', d = '<defs>';
+  const side = (l, k, right) => { const o = T(right ? l.b : l.a), Y = y(right ? out : inn, k), x = right ? xo : xi, a = gv(right ? me.dom : o.dom), b = gv(right ? o.dom : me.dom), gid = 'eg'+l.id, sx = right ? cx+30 : x+(sm ? 0 : 12), ex = right ? x-(sm ? 0 : 12) : cx-30, y1 = right ? cy : Y, y2 = right ? Y : cy;
+    d += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${sx}" x2="${ex}" y1="0" y2="0"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+    g += `<path class="dr" pathLength="1" d="M${sx} ${y1}C${(sx+ex)/2} ${y1} ${(sx+ex)/2} ${y2} ${ex} ${y2}" fill="none" stroke="url(#${gid})" stroke-width="1.6"${l.ev === 'A' ? '' : ' opacity=".6"'}/>`;
+    const an = sm ? (right ? 'end' : 'start') : right ? 'start' : 'end', tx = sm ? x : right ? x+6 : x-6;
+    g += `<a href="#t-${o.id}" class="hit" data-tip="${esc(o.name)}|${esc(l.why)}（${WP.evidence[l.ev][0]}）" aria-label="${esc(o.name)}：${esc(l.why)}"><rect x="${right ? (sm ? cx+34 : x) : 0}" y="${Y-rh/2+3}" width="${sm ? cx-34 : W*.27}" height="${rh-6}" fill="transparent"/><circle cx="${sm ? (right ? x-3 : x+3) : x}" cy="${sm ? Y+13 : Y}" r="4.5" fill="${gv(o.dom)}"/><text x="${tx+(sm ? 0 : right ? 6 : -6)}" y="${Y-1}" text-anchor="${an}" style="fill:var(--ink);font-size:${sm ? 14 : 16}px;font-weight:600">${esc(sm && o.name.length > 9 ? o.name.slice(0, 8)+'…' : o.name)}</text><text x="${tx+(sm ? (right ? -10 : 10) : right ? 6 : -6)}" y="${Y+18}" text-anchor="${an}" style="font-size:13px">${esc(l.why.length > (sm ? 11 : 18) ? l.why.slice(0, sm ? 10 : 17)+'…' : l.why)}</text></a>`; };
+  inn.forEach((l, k) => side(l, k, false)); out.forEach((l, k) => side(l, k, true)); const c = gv(me.dom);
+  g += `<circle cx="${cx}" cy="${cy}" r="30" fill="${c}" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="${cx}" cy="${cy}" r="8" fill="${c}"/>${sm ? '' : `<text x="${cx}" y="${cy+52}" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:600">${esc(me.name)}</text>`}`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H+(sm ? 0 : 30)}`); svg.setAttribute('height', H+(sm ? 0 : 30)); svg.innerHTML = d+'</defs>'+g;
 }

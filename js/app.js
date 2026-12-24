@@ -1,33 +1,40 @@
 /* 路由、分析面板、搜尋、提示、深淺色與啟動 */
 {
-const NAV = [['home','地球'],['overview','總覽'],['radar','未來雷達'],['research','學術研究'],['cross','跨領域'],['domains','領域'],['global','全球'],['culture','文化'],['business','機會'],['brief','週報'],['data','資料']];
+const NAV = [['home','地球','旋轉、點擊，走進任何一個領域'],['overview','總覽','所有主題走到哪個階段'],['radar','未來雷達','44 個訊號、趨勢與情境'],['research','學術研究','論文、已知與未解問題'],['cross','跨領域','影響追蹤與融合網絡'],['domains','領域','20 個領域與全部主題'],['global','全球','七個地區的相對位置'],['culture','文化','娛樂、遊戲、音樂與創作'],['business','機會','依你的權重排序'],['brief','週報','每週未來報告'],['watch','我的追蹤','收藏的主題、訊號與觀察'],['data','資料','來源、限制與判斷標準']], MAIN = 9;
 const root = document.documentElement;
 const ROUTE = { d:'domains', t:'domains', s:'radar', f:'cross', x:'cross', o:'business', r:'research', q:'research' };
-let last = '', then = '';
+let last = '', then = '', here = 'home';
 window.go = h => { location.hash = h; };
 window.toast = t => { $$('.toast').forEach(x => x.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2600); };
 window.render = keep => {
   const h = location.hash.slice(1) || 'home', gm = Explore.is(h), m = h.match(/^([dtsfoxrq])-([a-z0-9]+)$/), key = gm ? 'home' : m ? (m[1] === 'd' || m[1] === 't' ? m[1] : ROUTE[m[1]]) : Object.hasOwn(V, h) ? h : 'home', fn = V[key], y = scrollY;
-  if (key === 'home' && Explore.live) { if (keep) Explore.refresh(); else { closeSig(); Explore.nav(h); last = h; menu(false); } return; }
+  if (key === 'home' && Explore.live) { if (keep) Explore.refresh(); else { closeSig(); Explore.nav(h); last = h; here = 'home'; pop(''); } return; }
   const paint = () => {
     ros.forEach(r => r.disconnect()); ros = []; if (!keep) closeSig();
     Explore.leave(); root.toggleAttribute('data-globe', key === 'home');
     const v = key === 'home' ? Explore.view(h) : fn(m ? m[2] : '', m ? m[1] : ''); $('#main').innerHTML = v.html;
-    const cur = m && !gm ? ROUTE[m[1]] : key, nav = NAV.map(([k, t]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ''}>${t}</a>`).join(''); $('#nav').innerHTML = nav; $('#fnav').innerHTML = nav;
+    const cur = m && !gm ? ROUTE[m[1]] : key, link = ([k, t]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ''}>${t}</a>`; here = cur; if (key !== 'home') { $('#nav').innerHTML = NAV.slice(0, MAIN).map(link).join(''); $('#nav').setAttribute('aria-label', '主選單'); } $('#fnav').innerHTML = NAV.map(link).join('');
     if (!keep) scrollTo(0, 0); v.mount && v.mount(); if (keep) scrollTo(0, y);
     if (last && !keep && !(key === 'home' && location.hash.includes('-'))) { const t = $('#main h1'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll:true }); } }
     if (then) { const i = then; then = ''; requestAnimationFrame(() => document.getElementById(i)?.scrollIntoView()); }
-    last = h; menu(false); spy();
+    last = h; pop(''); spy(); reveal(); $('#main').removeAttribute('aria-busy');
   };
   document.startViewTransition && last && !keep && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(paint) : paint();
 };
-const menu = o => { $('#nav').classList.toggle('open', o); $('#btn-menu').setAttribute('aria-expanded', o); $('#btn-menu').textContent = o ? '關閉' : '選單'; };
-$('#btn-menu').onclick = () => menu(!$('#nav').classList.contains('open'));
+/* 選單與設定：同一時間只開一個 */
+const conf = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, keep_ = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const SET = [['mode','內容頁外觀',[['dark','深色'],['light','淺色']]],['motion','動畫',[['','跟隨系統'],['full','完整'],['less','減少']]],['quality','地球效能',[['','自動'],['high','高畫質'],['saver','省電']]],['globe','地球顯示',[['','3D'],['2d','平面']]]];
+const cfg = k => k === 'mode' ? root.dataset.mode === 'dark' ? 'dark' : 'light' : conf('wp-'+k);
+let popped = '';
+const pop = w => { const o = $('.pop'); if (o) o.remove(); ['menu','set'].forEach(k => $('#btn-'+k).setAttribute('aria-expanded', w === k)); popped = w; if (!w) return; const d = document.createElement('div'); d.className = 'pop glass '+w; d.id = 'pop';
+  d.innerHTML = w === 'menu' ? `<nav class="pgs" aria-label="全部頁面">${NAV.map(([k, t, p]) => `<a href="#${k}"${here === k ? ' aria-current="page"' : ''}><b>${t}</b><small>${p}</small></a>`).join('')}</nav>` : SET.map(([k, t, l]) => `<fieldset><legend>${t}</legend><div class="seg">${l.map(([v, n]) => `<button type="button" data-set="${k}" data-v="${v}" aria-pressed="${cfg(k) === v}">${n}</button>`).join('')}</div></fieldset>`).join('')+'<p class="small mute">省電模式會關掉自轉、流動與玻璃模糊。地球首頁維持深色。</p>'; document.body.append(d); $('a,button', d).focus({ preventScroll:true }); };
+const look = () => { const q = conf('wp-quality'), m = conf('wp-motion'); q ? root.dataset.quality = q : delete root.dataset.quality; m ? root.dataset.motion = m : delete root.dataset.motion; }; look();
+$('#btn-menu').onclick = () => pop(popped === 'menu' ? '' : 'menu'); $('#btn-set').onclick = () => pop(popped === 'set' ? '' : 'set');
+document.addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (b) { const k = b.dataset.set, v = b.dataset.v, old = cfg(k); if (v === old) return; keep_('wp-'+k, v); if (k === 'mode') { v === 'dark' ? root.dataset.mode = 'dark' : delete root.dataset.mode; if (Explore.live) toast(v === 'dark' ? '其他頁面使用深色' : '其他頁面使用淺色，地球維持深色'); } look(); $$(`[data-set="${k}"]`).forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); if ((k === 'quality' || k === 'globe') && Globe.ready) { toast('重新載入地球以套用設定'); setTimeout(() => location.reload(), 700); } else Globe.refresh?.(); return; } if (popped && !e.target.closest('#pop,#btn-menu,#btn-set')) pop(''); }, true);
+const badge = () => { const n = Store.watch.size; $('#n-watch').textContent = n || ''; $('#btn-watch').setAttribute('aria-label', `我的追蹤，${n} 項`); };
+/* 圖表進入畫面時才依序呈現；不支援或減少動態時直接顯示 */
+let io; const reveal = () => { io?.disconnect(); const m = conf('wp-motion'); if (m === 'less' || (m !== 'full' && matchMedia('(prefers-reduced-motion:reduce)').matches) || !('IntersectionObserver' in window)) return; const v = innerHeight; io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('wait'); io.unobserve(x.target); } }), { rootMargin:'0px 0px -8% 0px' }); $$('#main .chart,#main .led,#main .ring').forEach(c => { if (c.getBoundingClientRect().top > v*.9) { c.classList.add('wait'); io.observe(c); } }); };
 addEventListener('hashchange', () => { closeSearch(); render(); });
-
-/* 深色分析模式 */
-const modeText = () => { $('#btn-mode').textContent = root.dataset.mode === 'dark' ? '淺色' : '深色'; $('#btn-mode').setAttribute('aria-label', root.dataset.mode === 'dark' ? '切換成淺色介面' : '切換成深色分析模式'); };
-$('#btn-mode').onclick = () => { root.dataset.mode === 'dark' ? delete root.dataset.mode : root.dataset.mode = 'dark'; if (Explore.live) toast(root.dataset.mode === 'dark' ? '其他頁面使用深色' : '其他頁面使用淺色，地球維持深色'); try { localStorage.setItem('wp-mode', root.dataset.mode || 'light'); } catch (e) {} modeText(); }; modeText();
 
 /* 訊號分析面板 */
 let back;
@@ -48,7 +55,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('svg [role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles:true })); }
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
-  if (e.key === 'Escape') { box ? closeSearch() : closeSig(); menu(false); }
+  if (e.key === 'Escape') { box ? closeSearch() : popped ? pop('') : closeSig(); }
 });
 
 let tip; const hide = () => { if (tip) { tip.remove(); tip = null; } };
@@ -65,19 +72,21 @@ let box, sel = 0, sback;
 const closeSearch = () => { if (box) { box.remove(); box = null; document.body.style.overflow = ''; sback?.isConnected && sback.focus(); } };
 const openSearch = () => {
   if (box) return; sback = document.activeElement; box = document.createElement('div'); box.className = 'search'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '搜尋');
-  box.innerHTML = '<div class="wrap"><div class="hd"><input id="sq" type="search" aria-label="搜尋全站" placeholder="搜尋任何領域、研究或問題" autocomplete="off"><button type="button" class="tbtn" id="sx">關閉</button></div><div id="sr"></div></div>';
+  box.innerHTML = '<div class="box glass"><div class="hd"><input id="sq" type="search" aria-label="搜尋全站" placeholder="搜尋任何領域、研究或問題" autocomplete="off"><button type="button" class="tbtn" id="sx">關閉</button></div><div id="sr"></div></div>';
   document.body.append(box); document.body.style.overflow = 'hidden';
   const run = () => { const k = $('#sq').value.trim().toLowerCase().split(/\s+/).filter(Boolean); sel = 0;
-    const l = k.length ? INDEX.map(x => { const n = x[1].toLowerCase(), all = (x[1]+x[2]+x[4]).toLowerCase(); return k.every(w => all.includes(w)) ? [k.every(w => n.includes(w)) ? 0 : 1, x] : null; }).filter(Boolean).sort((a, b) => a[0]-b[0]).slice(0, 40).map(x => x[1]) : INDEX.filter(x => ['d-science','t-entomology','q-q1','s-s34','r-r1','t-games','o-o13'].includes(x[3]));
+    const l = k.length ? INDEX.map(x => { const n = x[1].toLowerCase(), all = (x[1]+x[2]+x[4]).toLowerCase(); return k.every(w => all.includes(w)) ? [k.every(w => n.includes(w)) ? 0 : 1, x] : null; }).filter(Boolean).sort((a, b) => a[0]-b[0]).slice(0, 30).map(x => x[1]) : INDEX.filter(x => ['d-science','t-entomology','q-q1','s-s34','r-r1','t-games','o-o13'].includes(x[3]));
     const to = h => Explore.live && /^[dtso]-/.test(h) ? 'g-'+h : h;
-    $('#sr').innerHTML = (k.length ? '' : '<p class="small mute" style="margin-bottom:8px">可以從這些開始</p>') + (l.map((x, i) => `<a href="#${to(x[3])}" class="${i ? '' : 'sel'}"><span class="mute">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></a>`).join('') || '<p class="empty">找不到相關內容。試試較短的詞，例如「昆蟲」或「台積電」。</p>'); };
-  $('#sq').oninput = run; $('#sx').onclick = closeSearch; run(); $('#sq').focus(); box.onclick = e => { if (e.target.closest('a')) setTimeout(closeSearch); };
+    const dot = x => { const [p, i] = [x[3][0], x[3].slice(2)], d = p === 'd' ? i : p === 't' ? T(i).dom : p === 's' ? by(WP.signals, i).dom : p === 'o' ? by(WP.opps, i).dom : p === 'q' ? by(WP.problems, i).dom : p === 'r' ? T(by(WP.papers, i).topic).dom : ''; return d ? ` data-g="${grpOf(d)}"` : ''; }, kinds = [...new Set(l.map(x => x[0]))]; let n = 0;
+    const item = x => `<a href="#${to(x[3])}" class="${n ? '' : 'sel'}" style="animation-delay:${Math.min(n++, 9)*18}ms"><i class="gd0"${dot(x)}></i><span><b>${x[1]}</b><small>${x[2]}</small></span>${x[3][0] === 't' ? mst(stageOf(T(x[3].slice(2)))) : '<span></span>'}</a>`;
+    $('#sr').innerHTML = !l.length ? '<p class="empty" style="padding:24px 14px">找不到相關內容。試試較短的詞，例如「昆蟲」或「台積電」。</p>' : k.length ? kinds.map(t => `<div><h4>${t}</h4>${l.filter(x => x[0] === t).map(item).join('')}</div>`).join('') : `<div><h4>可以從這些開始</h4>${l.map(item).join('')}</div>`; };
+  $('#sq').oninput = run; $('#sx').onclick = closeSearch; run(); $('#sq').focus(); box.onclick = e => { if (e.target === box || e.target.closest('a')) setTimeout(closeSearch); };
   box.onkeydown = e => { const a = $$('#sr a'); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(a.length-1, sel+(e.key === 'ArrowDown' ? 1 : -1))); a.forEach((x, i) => x.classList.toggle('sel', i === sel)); a[sel]?.scrollIntoView({ block:'nearest' }); } if (e.key === 'Enter' && e.target.id === 'sq' && a[sel]) a[sel].click();
     if (e.key === 'Tab') { const f = $$('input,button,a', box); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } } };
 };
 $('#btn-search').onclick = openSearch;
 
-Store.on(() => { const a = document.activeElement; if (box || $('#drawer') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return; render(true); });
+Store.on(badge); Store.on(() => { const a = document.activeElement; if (box || $('#drawer') || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return; render(true); });
 window.claude?.hot?.snapshot?.(() => ({ draft }));
 const boot = d => { if (d && d.draft) Object.assign(draft, d.draft); render(); Store.init(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
