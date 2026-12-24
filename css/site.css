@@ -585,3 +585,16 @@ code{font:400 .92em/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--g
 .mig .z{display:none}
 .aud>div{padding-left:0}
 .aud summary{grid-template-columns:3em minmax(0,1fr) auto}}
+
+/* 研究品質明細、資料現況 */
+.aud.pl summary{grid-template-columns:minmax(0,1fr) auto}
+.aud.pl>div{padding-left:0}.aud.pl .li{max-height:none}
+.aud code,.note code{overflow-wrap:anywhere;white-space:normal}
+.kv dd .li{margin:0}
+.cpl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px var(--gap);align-items:center;border-top:1px solid var(--line);padding-block:14px}
+.cpl dt{font-weight:600}
+.cpl dt small{display:block;color:var(--mute);font-size:14px;font-weight:400;line-height:1.5}
+.cpl dd{display:grid;grid-template-columns:minmax(0,1fr) 3.2em 6em;gap:14px;align-items:center;margin:0}
+.cpl dd i{display:block;height:8px;border-radius:4px;background:linear-gradient(to right,var(--navy) var(--w),var(--line) var(--w))}
+.cpl dd small{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:860px){.aus{gap:22px}.aud.pl summary{grid-template-columns:minmax(0,1fr) auto}.cpl>div{grid-template-columns:minmax(0,1fr)}}

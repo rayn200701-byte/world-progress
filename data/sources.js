@@ -57,7 +57,7 @@ WP.sources = {
   imf: ['IMF：World Economic Outlook, October 2026', 'https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026', '2026-10-13', '高', 1],
   imfnews: ['NBC Chicago：IMF 上修 2026 成長預測', 'https://www.nbcchicago.com/news/national-international/imf-forecast-world-growth-risks-ai-boom-debt/4001724/', '2026-10-13', '中', 1],
   imfjan: ['The Daily Star／路透：IMF 2026 年 1 月預測', 'https://www.thedailystar.net/business/global-economy/news/imf-sees-steady-global-growth-2026-ai-boom-offsets-trade-headwinds-4084881', '2026-01', '中', 1],
-  imfjul: ['IMF：WEO Update, July 2026', 'https://www.imf.org/en/news/seminars/conferences/2026/07/08/weo-update-press-briefing-july-2026', '2026-07-08', '高', 1],
+  imfjul: ['IMF：WEO Update, July 2026', 'https://www.imf.org/en/publications/weo/issues/2026/07/08/world-economic-outlook-update-july-2026', '2026-07-08', '高', 1],
   bis: ['BIS CPMI：2025 央行代幣化與數位貨幣調查', 'https://www.bis.org/publications/cpmi-brief-14-setting-foundation---results-2025-bis-survey-tokenisation--retail-central-bank-digital', '2026-12-18', '高', 1],
   bisaer: ['BIS：Annual Economic Report 2026 第三章', 'https://www.bis.org/publ/arpdf/ar2026e3.htm', '2026-06-23', '高', 1],
   unctad: ['UNCTAD：Global Trade Update（2026 年 12 月）', 'https://unctad.org/publication/global-trade-update-december-2026', '2026-12-03', '高', 1],

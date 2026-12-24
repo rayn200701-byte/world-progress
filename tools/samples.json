@@ -1,0 +1,5974 @@
+{
+"note": "每個主題以固定亂數種子隨機抽 10 篇。relevant 是只看標題判斷相關的篇數，沒有讀全文",
+"topics": {
+"agents": {
+"q": "\"LLM agents\" OR \"language model agents\" OR \"agentic AI\" OR \"LLM-based agents\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4415311558",
+"RadFabric: Agentic AI System with Reasoning Capability for Radiology"
+],
+[
+"W7216535446",
+"Multi-Agentic AI Systems: A Comprehensive Framework for Enterprise Digital Transformation"
+],
+[
+"W7147137927",
+"Reducing hullucination of Generative AI via Agentic AI and Edge Computing"
+],
+[
+"W7169757441",
+"Time-Varying Operational Graph Reasoning and Risk-Constrained Repair Planning for Tool-Augmented Large Language Model Agents"
+],
+[
+"W7236068591",
+"Enterprise Cloud Operations with Agentic AI for Autonomous Infrastructure Automation and Intelligent Adaptive Governance"
+],
+[
+"W7117412536",
+"Applied Agentic AI for Organizational Transformation"
+],
+[
+"W4415782678",
+"Multidisciplinary large language model agent teams for precision oncology enhance complex gynecologic oncology decision support"
+],
+[
+"W7114789711",
+"Reflecting with Two Voices: A Co-Adaptive Dual-Strategy Framework for LLM-Based Agent Decision Making"
+],
+[
+"W4415141208",
+"Value-based large language model agent simulation for mutual evaluation of trust and interpersonal closeness"
+],
+[
+"W7239876579",
+"EVALUATING RELIABILITY RISKS AND FAILURE PROPAGATION IN AUTONOMOUS MULTI-STEP AGENTIC AI FRAMEWORKS"
+]
+]
+},
+"llm": {
+"q": "\"large language model\" OR \"large language models\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W4415818364",
+"From Knowledge Extraction to Assertive Response: An LLM Chatbot for Information Retrieval in Telemedicine Systems"
+],
+[
+"W4367668444",
+"Performance of ChatGPT on the Plastic Surgery Inservice Training Examination"
+],
+[
+"W4390534612",
+"The Potential Utility of Large Language Models in Molecular Pathology"
+],
+[
+"W4413443390",
+"The Rise of Foundation Models in Industry: A Cross Domain Survey of LLM Applications in Healthcare, Finance, Legal, and Education"
+],
+[
+"W4415916254",
+"Generating Accurate and Detailed Captions for High-Resolution Images"
+],
+[
+"W4405079333",
+"Towards a personalized AI assistant to learn machine learning"
+],
+[
+"W4414172753",
+"Bridging Expertise Gaps: The Role of LLMs in Human-AI Collaboration for Cybersecurity"
+],
+[
+"W4416286400",
+"Spatial Knowledge Graph-Guided Multimodal Synthesis"
+],
+[
+"W4415754009",
+"Nonlinear transformation of probabilities by large language models"
+],
+[
+"W4416054920",
+"FABRIC: Framework for Agent-Based Realistic Intelligence Creation"
+]
+]
+},
+"agi": {
+"q": "\"artificial general intelligence\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2966081953",
+"Towards artificial general intelligence with hybrid Tianjic chip architecture"
+],
+[
+"W4403737232",
+"Imago Dei, Imago AI: Does Artificial General Intelligence (AGI) Bear the Image of God?"
+],
+[
+"W4221140764",
+"Approaches to Artificial General Intelligence: An Analysis"
+],
+[
+"W4410071365",
+"Reinforcement Learning Techniques for Artificial General Intelligence under Embedded Ethical and Regulatory Constraints in Censored Data Environments"
+],
+[
+"W4317927152",
+"Ontoepisociophylogenetic development of artificial general intelligence systems based on multi-agent neurocognitive architecture"
+],
+[
+"W4312630972",
+"The architecture of non-local semantics for artificial general intelligence"
+],
+[
+"W4406619528",
+"Can Socially Minded Governance Control the Artificial General Intelligence Beast?"
+],
+[
+"W4411444543",
+"Artificial General Intelligence Latent Assembly and Modular Behaviour (AGI-LAMB)"
+],
+[
+"W4360979848",
+"Symbiosis, not alignment, as the goal for liberal democracies in the transition to artificial general intelligence"
+],
+[
+"W7112838368",
+"Evaluation 1 of \"Long term cost-effectiveness of resilient foods for global catastrophes compared to artificial general intelligence safety\""
+]
+]
+},
+"quantum": {
+"q": "\"quantum computing\" OR \"quantum computer\" OR \"quantum error correction\" OR \"quantum processor\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4406710278",
+"The Impact of Quantum Computing on Cryptographic Systems: Urgency of Quantum-Resistant Algorithms and Practical Applications in Cryptography"
+],
+[
+"W4409679061",
+"Many-body approach to projective solution of generalized operators: Formulation and application to quantum computing"
+],
+[
+"W3006217982",
+"Quantum Computer Crosscheck"
+],
+[
+"W3209328251",
+"Small-world complex network generation on a digital quantum processor"
+],
+[
+"W2612208110",
+"Categories and Quantum Computing"
+],
+[
+"W4414866468",
+"A Resource-Virtualized and Hardware-Aware Quantum Compilation Framework for Real Quantum Computing Processors"
+],
+[
+"W2771715674",
+"Bravyi-Kitaev Superfast simulation of electronic structure on a quantum computer"
+],
+[
+"W4396531543",
+"Universal imaginary-time critical dynamics on a quantum computer"
+],
+[
+"W3191795768",
+"A bibliometric analysis of quantum computing literature: mapping and evidences from scopus"
+],
+[
+"W4404363467",
+"Research on Financial Market Prediction Model Based on Big Data and Quantum Computing"
+]
+]
+},
+"chips": {
+"q": "\"semiconductor manufacturing\" OR \"advanced packaging\" OR \"gate-all-around\" OR \"extreme ultraviolet lithography\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2508636724",
+"Risk-Controlled Product Mix Planning in Semiconductor Manufacturing Using Simulation Optimization"
+],
+[
+"W4409920307",
+"Design and performance analysis of heterojunction dual wire gate all around nanosheet field effect transistor"
+],
+[
+"W2946149375",
+"Subthreshold Modeling of Triple Material Gate-All-Around Junctionless Tunnel FET with Germanium and High-K Gate Dielectric Material"
+],
+[
+"W2999693091",
+"Design study of the gate-all-around silicon nanosheet MOSFETs"
+],
+[
+"W2409274222",
+"Site-specific Analysis of Advanced Packaging Enabled By Focused Ion Beams"
+],
+[
+"W3010038837",
+"Attenuated phase shift mask using platinum phase shifter for high numerical aperture extreme ultraviolet lithography"
+],
+[
+"W2943124090",
+"Advanced Packaging for Next Generation Imaging and Sensor Devices"
+],
+[
+"W4404914541",
+"HotspotFusion: A Generative AI Approach to Predicting CMP Hotspot in Semiconductor Manufacturing"
+],
+[
+"W3027332615",
+"CORRECTED DRAIN CURRENT MODEL FOR SCHOTTKY BARRIER CYLINDRICAL GATE ALL AROUND FET CONSIDERING QUANTUM MECHANICAL EFFECTS"
+],
+[
+"W4200224444",
+"Using Explainable Artificial Intelligence to Improve Process Quality: Evidence from Semiconductor Manufacturing"
+]
+]
+},
+"datacenter": {
+"q": "\"data center\" OR \"data centers\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4386070975",
+"Parameterized deep reinforcement learning with hybrid action space for energy efficient data center networks"
+],
+[
+"W2607273938",
+"Flexible Network Architecture and Provisioning Strategy for Geographically Distributed Metro Data Centers"
+],
+[
+"W2973032897",
+"The Numerical Simulation of the Airflow Distribution and Energy Efficiency in Data Centers with Three Types of Aisle Layout"
+],
+[
+"W2344197414",
+"Energy-Efficient Virtual Machines Scheduling in Multi-Tenant Data Centers"
+],
+[
+"W2974288101",
+"Formal models for safety and performance analysis of a data center system"
+],
+[
+"W2737875550",
+"Establecimiento de entregables para la implementación de ISO 27002:2013, respecto al Dominio 9,11,14 para el data center de la UNEPBA"
+],
+[
+"W2259843819",
+"Energy Efficient Live Virtual Machine Provisioning at Cloud Data Centers - A Comparative Study"
+],
+[
+"W3120648634",
+"Toward Enhancing the Energy Efficiency and Minimizing the SLA Violations in Cloud Data Centers"
+],
+[
+"W1979085078",
+"Greening Multi-Tenant Data Center Demand Response"
+],
+[
+"W2923042992",
+"Rendition Assay of Fat data Center and Hone the Power Dissipation (RAPD)"
+]
+]
+},
+"humanoid": {
+"q": "\"humanoid robot\" OR \"humanoid robots\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W2533604702",
+"Generation of rhythmic hand movements in humanoid robots by a neural imitation learning architecture"
+],
+[
+"W4415901041",
+"The first symbiotic multispecies robot: Gakutensoku’s symbiotic cosmos"
+],
+[
+"W4410216351",
+"A nodes-based topology optimization method for thermal designs of hydraulic humanoid robot"
+],
+[
+"W4390856203",
+"Robust Bipedal Walking With Closed-Loop MPC: Adios Stabilizers"
+],
+[
+"W3106151394",
+"Gathering Announcement of Global Summit on Humanoid Robotics and IOT"
+],
+[
+"W2919675949",
+"A Hybrid SLAM and Object Recognition System for Pepper Robot"
+],
+[
+"W2974141411",
+"Enhancing listening capability of humanoid robot by reduction of stationary ego‐noise"
+],
+[
+"W4411919809",
+"Full‐Body Optimization‐Based Bipedal Walking Control With Task‐Space Inverse Dynamics and Virtual Constraints"
+],
+[
+"W3000478773",
+"Research on humanoid robot grasp object"
+],
+[
+"W2790952658",
+"An ocular biomechanic model for dynamic simulation of different eye movements"
+]
+]
+},
+"indrobot": {
+"q": "\"industrial robot\" OR \"industrial robots\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W2963052535",
+"Digital Human and Robot Simulation in Automotive Assembly using Siemens Process Simulate: A Feasibility Study"
+],
+[
+"W4390343791",
+"Vision based control strategy to suppress residual vibration of flexible beams for robotic assembly using wrist motion"
+],
+[
+"W4409978107",
+"The role of artificial intelligence in general, and large language models specifically, for understanding addictive behaviors"
+],
+[
+"W4393437520",
+"Field Empirical Research on Generative Artificial Intelligence Job File Generation and Worker Behavior Issues"
+],
+[
+"W4309209702",
+"Remote Laboratory as an Educational Tool in Robotics Experimental Course"
+],
+[
+"W4413683264",
+"Time-Optimal Trajectory Planning for Industrial Robots Based on Improved Fire Hawk Optimizer"
+],
+[
+"W2761690336",
+"Mathematical Models of the Control Systems for Calibration of the Tools' Orientation for the Industrial Robots"
+],
+[
+"W2995130175",
+"External Torque Estimation for an Industrial Robot Arm using Joint Torsion and Motor Current Measurements"
+],
+[
+"W2397341981",
+"Design and Control of the Master Arm for Control of Industrial Robot Arm"
+],
+[
+"W7171388530",
+"Autonomous Robotic Calibration Techniques for High-Precision Manufacturing"
+]
+]
+},
+"biorobot": {
+"q": "\"bio-inspired robot\" OR \"quadruped robot\" OR \"legged robot\" OR \"robotic fish\" OR \"insect-scale robot\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W7251855766",
+"Robust adaptive dynamic surface control for hydraulic quadruped robot hip joint"
+],
+[
+"W4400941040",
+"Investigating the Influence of Counterflow Regions on the Hydrodynamic Performance of Biomimetic Robotic Fish"
+],
+[
+"W2766818298",
+"Efficient motion generation for a six-legged robot walking on irregular terrain via integrated foothold selection and optimization-based whole-body planning"
+],
+[
+"W4403747281",
+"Galileo: A Pseudospectral Collocation Framework for Legged Robots"
+],
+[
+"W3041649572",
+"TAOYAKA V: a multi-legged robot, successfully combining walking and climbing mechanisms"
+],
+[
+"W4408564392",
+"An energy-efficient obstacle-crossing control framework for quadruped robots"
+],
+[
+"W2244770230",
+"A Wheel-legged Robot with Active Waist Joint: Design, Analysis, and Experimental Results"
+],
+[
+"W3080662046",
+"Generic Neural Locomotion Control Framework for Legged Robots"
+],
+[
+"W2732615505",
+"The Quasi-Passive Quadruped Robot walking: PASIQUAD"
+],
+[
+"W4414976834",
+"An interval number optimization algorithm for path planning of robotic fish in the uncertain environment with ocean currents"
+]
+]
+},
+"robocontrol": {
+"q": "\"robot learning\" OR \"vision-language-action\" OR \"robotic manipulation\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W3041164983",
+"Robot learning from demonstration for path planning: A review"
+],
+[
+"W2817194457",
+"Acquisition of Viewpoint Transformation and Action Mappings via Sequence to Sequence Imitative Learning by Deep Neural Networks"
+],
+[
+"W2322228465",
+"Climbing Quadruped Robot for Nondestructive Testing"
+],
+[
+"W2904120361",
+"Investigation on the impact of nongeometric uncertainty in dynamic performance of serial and parallel robot manipulators"
+],
+[
+"W4411933079",
+"Integrated Bar Stacking and Testing System for High-Volume Edge-Emitting Laser Manufacturing"
+],
+[
+"W2164468973",
+"A Collaborative Authoring Workspace and Script-Based Control Platform for Heterogeneous Robots"
+],
+[
+"W4415002985",
+"ShapeICP: Iterative Category-Level Object Pose and Shape Estimation From Depth"
+],
+[
+"W4307308090",
+"Sample Efficient Robot Learning with Structured World Models"
+],
+[
+"W4400034095",
+"SimPLE, a visuotactile method learned in simulation to precisely pick, localize, regrasp, and place objects"
+],
+[
+"W4403663935",
+"Composing Option Sequences by Adaptation: Initial Results"
+]
+]
+},
+"cobot": {
+"q": "\"human-robot collaboration\" OR \"collaborative robot\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W3214188691",
+"MILP model to decrease the number of workers in assembly lines with human-robot collaboration"
+],
+[
+"W2963052535",
+"Digital Human and Robot Simulation in Automotive Assembly using Siemens Process Simulate: A Feasibility Study"
+],
+[
+"W2900791884",
+"A Context-Aware Safety System for Human-Robot Collaboration"
+],
+[
+"W4401717590",
+"Upper Limb Movement Prediction Based on Segmented sEMG Signals"
+],
+[
+"W4393437520",
+"Field Empirical Research on Generative Artificial Intelligence Job File Generation and Worker Behavior Issues"
+],
+[
+"W4404168577",
+"Simulation-based Digital Twin for enhancing human-robot collaboration in assembly systems"
+],
+[
+"W2995130175",
+"External Torque Estimation for an Industrial Robot Arm using Joint Torsion and Motor Current Measurements"
+],
+[
+"W3173432908",
+"A Simple Neural Network for Collision Detection of Collaborative Robots"
+],
+[
+"W4321107335",
+"Efficient Reachable Workspace Division under Concurrent Task for Human-Robot Collaboration Systems"
+],
+[
+"W3010139640",
+"SAFETY REQUIREMENTS RELATED TO COLLABORATIVE ROBOTS IN THE CZECH REPUBLIC"
+]
+]
+},
+"geneedit": {
+"q": "\"CRISPR\" AND (\"gene editing\" OR \"genome editing\" OR \"base editing\")",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4283738085",
+"Establishment of CRISPR/Cas9 Genome-Editing System Based on Dual sgRNAs in Flammulina filiformis"
+],
+[
+"W2494877498",
+"CRISPR-Cas9 Human Genome Editing: Challenges, Ethical Concerns and Implications"
+],
+[
+"W4405516956",
+"The pharmacological basis for nonpeptide agonism of the GLP-1 receptor by orforglipron"
+],
+[
+"W4413048561",
+"Tracing the development of CAR-T cell design: from concept to next-generation platforms"
+],
+[
+"W4386156967",
+"Efficient DNA knock-in using AAV-mediated delivery with 2-cell embryo CRISPR-Cas9 electroporation"
+],
+[
+"W4407252183",
+"Synergistic strategies for glioblastoma treatment: CRISPR-based multigene editing combined with immune checkpoint blockade"
+],
+[
+"W2753061054",
+"Cas9/gRNA targeted excision of cystic fibrosis-causing deep-intronic splicing mutations restores normal splicing of CFTR mRNA"
+],
+[
+"W2768052018",
+"Gene Editing and Crop Improvement Using CRISPR-Cas9 System"
+],
+[
+"W3027833297",
+"CRISPR/Cas9-mediated disruption of TaNP1 genes results in complete male sterility in bread wheat"
+],
+[
+"W4319442778",
+"CRISPR/Cas genome editing in triple negative breast cancer: Current situation and future directions"
+]
+]
+},
+"synbio": {
+"q": "\"synthetic biology\" OR \"engineered bacteria\" OR \"genetic circuit\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4408101710",
+"The Utility of Synthetic Biology in the Treatment of Industrial Wastewaters"
+],
+[
+"W4235881336",
+"Human enhancement, biocyborg and self-experimentation: biopower in the age of synthetic biology and gene editing"
+],
+[
+"W4410119078",
+"Recent Advances in Spatiotemporal Manipulation of Engineered Bacteria for Precision Cancer Therapy"
+],
+[
+"W4322183404",
+"Fast-growing cyanobacterial chassis for synthetic biology application"
+],
+[
+"W4408490932",
+"Some Considerations on the Paper „ETHICAL PROVOCATIONS IN SYNTHETIC BIOLOGY” Authored by Olivia Macovei"
+],
+[
+"W4403604391",
+"Combining culture optimization and synthetic biology to improve production and detection of secondary metabolites in Myxococcus xanthus: application to myxoprincomide"
+],
+[
+"W3013257762",
+"Bottom-Up Construction of Complex Biomolecular Systems With Cell-Free Synthetic Biology"
+],
+[
+"W4398175545",
+"Sono-activatable engineered bacteria for antitumor therapy"
+],
+[
+"W1668206751",
+"Synthetic Biology: A Unifying View and Review Using Analog Circuits"
+],
+[
+"W7162030033",
+"HARNESSING SYNTHETIC BIOLOGY FOR SUSTAINABLE AGRICULTURE: CHALLENGES AND FUTURE PROSPECTS"
+]
+]
+},
+"celleng": {
+"q": "\"CAR-T\" OR \"chimeric antigen receptor\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4289524366",
+"Interferon-γ blockade in CAR T-cell therapy–associated macrophage activation syndrome/hemophagocytic lymphohistiocytosis"
+],
+[
+"W4413048561",
+"Tracing the development of CAR-T cell design: from concept to next-generation platforms"
+],
+[
+"W4407370703",
+"Emerging Mechanisms and Biomarkers Associated with T-Cells and B-Cells in Autoimmune Disorders"
+],
+[
+"W4379981684",
+"RADIOTHERAPY BRIDGING IN LARGE B‐CELL LYMPHOMA PATIENTS RECEIVING CD19 CAR‐T – THE UK EXPERIENCE"
+],
+[
+"W4404824498",
+"A clinical study of autologous chimeric antigen receptor macrophage targeting mesothelin shows safety in ovarian cancer therapy"
+],
+[
+"W4393006092",
+"Indicators describing the tumor lesion aggregation and dissemination and their impact on the prognosis of patients with diffuse large B cell lymphoma receiving chimeric antigen receptor T cell therapy"
+],
+[
+"W4386013427",
+"Chimeric antigen receptor-modified T cells therapy in prostate cancer: A comprehensive review on the current state and prospects"
+],
+[
+"W3189980965",
+"The Significance of CD319 and CD269 in the Detection of Immunophenotyping and Minimal Residual Disease in Multiple Myeloma Patients"
+],
+[
+"W2907664289",
+"CHIMERIC ANTIGEN RECEPTOR FOR CHRONIC LYMPHOCYTIC LEUKEMIA - A REVIEW"
+],
+[
+"W4394015554",
+"Engineering allorejection-resistant CAR-NKT cells from hematopoietic stem cells for off-the-shelf cancer immunotherapy"
+]
+]
+},
+"biomfg": {
+"q": "\"biomanufacturing\" OR \"cell-free protein synthesis\" OR \"precision fermentation\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W2558718647",
+"One-pot synthesis of glutathione by a two-enzyme cascade using a thermophilic ATP regeneration system"
+],
+[
+"W2731358763",
+"Biomanufacturing by in vitro biosystems containing cascade enzymes"
+],
+[
+"W2802326701",
+"High-Throughput In-Use and Stress Size Stability Screening of Protein Therapeutics Using Algorithm-Driven Dynamic Light Scattering"
+],
+[
+"W4405130295",
+"Discovery, Biomanufacture, and Derivatization of Licorice Triterpenoids"
+],
+[
+"W4403550865",
+"A Critical View on the Use of DNA Hydrogels in Cell‐Free Protein Synthesis"
+],
+[
+"W7128003668",
+"Bioactive Compounds Produced Using Agro-Industrial Waste Substrates: A Literature-Based Perspective on Sustainable Applications in the Bioeconomy"
+],
+[
+"W4283714670",
+"Ketoreductase Catalyzed (Dynamic) Kinetic Resolution for Biomanufacturing of Chiral Chemicals"
+],
+[
+"W4402126518",
+"Sustainable production of C50 carotenoid bacterioruberin from methane using soil-enriched microbial consortia"
+],
+[
+"W2599406427",
+"Therapeutic effects of proteoliposomes on X-linked chronic granulomatous disease: proof of concept using macrophages differentiated from patient-specific induced pluripotent stem cells"
+],
+[
+"W4386704385",
+"Low carbon biomanufacturing for future food"
+]
+]
+},
+"bioregen": {
+"q": "\"induced pluripotent stem cells\" OR \"organoids\" OR \"tissue engineering\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4313655901",
+"Extracellular matrix mimicking dynamic interpenetrating network hydrogel for skin tissue engineering"
+],
+[
+"W4233986311",
+"Developmental derivation of vocal fold mucosa from human induced pluripotent stem cells"
+],
+[
+"W1901863374",
+"Reendothelization of porcine heart valve scaffolds with WJ-MSC: a new approach in the heart valve tissue engineering."
+],
+[
+"W2585981664",
+"A Reflection on Mathematical Modeling in Tissue Engineering"
+],
+[
+"W4399507477",
+"Current Perspectives on Gold Nanoparticles in Endodontic Tissue Engineering"
+],
+[
+"W3027711446",
+"Research Progress of Photocrosslinked Hydrogel in Tissue Engineering"
+],
+[
+"W4417199630",
+"Injectable Macroporous Cryogels for Minimally Invasive Drug Delivery and Tissue Engineering"
+],
+[
+"W4390686649",
+"Biomimetic hydroxyapatite and strontium-doped derivatives from crab shells and their ingenious scaffold fabrication for bone tissue engineering"
+],
+[
+"W4402546921",
+"Human induced pluripotent stem cell line (FDHSi005-A) derived from a patient with a deep intronic variant in the GNE gene"
+],
+[
+"W4410415384",
+"Development of electroactive hydrogels via in-situ aniline polymerization in tragacanth gum for enhanced nerve tissue engineering"
+]
+]
+},
+"aging": {
+"q": "\"senolytic\" OR \"epigenetic clock\" OR \"cellular senescence\" OR \"hallmarks of aging\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4392854525",
+"Senolytic effects of berberine protects fibroblasts cells against UV induced ageing"
+],
+[
+"W2729991000",
+"Cellular senescence as a common denominator in age-related diseases"
+],
+[
+"W3196747645",
+"The role of senolytics in osteoporosis and other skeletal pathologies"
+],
+[
+"W4402292850",
+"CARM1 phosphorylation at S595 by p38γ MAPK drives ROS-mediated cellular senescence"
+],
+[
+"W3175613702",
+"Disruption of nucleocytoplasmic trafficking as a cellular senescence driver"
+],
+[
+"W4385804383",
+"The impact of life stress on hallmarks of aging and accelerated senescence: Connections in sickness and in health"
+],
+[
+"W3120664238",
+"Research progress in the relationship between cellular senescence and chronic obstructive pulmonary disease"
+],
+[
+"W4376485587",
+"Formation of ssDNA nanotubes from spherical micelles and their use as a delivery vehicle for chemotherapeutics and senolytics to triple negative breast cancer cells"
+],
+[
+"W2568548662",
+"MicroRNAs and the metabolic hallmarks of aging"
+],
+[
+"W4292340129",
+"A Methoxyflavanone from Perilla frutescens Induces Cellular Senescence in A549 Human Lung Adenocarcinoma Cells but Not in Normal Human Bronchial Epithelial Cells"
+]
+]
+},
+"protein": {
+"q": "\"protein structure prediction\" OR \"protein design\" OR \"AlphaFold\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4410267966",
+"Susana Vázquez Torres: the power of computational protein design"
+],
+[
+"W4387451333",
+"A method for multiple-sequence-alignment-free protein structure prediction using a protein language model"
+],
+[
+"W2560460064",
+"Systematic evaluation of CS-Rosetta for membrane protein structure prediction with sparse NOE restraints"
+],
+[
+"W4391338754",
+"Deep learning for protein structure prediction and design—progress and applications"
+],
+[
+"W4297235560",
+"Improving peptide-protein docking with AlphaFold-Multimer using forced sampling"
+],
+[
+"W3167623110",
+"Recent Applications of Deep Learning Methods on Evolution- and Contact-Based Protein Structure Prediction"
+],
+[
+"W4402622599",
+"The human touch: Utilizing AlphaFold 3 to analyze structures of endogenous metabolons"
+],
+[
+"W3216044760",
+"Applications of AlphaFold beyond Protein Structure Prediction"
+],
+[
+"W2252678535",
+"comets (Constrained Optimization of Multistate Energies by Tree Search): A Provable and Efficient Protein Design Algorithm to Optimize Binding Affinity and Specificity with Respect to Sequence"
+],
+[
+"W2965477920",
+"Hybrid Rough Set with Black Hole Optimization Based Feature Selection Algorithm for Protein Structure Prediction"
+]
+]
+},
+"insect": {
+"q": "(\"insect-inspired\" OR \"beetle-inspired\" OR \"insect-scale\" OR \"insect-like\" OR \"insect biomimetics\")",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2565964470",
+"Controlled Flight of Tailless Insect-Like Flapping-Wing Flying-Robot"
+],
+[
+"W2779599945",
+"Closure to “Discussion of ‘A Review of Propulsion, Power, and Control Architectures for Insect-Scale Flapping Wing Vehicles’” (Helbling, E. F., and Wood, R. J., 2018, ASME Appl. Mech. Rev., 70(1), p. 010801)"
+],
+[
+"W4380996628",
+"Design and Simulation of On-Orbit Assembly System Based on Insect-Inspired Transportation"
+],
+[
+"W3209135335",
+"Insect-inspired navigation: Smart tricks from small brains"
+],
+[
+"W2595523104",
+"Piezoelectric driven insect‐inspired robot with flapping wings capable of skating on the water"
+],
+[
+"W4404990776",
+"Power-Efficient Actuation for Insect-Scale Autonomous Underwater Vehicles"
+],
+[
+"W4410738029",
+"ForaNav: Insect-Inspired Online Target-Oriented Navigation for MAVs in Tree Plantations"
+],
+[
+"W2287278228",
+"Robotics on Insect-like Flapping Wings"
+],
+[
+"W4367186979",
+"Ultra-low frequency vibration isolation of a novel click-beetle-inspired structure with large quasi-zero stiffness region"
+],
+[
+"W4285117517",
+"FireFly: An Insect-Scale Aerial Robot Powered by Electroluminescent Soft Artificial Muscles"
+]
+]
+},
+"flapping": {
+"q": "\"flapping wing\" OR \"flapping-wing\" OR \"ornithopter\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4280565385",
+"Development of a Motor-Direct-Driven Bi-directional Actuation Flapping Wing System Using Extension Spring"
+],
+[
+"W2254216396",
+"Numerical Investigation on the Propulsive Performance of Biplane Counter-Flapping Wings"
+],
+[
+"W3012572250",
+"Effects of the flapping frequency on the thrust performance for three-dimensional bionic multi-wings in a schooling"
+],
+[
+"W4311299474",
+"Robust model‐free adaptive longitudinal flight control for a flapping wing micro air vehicle with wind disturbances"
+],
+[
+"W4406899645",
+"Study of the optimal natural frequency ratio of a hawkmoth-like flapping wing"
+],
+[
+"W4391147730",
+"An immersed boundary method for the thermo–fluid–structure interaction in rarefied gas flows"
+],
+[
+"W4306737908",
+"Simplified Model for Forward-Flight Transitions of a Bio-Inspired Unmanned Aerial Vehicle"
+],
+[
+"W4388232223",
+"Computational evaluation of flight performance of flapping-wing nano air vehicles using hierarchical coupling of nonlinear dynamic and fluid-structure interaction analyses"
+],
+[
+"W7216701319",
+"Drónok és alkalmazási területeik, avagy szóba jöhetnek-e egy esetleges nukleáris baleset esetén"
+],
+[
+"W2499538631",
+"Three-dimensional instabilities in the wake of a flapping wing at low Reynolds number"
+]
+]
+},
+"biomech": {
+"q": "\"exoskeleton\" OR \"exosuit\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2996223237",
+"Embedded system for upper-limb exoskeleton based on electromyography control"
+],
+[
+"W4404222730",
+"Progress and development trends of lower limb exoskeleton rehabilitation robots"
+],
+[
+"W4212802747",
+"A robust adaptive-fuzzy-proportional-derivative controller for a rehabilitation lower limb exoskeleton"
+],
+[
+"W3128343012",
+"Multibody Dynamics Simulation in the Development of Exoskeletons and Prosthetic Devices"
+],
+[
+"W3197558886",
+"Design and Implementation of a Robotic Hip Exoskeleton for Gait Rehabilitation"
+],
+[
+"W3060183186",
+"Adapting to the Mechanical Properties and Active Force of an Exoskeleton by Altering Muscle Synergies in Chronic Stroke Survivors"
+],
+[
+"W4401422997",
+"Hand Teleoperation with Combined Kinaesthetic and Tactile Feedback: A Full Upper Limb Exoskeleton Interface Enhanced by Tactile Linear Actuators"
+],
+[
+"W2949901423",
+"A 3D printed exoskeleton facilitates HeartMate III inflow cannula position"
+],
+[
+"W4404325892",
+"Real‐Time Gait Intention Recognition for Active Control of Unilateral Knee Exoskeleton"
+],
+[
+"W3094052672",
+"An elbow exoskeleton for haptic feedback made with a direct drive hobby motor"
+]
+]
+},
+"neurobionic": {
+"q": "\"brain-computer interface\" OR \"brain-machine interface\"",
+"range": "a",
+"relevant": 10,
+"titles": [
+[
+"W4405823705",
+"Exploring the Impact of Brain-Computer Interfaces on Health Care: Innovations, Challenges, and Future Prospects: A Review Article"
+],
+[
+"W4404681401",
+"Innovative Non-Invasive Brain-Computer Interfaces for Addressing Cognitive Decline in the Elderly"
+],
+[
+"W2799898608",
+"Analysis of User Interaction with a Brain-Computer Interface Based on Steady-State Visually Evoked Potentials: Case Study of a Game"
+],
+[
+"W7224695249",
+"Immersive Virtual Reality Feedback in a Brain Computer Interface for Upper Limb Rehabilitation : A Pilot Study"
+],
+[
+"W4402364666",
+"Design and application of pneumatic rehabilitation glove system based on brain–computer interface"
+],
+[
+"W4390547506",
+"The Brain-Implant Company Going for Neuralink's Jugular: Synchron's electrodes are delivered via blood vessel"
+],
+[
+"W3206941290",
+"A Word Communication System with Partner Assist for Amyotrophic Lateral Sclerosis Patients in Late Stages"
+],
+[
+"W4411110042",
+"Clinical Efficacy of Motor Imagery-Based Brain-Computer Interface Collaborative Training Combined with Conventional Rehabilitation Therapy on Subacute Stroke Patients with Hemiplegia"
+],
+[
+"W4387902621",
+"EEG-BCI Features Discrimination between Executed and Imagined Movements Based on FastICA, Hjorth Parameters, and SVM"
+],
+[
+"W4400655389",
+"Neural Cyber Augmentation (NCA): A Future Frontier in Public Health"
+]
+]
+},
+"biomaterial": {
+"q": "\"biomimetic materials\" OR \"bioinspired materials\" OR \"bioinspired surface\" OR \"biomimetic surface\" OR \"nacre-inspired\" OR \"gecko-inspired\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4405121181",
+"Fretting wear behavior of silicone rubber with biomimetic surface texture"
+],
+[
+"W4224234183",
+"Bioinspired materials: Physical properties governed by biological refolding"
+],
+[
+"W2615150721",
+"Nanostructures based on protein self-assembly: From hierarchical construction to bioinspired materials"
+],
+[
+"W4388785192",
+"High MXene loading, nacre-inspired MXene/ANF electromagnetic interference shielding composite films with ultralong strain-to-failure and excellent Joule heating performance"
+],
+[
+"W4401025594",
+"Nacre-inspired geopolymer cement composite with high flexural strength"
+],
+[
+"W1959970304",
+"Fabrication of hierarchical gecko-inspired microarrays using a three-dimensional porous nickel oxide template"
+],
+[
+"W2593573112",
+"Gecko-inspired adhesion controlled by light"
+],
+[
+"W2275965536",
+"Bioinspired materials for regenerative medicine: going beyond the human archetypes"
+],
+[
+"W2761641864",
+"Polydopamine-Laced Biomimetic Material Stimulation of Bone Marrow Derived Mesenchymal Stem Cells to Promote Osteogenic Effects"
+],
+[
+"W4409242809",
+"Bioinspired Materials"
+]
+]
+},
+"locomotion": {
+"q": "\"insect flight\" OR \"animal locomotion\" OR \"wing kinematics\" OR \"locomotor biomechanics\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W7124702616",
+"Aristotle on μετὰ λόγου capacities and voluntary animal locomotion part two: freedom, scientific knowledge and voluntary locomotion"
+],
+[
+"W4402923658",
+"The Mechanical against Objectivity: Industrialism and Inoperativity in Eadweard Muybridge’s Animal Locomotion (1887)"
+],
+[
+"W2765445683",
+"The aerodynamics of flight in an insect flight-mill"
+],
+[
+"W2268557608",
+"Instantaneous wing kinematics tracking and force control of a high-frequency flapping wing insect MAV"
+],
+[
+"W2788812741",
+"The influence of speed and size on avian terrestrial locomotor biomechanics: Predicting locomotion in extinct theropod dinosaurs"
+],
+[
+"W2572095461",
+"Controlled Lift for an Efficient ARtificial insect flight"
+],
+[
+"W4391480565",
+"Energy consumption during insect flight and bioinspiration for MAV design: A review"
+],
+[
+"W4311606701",
+"Honey bee flights near hover under ethanol-exposure show changes in body and wing kinematics"
+],
+[
+"W4408802062",
+"Restoration of the 3D structure of insect flight muscle from a rotationally averaged 2D X-ray diffraction pattern"
+],
+[
+"W2805053407",
+"Reanalyzing the Palaeoptera problem – The origin of insect flight remains obscure"
+]
+]
+},
+"fusion": {
+"q": "\"tokamak\" OR \"inertial confinement fusion\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W2623951068",
+"Material testing facilities and programs for plasma-facing component testing"
+],
+[
+"W4408311000",
+"高功率脉冲氙灯放电可靠性提升"
+],
+[
+"W3174370072",
+"Magnetic flux pumping in the hybrid tokamak scenario: Comparing theory and experiment"
+],
+[
+"W4409364956",
+"Identifying a key culprit behind inertial confinement fusion’s ‘drive deficit’ problem"
+],
+[
+"W4390619523",
+"Chaotic escape of impurities and sticky orbits in toroidal plasmas"
+],
+[
+"W4408310301",
+"Overview of the recovery and purification of hydrogen isotopes in fusion fuel cycles"
+],
+[
+"W4312469286",
+"Prospects for the Use of Neutral Particle Diagnostics in the Tokamak with Reactor Technologies"
+],
+[
+"W2498853337",
+"Influence of laser induced hot electrons on the threshold for shock ignition of fusion reactions"
+],
+[
+"W2973876152",
+"Effects of trapped electrons and impurity ions on ITG modes in reversed-field pinch plasmas"
+],
+[
+"W2082909613",
+"An Optimal Real-Time Controller for Vertical Plasma Stabilization"
+]
+]
+},
+"nuclear": {
+"q": "\"small modular reactor\" OR \"advanced reactor\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4380208111",
+"The acceleration of improved Tone's method in advanced reactor lattice neutron spectrum calculation"
+],
+[
+"W4408667112",
+"Testing the feasibility of multi-modular design in an HTR-PM nuclear plant"
+],
+[
+"W3133107105",
+"Lessons Learned From the European Union Referendum to Better Promote Nuclear Energy"
+],
+[
+"W7248764968",
+"The NuScale Power Module Small Modular Reactor and Its Potential Applications to Canada"
+],
+[
+"W3115950420",
+"Simulation of a Station Blackout Accident for the SMART Using the CINEMA Code"
+],
+[
+"W4416817116",
+"Nuclear Diplomacy and India’s Quest for Peaceful Nuclear Energy"
+],
+[
+"W7248865767",
+"Analysis of the Metal Containment Vessel Wall Thickness Effect on the Coolability of the Flooding Safety System using the MELCOR Code"
+],
+[
+"W4385383379",
+"Study on iterative algorithm of full plate cross-flow and counter-flow printed circuit heat exchanger for fluoride-salt-cooled high-temperature advanced reactor"
+],
+[
+"W3000297407",
+"Dynamic equivalent model of a SMART control rod drive mechanism for a seismic analysis"
+],
+[
+"W4378386319",
+"Multiphysics modeling of a reactivity insertion transient at different fidelity levels in support to the safety assessment of a SMART-like small modular reactor"
+]
+]
+},
+"solar": {
+"q": "\"perovskite solar cell\" OR \"photovoltaic\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4405721015",
+"Boosting Stability of Cesium/Formamidinium Based Perovskite Solar Cells via Eliminating Intermediate Phase Transition and X-Anion Vacancy"
+],
+[
+"W3004202057",
+"Study on Thermal Conductive PV(PhotoVoltaic) Backsheet using MgO Masterbatch with High Thermal Conductivity"
+],
+[
+"W3006098078",
+"Modeling of Heating and Cooling Energy Needs in Different Types of Smart Buildings"
+],
+[
+"W2897580490",
+"Design Optimization of Productive Façades: Integrating Photovoltaic and Farming Systems at the Tropical Technologies Laboratory"
+],
+[
+"W2910411109",
+"Techno-economic optimization of configuration and capacity of a polygeneration system for the energy demands of a public swimming pool building"
+],
+[
+"W4285904176",
+"Multi-objective optimization of building integrated photovoltaic solar shades"
+],
+[
+"W2972944593",
+"Crystal Orientation Drives the Interface Physics at Two/Three-Dimensional Hybrid Perovskites"
+],
+[
+"W7217346972",
+"Tungsten-Based Broadband Perfect Metamaterial Absorber in Visible to Near-Infrared Region for Solar Cell Applications"
+],
+[
+"W4220674634",
+"Nanostructured Au Electrode with 100 h Stability for Solar-Driven Electrochemical Reduction of Carbon Dioxide to Carbon Monoxide"
+],
+[
+"W4413416601",
+"Flexible photovoltaic generation strategy for Rome Technopole"
+]
+]
+},
+"ssb": {
+"q": "\"solid-state battery\" OR \"all-solid-state\" AND battery",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4408069837",
+"Enhancing sodium ionic conductivity: An interface bridging strategy for Na3Zr2Si2PO12 solid-state electrolyte"
+],
+[
+"W1877171980",
+"Next Generation Batteries: Systems and Materials"
+],
+[
+"W4327681004",
+"Carbon Foam‐Supported VS2 Cathode for High‐Performance Flexible Self‐Healing Quasi‐Solid‐State Zinc‐Ion Batteries"
+],
+[
+"W3124486137",
+"A rechargeable all-solid-state sodium peroxide (Na 2 O 2) battery with low overpotential"
+],
+[
+"W2969712750",
+"Fundamentals of inorganic solid-state electrolytes for batteries"
+],
+[
+"W4405379552",
+"Small components play a big role - fillers in composite solid-state electrolytes for lithium metal batteries"
+],
+[
+"W3215347731",
+"Room-temperature Operation of Lithium Sulfide Positive and Silicon Negative Composite Electrodes Employing Oxide Solid Electrolytes for All-solid-state Battery"
+],
+[
+"W3138414227",
+"Construction of sticky ionic conductive buffer layer for inorganic electrolyte toward stable all-solid-state lithium metal batteries"
+],
+[
+"W2793457070",
+"In Situ Exfoliating and Generating Active Sites on Graphene Nanosheets Strongly Coupled with Carbon Fiber toward Self‐Standing Bifunctional Cathode for Rechargeable Zn–Air Batteries"
+],
+[
+"W2903766705",
+"Ca-doped Na2Zn2TeO6 layered sodium conductor for all-solid-state sodium-ion batteries"
+]
+]
+},
+"storage": {
+"q": "\"battery energy storage\" OR \"grid-scale energy storage\" OR \"energy storage systems\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W3037867381",
+"Optimal Planning of High Voltage Distribution Grids under a Combined Use of Energy Storage Systems and Dynamic feed-in Management"
+],
+[
+"W2899075126",
+"Research on dynamic optimal control strategy of distributed super capacitor energy storage system based on convolution neural network"
+],
+[
+"W2897357693",
+"Decision Theory Criteria for the Planning of Distributed Energy Storage Systems in the Presence of Uncertainties"
+],
+[
+"W4413017635",
+"A Novel High-Efficiency Multisource Inverter for Integrating Hybrid Energy Storage Systems in Electric Vehicle Applications"
+],
+[
+"W2964753489",
+"Experimental investigation of a new thermal energy storage system using thermo-sensitive magnetic fluid and porous medium"
+],
+[
+"W4403973588",
+"Thermal performance investigation of latent heat-packed bed thermal energy storage system with axial gas injection"
+],
+[
+"W4285292593",
+"Economic profit enhancement of demand response aggregator through large scale energy storage system investment"
+],
+[
+"W3046011202",
+"Number of compressed air energy storage system and optimal configuration of heat exchanger"
+],
+[
+"W3200562753",
+"FMEA and Risks Assessment for Thermochemical Energy Storage Systems Based on Carbonates"
+],
+[
+"W2376815606",
+"Cell SoC Balancing Using a Cascaded Full-Bridge Multilevel Converter in Battery Energy Storage Systems"
+]
+]
+},
+"hydrogen": {
+"q": "\"green hydrogen\" OR \"water electrolysis\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W7238560558",
+"Designing and Testing a Cryogenic Cooler For Hydrogen Flow Supplying a Gas Turbine Model Combustor"
+],
+[
+"W4414001982",
+"A Digital Twin for Green Hydrogen Cost Modeling: A TEA–ML Framework with a U.S. State-Level Application"
+],
+[
+"W4406446456",
+"Valorization of rice straw xylooligomers for biohydrogen production via cell-free synthetic enzymatic pathway"
+],
+[
+"W4392344608",
+"Simulation and feasibility assessment of a green hydrogen supply chain: a case study in Oman"
+],
+[
+"W4392582109",
+"Green hydrogen production from photovoltaic power station as a road map to climate change mitigation"
+],
+[
+"W4405137278",
+"Facilitating Rapid OH − /H 2 O Transport in Anion Exchange Membranes via Ultra‐Stable Heteroatom‐Free Micropores"
+],
+[
+"W4408081337",
+"Simple process to nanostructured Raney-nickel electrodes for highly active and cost-efficient hydrogen evolution in alkaline water electrolysis (AWE)"
+],
+[
+"W4385321305",
+"Rational design of novel NiBi-LDH with enhanced overall water splitting activity"
+],
+[
+"W4396858187",
+"Coordinated Control of Proton Exchange Membrane Electrolyzers and Alkaline Electrolyzers for a Wind-to-Hydrogen Islanded Microgrid"
+],
+[
+"W7206163672",
+"DESIGN AND THERMODYNAMIC PERFORMANCE OF THE GREEN HYDROGEN ON-DEMAND (GHOD) ELECTROLYSIS GENERATOR FOR IN-SITU CONTROLLED DETONATIONS FOR DYNAMITE REPLACEMENT"
+]
+]
+},
+"moonbase": {
+"q": "\"lunar base\" OR \"lunar regolith\" OR \"in-situ resource utilization\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W4403741228",
+"Penetration based lunar regolith thermal conductivity inversion: Method and verification"
+],
+[
+"W4417420598",
+"Performance analysis of CBC-TEG power generation scheme with sintered lunar regolith heat storage for full-day continuous power supply to moonbase"
+],
+[
+"W4400484758",
+"Iron-enhanced simulated lunar regolith sintered blocks: Preparation, sintering and mechanical properties"
+],
+[
+"W4412989124",
+"Effect of reduced gravity on tool forces of an ultrasonically vibrating blade in regolith simulant"
+],
+[
+"W4327971802",
+"Major Elements Concentrations in Chang’E-3 Landing Site from Active Particle-Induced X-ray Spectrometer"
+],
+[
+"W3038090062",
+"In-Situ Resource Utilization"
+],
+[
+"W4242734127",
+"APPROXIMATION OF PARTICLE SIZE DISTRIBUTIONS OF LUNAR REGOLITH BASED ON THE RESAMPLING"
+],
+[
+"W7112490483",
+"A Novel Modular Spherical Joint for Truss Robots"
+],
+[
+"W4200135558",
+"Ground-Based Testing of the Lunar Manipulator Complex of the Luna-25 Project"
+],
+[
+"W2742677174",
+"Crater age and hydrogen content in lunar regolith from LEND neutron data"
+]
+]
+},
+"mars": {
+"q": "\"Mars\" AND (rover OR habitability OR \"sample return\")",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4413913314",
+"Redox evolutions of planetary mantle reservoirs constrained by titanium isotopes"
+],
+[
+"W2371452844",
+"Water-rich planets: How habitable is a water layer deeper than on Earth?"
+],
+[
+"W3094957286",
+"Dingo Gap: Curiosity Went Up a Small Transverse Aeolian Ridge and Came Down a Megaripple"
+],
+[
+"W2624793371",
+"Approaching Suspicious Substances Safely"
+],
+[
+"W3014087186",
+"Proposal for Shapes of Wheels Driven on Icy Mars Polar Cap"
+],
+[
+"W3196321001",
+"Mars rules, OK?"
+],
+[
+"W4221106167",
+"Daily and seasonal processes shape hydrological activity and detectability of moisture in Antarctic, Mars-analog soils"
+],
+[
+"W7117309166",
+"Near-surface liquid water on Mars inferred from seasonal marsquakes"
+],
+[
+"W2606184031",
+"Espectroscopia da atmosfera de Marte: Em busca do metano na região da cratera de Gale."
+],
+[
+"W2969577420",
+"ExoMars 2020 LHPs: from the concept to the flight models"
+]
+]
+},
+"satnet": {
+"q": "\"LEO satellite\" OR \"satellite internet\" OR \"mega-constellation\" OR \"Starlink\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4416844179",
+"Statistical CSI-Based Beamspace Transmission for Massive MIMO LEO Satellite Communications"
+],
+[
+"W4399523103",
+"Potential Ozone Depletion From Satellite Demise During Atmospheric Reentry in the Era of Mega‐Constellations"
+],
+[
+"W4413940977",
+"A Method of Simulation for LEO Satellite Constellation Based on Scenario"
+],
+[
+"W4378379338",
+"Preliminary debris risk assessment for mega-constellations in low and medium earth orbit due to satellite breakup"
+],
+[
+"W3210607210",
+"Mega-Constellation Satellite Networks—Addressing Rain Tele-Connections and Reducing Ground Segment Costs"
+],
+[
+"W7116760832",
+"Energy-Efficient End-to-End Optimization for UAV-Assisted IoT Data Collection and LEO Satellite Offloading in SAGIN"
+],
+[
+"W7218143897",
+"6G-Ready MVNO Ecosystems: Integrating LEO Satellite, Terrestrial 5G, and Cloud-Native Core Networks"
+],
+[
+"W7117724109",
+"A Clustering and Reinforcement Learning-Based Handover Strategy for LEO Satellite Networks in Power IoT Scenarios"
+],
+[
+"W4392157642",
+"Stacked Intelligent Metasurface Enabled LEO Satellite Communications Relying on Statistical CSI"
+],
+[
+"W2994619703",
+"Improved Ionospheric Model Algorithm for LEO Satellite Single-frequency Precise Orbit Determination"
+]
+]
+},
+"semimat": {
+"q": "\"silicon carbide\" OR \"gallium nitride\" OR \"two-dimensional semiconductors\" OR \"2D semiconductors\"",
+"range": "t",
+"relevant": 7,
+"titles": [
+[
+"W4309775525",
+"Comparison of C face (000 $$\\overline{1}$$) and Si face (0001) of silicon carbide wafers in femtosecond laser irradiation assisted chemical–mechanical polishing process"
+],
+[
+"W4414006984",
+"CROMO DOPADO EN LA NANOSUPERFICIE DE CARBURO DE SSILICIO PARA CAPTURAR CO2, CO, NO2 O NO: APLICACIÓN DE NANOMATERIALES AL AIRE LIMPIO"
+],
+[
+"W4309288182",
+"Study on Purification Technology of Silicon Carbide Crystal Growth Powder"
+],
+[
+"W2776242369",
+"Import substitution of silicon carbide electronic components. Strategic partnership of LETI and Svetlana PJSC"
+],
+[
+"W7126025673",
+"Structural, Electronic and Spin Density Properties of Graphitic Nano-Silicon Carbide as a Recent Anode Electrode for Developed (Li,Na,Be,Mg)-Ion Batteries: A Quantum Computing Study by DFT-D3 Method"
+],
+[
+"W2621997634",
+"Effect of Silicon Carbide and Titanium Hydride on the Foamability of Aluminum Alloy (6061)"
+],
+[
+"W3119974997",
+"Swift Heavy Ion Irradiation Effects in Pre-Damaged Gallium Nitride"
+],
+[
+"W4280644635",
+"Improved rhenium Schottky diodes to n-type gallium nitride"
+],
+[
+"W3011448024",
+"Immunomodulatory Potential of Differently-Terminated Ultra-Small Silicon Carbide Nanoparticles"
+],
+[
+"W2418944812",
+"Improvement of uniformity in chemical vapor deposition of silicon carbide by using CFD"
+]
+]
+},
+"nano": {
+"q": "\"nanoparticle synthesis\" OR \"carbon nanotube\" OR \"nanomaterial\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W2890711010",
+"CuO-CNT Nanocomposite/Ionic Liquid Modified Sensor as New Breast Anticancer Approach for Determination of Doxorubicin and 5-Fluorouracil Drugs"
+],
+[
+"W2612356428",
+"Clinical studies of synergistic effect of mixture of aegle marmelos and holarrhena antidysenterica extracts and use of aegle marmelos in silver nanoparticle synthesis"
+],
+[
+"W4414289453",
+"NaErF4基近红外二区纳米发光材料的生物应用进展"
+],
+[
+"W4396677365",
+"Polydopamine-modified Zn–Al-layered double hydroxide supported silver nanoparticles as recyclable heterogeneous nanocatalyst for reduction of 4-nitrophenol"
+],
+[
+"W4391847970",
+"Granulated Fe-Mn bimetal-oxides: A reusable adsorbent for mercury removal and valorisation of spent adsorbent as a retarding agent and compressive strength enhancer in cementitious materials"
+],
+[
+"W3202767432",
+"Physical, Mechanical, and Morphological Properties of Hybrid Cyrtostachys renda/Kenaf Fiber Reinforced with Multi-Walled Carbon Nanotubes (MWCNT)-Phenolic Composites"
+],
+[
+"W4410325447",
+"Theoretical Calculations of MX2 Nanotubes (M = Mo, W; X = S, Se, Te) for Piezoelectric Power Generation"
+],
+[
+"W2945139097",
+"A novel sulfur quantum dot for the detection of cobalt ions and norfloxacin as a fluorescent “switch”"
+],
+[
+"W1961754773",
+"Predicting the lifetime of superlubricity"
+],
+[
+"W4285194282",
+"Adsorption Properties of Magnetic CoFe2O4@SiO2 Decorated with P4VP Applied to Bisphenol A"
+]
+]
+},
+"supercond": {
+"q": "\"nickelate\" AND superconductivity",
+"range": "a",
+"relevant": 10,
+"titles": [
+[
+"W4402410061",
+"Decomposition of multilayer superconductivity with interlayer pairing"
+],
+[
+"W4320169551",
+"Dimensionality control and rotational symmetry breaking superconductivity in square-planar layered nickelates"
+],
+[
+"W4402731709",
+"Prediction of s ± -Wave Superconductivity Enhanced by Electronic Doping in Trilayer Nickelates La 4 Ni 3 O 10 under Pressure"
+],
+[
+"W4414183252",
+"Interstitial oxygen order and its competition with superconductivity in La2PrNi2O7+δ"
+],
+[
+"W3029914143",
+"Short-range magnetic interactions and spin-glass behavior in the quasi-two-dimensional nickelate Pr4Ni3O8"
+],
+[
+"W4417274875",
+"Direct imaging of residual oxygen disorder in an infinite-layer nickelate superlattice via multislice ptychography"
+],
+[
+"W4391023982",
+"Bilayer t − J − J ⊥ Model and Magnetically Mediated Pairing in the Pressurized Nickelate La 3 Ni 2 O 7"
+],
+[
+"W4401905250",
+"Extensive hydrogen incorporation is not necessary for superconductivity in topotactically reduced nickelates"
+],
+[
+"W4389167799",
+"Evidence of filamentary superconductivity in pressurized La3Ni2O7-delta single crystals"
+],
+[
+"W4410958214",
+"Strong pairing and symmetric pseudogap metal in a double Kondo lattice model: From a nickelate superconductor to a tetralayer optical lattice"
+]
+]
+},
+"print3d": {
+"q": "\"additive manufacturing\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W2567885395",
+"Modeling of additive manufacturing processes for metals: Challenges and opportunities"
+],
+[
+"W4200105945",
+"Microstructural Transformation and Corrosion Property Improvement of CoCrFeNiTi‐Based Multi‐Principal Element Alloys Fabricated via Laser Powder Bed Fusion"
+],
+[
+"W4407164333",
+"Metal powder atomization preparation, modification, and reuse for additive manufacturing: A review"
+],
+[
+"W7241969186",
+"Artificial Intelligence-Assisted Generative Structural Design: Synthesizing Topology Optimization, Surrogate Modeling, and Reinforcement Learning"
+],
+[
+"W4384405522",
+"Active learning for prediction of tensile properties for material extrusion additive manufacturing"
+],
+[
+"W2519539001",
+"Additive manufacturing cost estimation for buy scenarios"
+],
+[
+"W4410285381",
+"Modulating Heat Input to Optimize Corrosion Resistance of Nickel–Aluminum Bronze Manufactured by Cold Metal Transfer Additive Manufacturing"
+],
+[
+"W2759154716",
+"Effects of Processing Parameters on Surface Roughness of Additive Manufactured Ti-6Al-4V via Electron Beam Melting"
+],
+[
+"W4292399104",
+"Understanding laser-metal interaction in selective laser melting additive manufacturing through numerical modelling and simulation: a review"
+],
+[
+"W4406684014",
+"Structural upcycling of thermoplastic composite recyclates through continuous fiber printed preforms"
+]
+]
+},
+"advmfg": {
+"q": "\"digital twin\" AND manufacturing",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4296627000",
+"Nano-vascularized polymers: how nanochannels impact the mechanical behaviour at the macroscale"
+],
+[
+"W2963052535",
+"Digital Human and Robot Simulation in Automotive Assembly using Siemens Process Simulate: A Feasibility Study"
+],
+[
+"W4384340459",
+"Digital twins for the rapid startup of manufacturing processes: a case study in PVC tube extrusion"
+],
+[
+"W4404168577",
+"Simulation-based Digital Twin for enhancing human-robot collaboration in assembly systems"
+],
+[
+"W3174029343",
+"Virtual Prototyping: Evaluating the Digital Twin Based Virtual Factory for New Product Introduction"
+],
+[
+"W4389306616",
+"Skin Imaging: A Digital Twin for Geometric Deviations on Manufactured Surfaces"
+],
+[
+"W4382814531",
+"Industrial Insights on Digital Twins in Manufacturing: Application Landscape, Current Practices, and Future Needs"
+],
+[
+"W4378087048",
+"Investigation of the Shape and Detectability of Pores with X-ray Computed Tomography"
+],
+[
+"W4310891452",
+"An enhanced methodology of Fault Detection and Diagnosis based on Digital Twin"
+],
+[
+"W4414019393",
+"In Circuit Emulator (ICE) Based Production Testing Software for Wireless Terminals"
+]
+]
+},
+"composite": {
+"q": "\"carbon fiber reinforced\" OR \"fibre reinforced composite\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4406684014",
+"Structural upcycling of thermoplastic composite recyclates through continuous fiber printed preforms"
+],
+[
+"W4223490857",
+"Effect of Fiber Mass Fraction on Microstructure and Properties of 2D CF-GO/EP Composite Prepared by VIHPS"
+],
+[
+"W4408817113",
+"Application study of carbon fiber-reinforced polymer material for strengthening reinforced concrete structures"
+],
+[
+"W3177871387",
+"Extraction and characterization of novel Sterculia foetida fruit shell fibre for composite applications"
+],
+[
+"W4312174316",
+"A Comparative Evaluation of the Effects of Manufacturing Parameters on Mechanical Properties of Additively Manufactured PA and CF-Reinforced PA Materials"
+],
+[
+"W4399019625",
+"Tribological synergy of copper‐based metal–organic frameworks, carbon fibers and SiO2 in modifying the friction and wear properties of epoxy composites"
+],
+[
+"W3178807692",
+"Thermal buckling of flax fibre reinforced epoxy laminated composite plate using finite element analysis"
+],
+[
+"W4416622977",
+"In-Situ Void Formation During Liquid Composite Molding for Preformed Warp, Weft, and Alternating Orientation RTM Samples"
+],
+[
+"W2091910124",
+"Mechanical enhancement of cement-stabilized soil by flax fibre reinforcement and extrusion processing"
+],
+[
+"W4282983837",
+"Multi-scale concurrent analysis for bio-inspired helicoidal CFRP laminates and experimental investigation"
+]
+]
+},
+"autonomy": {
+"q": "\"autonomous driving\" OR \"autonomous vehicles\" OR \"self-driving\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4321375311",
+"Design and Comparative Analysis of Several Model Predictive Control Strategies for Autonomous Vehicle Approaching a Traffic Light Crossing"
+],
+[
+"W2753480559",
+"An Algorithm for Supervised Driving of Cooperative Semi-Autonomous Vehicles"
+],
+[
+"W4401452686",
+"MARP: A Cooperative Multiagent DRL System for Connected Autonomous Vehicle Platooning"
+],
+[
+"W4307023551",
+"Real-time semantic segmentation on FPGAs for autonomous vehicles with hls4ml"
+],
+[
+"W4281718849",
+"Steering and Speed Control System Design for Autonomous Vehicles by Developing an Optimal Hybrid Controller to Track Reference Trajectory"
+],
+[
+"W2393599329",
+"Control System Design for Crash Tests of Self-Driving Car"
+],
+[
+"W4391929651",
+"Maximum Entropy Inverse Reinforcement Learning Using Monte Carlo Tree Search for Autonomous Driving"
+],
+[
+"W4412021125",
+"DyFuse: Dynamic fusion for weakly-supervised semantic segmentation in autonomous driving scenes"
+],
+[
+"W4414247683",
+"The Determination of Criminal Responsibility for Self-Driving Vehicles and the Improvement of the Liability System"
+],
+[
+"W4385075240",
+"Problems related to the operation of autonomous vehicles in adverse weather conditions"
+]
+]
+},
+"uncrewed": {
+"q": "\"unmanned aerial vehicle\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W7117536976",
+"LongFly: Long-Horizon UAV Vision-and-Language Navigation with Spatiotemporal Context Integration"
+],
+[
+"W3199967059",
+"Real-Time UAV Routing Strategy for Monitoring and Inspection for Postdisaster Restoration of Distribution Networks"
+],
+[
+"W4407960433",
+"Лексические особенности перевода специальных текстов (на материале текстов авиационной тематики)"
+],
+[
+"W4404815599",
+"Task allocation for UAV swarms under communication attacks: An approach based on game theory and negotiation mechanism"
+],
+[
+"W4411564190",
+"A Novel UAV-to-Multi-USV Channel Model Incorporating Massive MIMO for 6G Maritime Communications"
+],
+[
+"W4312993467",
+"Observability-Enhancement Boresight Calibration of Camera-IMU System: Theory and Experiments"
+],
+[
+"W4414559475",
+"UAV framework for railroad inspection and predictive maintenance"
+],
+[
+"W4417197159",
+"Collaborative routing optimization of ground delivery vehicles and unmanned aerial vehicles considering time window constraints"
+],
+[
+"W2344012369",
+"Unmanned aerial vehicles and Geographical Information System integrated analysis of vegetation in Trasimeno Lake, Italy"
+],
+[
+"W3198008232",
+"Exploring the Potential of Unmanned Aerial Vehicle (UAV) Remote Sensing for Mapping Plucking Area of Tea Plantations"
+]
+]
+},
+"lowalt": {
+"q": "\"eVTOL\" OR \"urban air mobility\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4310480302",
+"Wind-optimal lateral trajectories for a multirotor aircraft in urban air mobility"
+],
+[
+"W4400416196",
+"An Obstacle Avoidance Trajectory Planning Methodology Based on Energy Minimization (OTPEM) for the Tilt-Wing eVTOL in the Takeoff Phase"
+],
+[
+"W4413185126",
+"ME-NN: a modal-enhanced neural network for ducted fan flow fields and performance modeling under complex environments"
+],
+[
+"W4409985186",
+"Extended Road-Aware Line-of-Sight Probability Model for Urban Air Mobility"
+],
+[
+"W7200077900",
+"A Könyvmolyképző Kiadó és a Libri Könyvkiadó komplex elemzése és összehasonlítása"
+],
+[
+"W3040133622",
+"Power Electronic Converters in Electric Aircraft: Current Status, Challenges, and Emerging Technologies"
+],
+[
+"W4293785361",
+"FUTURE AIR TRANSPORTATION RAMIFICATION: URBAN AIR MOBILITY (UAM) CONCEPT: URBAN AIR MOBILITY"
+],
+[
+"W7219158823",
+"Proposal Real-Time Corridor Monitoring System Based on Deep Learning Algorithm"
+],
+[
+"W3176651555",
+"Air Vehicle Factors Affecting Occupant Health, Comfort, and Productivity"
+],
+[
+"W4414269454",
+"Numerical Analysis of Multirotor Aerodynamic Interactions in Forward and Transition Flight"
+]
+]
+},
+"aviation": {
+"q": "\"sustainable aviation fuel\" OR \"hydrogen aircraft\" OR \"electric aircraft\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4410860855",
+"Sustainable Aviation Fuel: Operational Challenges, Techno-economics, and Life Cycle Analysis"
+],
+[
+"W3199889361",
+"Supply chain configuration of sustainable aviation fuel: Review, challenges, and pathways for including environmental and social benefits"
+],
+[
+"W7128201010",
+"Sustainable Aviation Fuel: A Greener Future for Aviation Industry"
+],
+[
+"W3197834076",
+"A Strategy for Accelerated Decarbonization and Fuel Security in the Air-Transport Industry via Mandated Investment in Sustainable Aviation Fuel"
+],
+[
+"W7253672331",
+"Airdrop of Discharged Batteries Using an Unmanned Aerial Vehicle as a Method of Increasing the Range of an Electric Aircraft by Reducing the Mass in Flight"
+],
+[
+"W3157593120",
+"A novel hybrid propulsion system configuration and power distribution strategy for light electric aircraft"
+],
+[
+"W2614827178",
+"Reliability, Dead-Time, and Feasibility Analysis of a Novel Modular Tankless ZCS Inverter for More Electric Aircraft"
+],
+[
+"W4317743508",
+"The Effects of the Degree of Hybridisation on the Design of Hybrid-Electric Aircraft Considering the Balance between Energy Efficiency and Mass Penalty"
+],
+[
+"W4408203659",
+"Short-term emission reductions in leisure and business air travel: assessment of taxation, regulations, sustainable aviation fuels and personal intentions"
+],
+[
+"W4401338365",
+"Advancements in Sustainable Aviation Fuels: Impact of Nano-Additives and Ammonia-Based Strategies on Emissions"
+]
+]
+},
+"precision": {
+"q": "\"precision medicine\" OR \"personalized medicine\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4408055294",
+"AI AND AUTOMATION IN PRECISION MEDICINE: REDEFINING THE PATIENT-CENTRIC APPROACH"
+],
+[
+"W4393216620",
+"A personalized medicine approach identifies enasidenib as an efficient treatment for IDH2 mutant chondrosarcoma"
+],
+[
+"W4210547366",
+"Public R&D Projects-Based Investment and Collaboration Framework for an Overarching South Korean National Strategy of Personalized Medicine"
+],
+[
+"W2924087169",
+"Frequently Identified Genetic Developmental and Epileptic Encephalopathy: A Review Focusing on Precision Medicine"
+],
+[
+"W4408893295",
+"Pharmacogenomics in Africa: A Potential Catalyst for Precision Medicine in Genetically Diverse Populations"
+],
+[
+"W4412351888",
+"The Treatment of Primary Biliary Cholangitis: Time for Personalized Medicine"
+],
+[
+"W3003719828",
+"Using a single abdominal computed tomography image to differentiate five contrast-enhancement phases: A machine-learning algorithm for radiomics-based precision medicine"
+],
+[
+"W2530222917",
+"Retroviral replicating vectors for gene therapy of cancer: Gene therapy as precision medicine"
+],
+[
+"W3022879161",
+"Barriers and facilitators to dissemination and adoption of precision medicine among Hispanics/Latinos"
+],
+[
+"W2729775227",
+"Point: The Imprecise Pursuit of Precision Medicine: Are Biomarkers to Blame?"
+]
+]
+},
+"aimed": {
+"q": "\"artificial intelligence\" AND (radiology OR \"medical imaging\" OR diagnosis)",
+"range": "a",
+"relevant": 10,
+"titles": [
+[
+"W4386935603",
+"Evaluating the Artificial Intelligence Performance Growth in Ophthalmic Knowledge"
+],
+[
+"W4402253297",
+"Artificial intelligence in dermatopathology: a systematic review"
+],
+[
+"W4412662401",
+"Artificial Intelligence in Dentistry"
+],
+[
+"W4410316991",
+"Artificial intelligence in early diagnosis of prostate cancer."
+],
+[
+"W4285260163",
+"Brain MRI-Based Artificial Intelligence Software in Patients with Neurodegenerative Diseases: Current Status"
+],
+[
+"W3121078634",
+"The year in cardiovascular medicine 2020: digital health and innovation"
+],
+[
+"W4399048259",
+"Impact of artificial intelligence in medical imaging"
+],
+[
+"W4406821985",
+"Artificial intelligence and patient care: Perspectives of audiologists and speech-language pathologists"
+],
+[
+"W4387729072",
+"A Stepwise Approach to Analyzing Musculoskeletal Imaging Data With Artificial Intelligence"
+],
+[
+"W4285617371",
+"Artificial Intelligence in cardiovascular medical imaging"
+]
+]
+},
+"organ": {
+"q": "\"xenotransplantation\" OR \"xenotransplant\" OR \"pig kidney\" OR \"pig heart\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4415746741",
+"Inflammation in Kidney Transplantation: Could Xenotransplantation Offer Greater Benefit?"
+],
+[
+"W4315630769",
+"Establishment of guinea pig kidney cell lines with potential application in the production of a classical swine fever live GPE− vaccine"
+],
+[
+"W4385851807",
+"Normal Graft Function After Pig-to-Human Kidney Xenotransplant"
+],
+[
+"W7132535012",
+"Generation of SLA‐1 knockout pigs for xenotransplantation"
+],
+[
+"W2790192724",
+"Level of Acceptance of Solid Organ and Tissue Xenotransplantation Among the Bolivian Population Residing in Spain"
+],
+[
+"W4297236271",
+"Observations on hydronephrosis after pig kidney transplantation in baboons"
+],
+[
+"W4311024235",
+"Xenotransplantation of pig islet cells: Potential adverse impact of virus infections on their functionality and insulin production"
+],
+[
+"W4402799126",
+"P.550: The international human xenotransplantation inventory: Current data and the need for its integration into a broader registry."
+],
+[
+"W4288429830",
+"Current status of xenotransplantation research and the strategies for preventing xenograft rejection"
+],
+[
+"W4282542244",
+"Mathieu Jaboulay's (1860–1913) contribution to xenotransplantation"
+]
+]
+},
+"medrobot": {
+"q": "\"robotic surgery\" OR \"robot-assisted surgery\" OR \"surgical robot\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4399617931",
+"The surgical technique and clinical efficacy of orthopedic surgical robot assisted \"four-guide pin\" cannulated screws internal fixation in the treatment of calcaneal fractures"
+],
+[
+"W4405582985",
+"Robot-assisted surgery vs. laparoscopic surgery in urology: a critical review"
+],
+[
+"W2319315290",
+"A Comparison of Open Surgery, Robotic-Assisted Surgery and Conventional Laparoscopic Surgery in the Treatment of Morbidly Obese Endometrial Cancer Patients"
+],
+[
+"W3037458012",
+"Stray energy transfer in single-incision robotic surgery"
+],
+[
+"W4400567402",
+"Swallowing outcomes after transoral robotic surgery and adjuvant treatment in unknown primary"
+],
+[
+"W7160110615",
+"Operative Technique: Early Anterior Approach in Total Mesorectal Excision in Robotic Surgery"
+],
+[
+"W2253194402",
+"Innovative Applications of Robotic Surgery: Renal Allograft and Autologous Transplantation"
+],
+[
+"W2966828932",
+"Initial Results of Robotic Surgery for Primary Lung Cancer: Feasibility, Safety and Learning Curve"
+],
+[
+"W2789714558",
+"Patients’ Knowledge of and Attitude Toward Robotic Surgery for Pelvic Organ Prolapse"
+],
+[
+"W4319294611",
+"Pediatric colorectal robotic surgery"
+]
+]
+},
+"prevention": {
+"q": "\"vaccine effectiveness\" OR \"disease surveillance\" OR \"cancer screening\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2890581911",
+"Lung Cancer Screening in a Safety-Net Hospital: Implications of Screening a Real-World Population Versus the National Lung Screening Trial"
+],
+[
+"W4226109575",
+"Control Strategies for the Third wave of COVID-19 infection in India: A Mathematical Model Incorporating Vaccine Effectiveness"
+],
+[
+"W4412974585",
+"Swab‐based anal cancer screening in men living with HIV: Projected outcomes for different screening algorithms"
+],
+[
+"W4407252730",
+"Real-World Smoking History Documentation and Identification of Lung Cancer Screening Candidates"
+],
+[
+"W4389857695",
+"Cervical Cancer Screening: Integrative Review of National and International Guidelines"
+],
+[
+"W4409148860",
+"Mid-season influenza vaccine effectiveness against laboratory-confirmed ambulatory influenza among U.S. active component service members, December 1, 2024-February 8, 2025."
+],
+[
+"W4402678518",
+"The American Cancer Society National Lung Cancer Roundtable strategic plan: Implementation of high‐quality lung cancer screening"
+],
+[
+"W4360814548",
+"Influenza Vaccine Effectiveness Among Children: 2011–2020"
+],
+[
+"W4409829029",
+"Advances towards gastric cancer screening: Novel devices and biomarkers"
+],
+[
+"W3190041693",
+"Prostate Cancer Screening for Gay Men in the United States"
+]
+]
+},
+"climate": {
+"q": "\"climate change mitigation\" OR \"carbon budget\" OR \"emission reduction\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4294193008",
+"Modelling and discussion on emission reduction transformation path of China's electric power industry under \"double carbon\" goal"
+],
+[
+"W4413311418",
+"Dragon fruit (Hylocereus spp.) as a potential crop for nutraceutical properties, livelihood enhancement and climate change mitigation"
+],
+[
+"W3195523342",
+"Structural emission reduction in China’s industrial systems and energy systems: an input-output analysis"
+],
+[
+"W7204451485",
+"Digital Twins with Neural Networks for Optimising Energy Efficiency and Carbon Emission Reduction"
+],
+[
+"W3009131080",
+"A Review Of Hydrogen Generation By Dry Cell Electrolysis Method To Improve Fuel Economy And Emission Reduction In SI Engine By Cleaner Combustion"
+],
+[
+"W4417436382",
+"Revisiting the synergistic governance efficiency of industrial pollution and carbon emissions reduction from the perspective of eight comprehensive economic regions in China"
+],
+[
+"W4391078321",
+"Are State-Owned Enterprises doing better? An empirical study on climate change mitigation efforts reported by Indonesian companies"
+],
+[
+"W4408292197",
+"Research on Supply Chain Carbon Emission Reduction Strategies Based on Blockchain Empowerment and Manufacturers' Fair Preferences"
+],
+[
+"W4386319749",
+"Green light optimized speed advisory achieves fuel savings and CO2 emission reduction by profoundly impacting driving behavior"
+],
+[
+"W4408967005",
+"Integrating sustainable wind power into Nigeria’s energy system: an analysis of excess electricity, CO2 emissions reduction, and fuel demand implications"
+]
+]
+},
+"ccs": {
+"q": "\"carbon capture and storage\" OR \"direct air capture\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W3172925078",
+"Assessment of the carbon abatement and removal opportunities of the Arabian Gulf Countries"
+],
+[
+"W3003332204",
+"K 2 CO 3 -Containing Composite Sorbents Based on Thermally Modified Alumina: Synthesis, Properties, and Potential Application in a Direct Air Capture/Methanation Process"
+],
+[
+"W7118009117",
+"Advances, challenges, and prospects of carbon dioxide capture, utilization, and storage technologies for carbon neutrality"
+],
+[
+"W4406868921",
+"Detecting Reactive Products in Carbon Capture Polymers with Chemical Shift Anisotropy and Machine Learning"
+],
+[
+"W3160505903",
+"Basalt powder as a supplementary cementitious material in cement paste for CCS wells: chemical and mechanical resistance of cement formulations for CO2 geological storage sites"
+],
+[
+"W2600565912",
+"Carbon capture and utilization for sodium bicarbonate production assisted by solar thermal power"
+],
+[
+"W2281956414",
+"Geological repositories: scientific priorities and potential high-technology transfer from the space and physics sectors"
+],
+[
+"W3216698366",
+"Recent advances in developing engineered biochar for CO2 capture: An insight into the biochar modification approaches"
+],
+[
+"W4415717435",
+"Development and thermodynamic analysis of an efficient integrated biomass gasification semi-closed supercritical CO2 cycle with negative carbon emission"
+],
+[
+"W4399041758",
+"Optimal timing of carbon capture and storage policies — A social planner’s view"
+]
+]
+},
+"ocean": {
+"q": "\"autonomous underwater vehicle\" OR \"Argo floats\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W2486226848",
+"A Multi‐Autonomous Underwater Vehicle System for Autonomous Tracking of Marine Life"
+],
+[
+"W2898561673",
+"Multi-Step Structural Optimization Design of Multi-Bubble Pressure Cabin in the Autonomous Underwater Vehicle with Blended-Wing-Body"
+],
+[
+"W4377193574",
+"Predefined-time prescribed performance control for AUV with improved performance function and error transformation"
+],
+[
+"W4391291144",
+"Automatic target recognition and geolocalisation of natural gas seeps using an autonomous underwater vehicle"
+],
+[
+"W7132393781",
+"Enhancing ARGO floats data re-usability"
+],
+[
+"W3049148124",
+"A Regional Neural Network Approach to Estimate Water-Column Nutrient Concentrations and Carbonate System Variables in the Mediterranean Sea: CANYON-MED"
+],
+[
+"W4398172496",
+"NINT: Neural Inertial Navigation Based on Time Interval Information in Underwater Environments"
+],
+[
+"W2964002363",
+"Optimal design of nose and tail of an autonomous underwater vehicle hull to reduce drag force using numerical simulation"
+],
+[
+"W2997867422",
+"Acoustic tracking system for AUVs exploiting DoA sensors - calibration and performance characterisation"
+],
+[
+"W3125663074",
+"A New Middle to Late Jurassic Geomagnetic Polarity Time Scale (GPTS) From a Multiscale Marine Magnetic Anomaly Survey of the Pacific Jurassic Quiet Zone"
+]
+]
+},
+"agri": {
+"q": "\"precision agriculture\" OR \"sustainable agriculture\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W7223506159",
+"SUSTAINABLE TRANSFORMATION OF UZBEKISTAN’S AGROECONOMY: PATHWAYS TOWARD GREEN GROWTH AND RURAL PROSPERITY"
+],
+[
+"W4412026629",
+"Identification and fine mapping of qTGW11, a QTL conferring high nitrogen use efficiency in Dongxiang wild rice (Oryza rufipogon Griff.)"
+],
+[
+"W4400763799",
+"Desarrollo Sostenible y Competitividad: El Impacto de la Certificación Orgánica en la Exportación de Productos Agrícolas de Pequeña Escala en Ecuador"
+],
+[
+"W4409526770",
+"Nanoemulsion Biopesticides from Kaempferia Galanga Extract and Patchouli Oil Distillation Waste to Control Bacterial Leaf Blight Disease of Rice"
+],
+[
+"W4412006744",
+"Recycling Sargassum spp. Biomass for Sustainable Biocontrol in Agriculture: A Circular Approach"
+],
+[
+"W4403607470",
+"ECONOMIC AND SOCIAL BENEFITS OF ROBOTICS IN SOLAR AND BIOMASS ENERGY: A REVIEW WITH IMPLICATIONS FOR BIHAR"
+],
+[
+"W2971129549",
+"Innovation obstacles in an emerging high tech sector: The case of precision agriculture in Argentina"
+],
+[
+"W4400063708",
+"Soil Quality Index Modeling for Sustainable Agriculture in Niger Delta: A Statistical Approach"
+],
+[
+"W4412993605",
+"Plant wearables: Bridging technology and sustainability in precision agriculture"
+],
+[
+"W4400037660",
+"A comprehensive survey on weed and crop classification using machine learning and deep learning"
+]
+]
+},
+"biodiv": {
+"q": "\"environmental DNA\" OR \"camera trap\" OR \"camera traps\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W3024510117",
+"Identifying Under-Ice Overwintering Locations of Juvenile Chinook Salmon by Using Environmental DNA"
+],
+[
+"W4221021500",
+"Environmental DNA metabarcoding reveals comparable responses to agricultural stressors on different trophic levels of a freshwater community"
+],
+[
+"W4406807588",
+"Revealing Elasmobranch Distributions in Turbid Coastal Waters: Insights From Environmental DNA and Particle Tracking"
+],
+[
+"W4409803427",
+"Scyphozoa, Hydrozoa, and Ctenophora biodiversity and distribution patterns in the Xisha Islands revealed by environmental DNA metabarcoding"
+],
+[
+"W3179083032",
+"Seasonal and diel activity patterns of the endangered taiga bean goose (Anser fabalis fabalis) during the breeding season, monitored with camera traps"
+],
+[
+"W2946915479",
+"Application of camera-trapping data to study daily activity patterns of Galliformes in Guangdong Chebaling National Nature Reserve"
+],
+[
+"W4200062076",
+"PaleoEcoGen – Unlocking the power of ancient environmental DNA to understand past ecological trends"
+],
+[
+"W4302307344",
+"Regulated Expression of an Environmental DNA-Derived Type II Polyketide Gene Cluster in Streptomyces Hosts Identified a New Tetracenomycin Derivative TCM Y"
+],
+[
+"W2767435165",
+"Environmental DNA as a tool for ecological monitoring of fungal communities"
+],
+[
+"W4283789851",
+"AUTOMATED MAMMAL LOCALIZATION AND IDENTIFICATION IN CAMERA TRAP IMAGES FOR THE NORTHEASTERN UNITED STATES"
+]
+]
+},
+"smartgrid": {
+"q": "\"smart grid\" OR \"grid-forming\" OR \"microgrid\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4387886068",
+"Privacy and Transparency in Blockchain-Based Smart Grid Operations"
+],
+[
+"W4388325134",
+"Design and FPGA-in-loop based validation of predictive hierarchical control for islanded AC microgrid"
+],
+[
+"W3204300377",
+"Improved Linear ADRC for Hybrid Energy Storage Microgrid Output-Side Converter"
+],
+[
+"W2773522188",
+"A Stochastic Game Approach for PEV Charging Station Operation in Smart Grid"
+],
+[
+"W4220966687",
+"Microgrid Load Forecasting Based on Improved Long Short-Term Memory Network"
+],
+[
+"W4281492163",
+"Optimal Structuring of Microgrid Distributed State Estimation"
+],
+[
+"W2940831518",
+"Smart Grid Integration:Renewable Based Micro Hybrid Power System"
+],
+[
+"W3126694460",
+"Training Deep Neural Network for Optimal Power Allocation in Islanded Microgrid Systems: A Distributed Learning-Based Approach"
+],
+[
+"W2767264209",
+"Micro Hydro Power Familiarizing System Stand-In As A Smart Grid Pack Proposedfor Energy Depletion"
+],
+[
+"W4401246971",
+"Inertia Emulation in Droop-Based DC Microgrids With Equivalent Converter Impedance Reshaping"
+]
+]
+},
+"water": {
+"q": "\"desalination\" OR \"water reuse\" OR \"wastewater reuse\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4304617216",
+"Isolating solar harvesting and water evaporation of salt-free Janus steam generator for concentration-independent seawater desalination"
+],
+[
+"W2990490430",
+"Testing An Adoption Decision-Making Model of Nursery and Greenhouse Growers’ Water Reuse in the United States"
+],
+[
+"W4392579164",
+"Generation of H2O2 and halogenated by-products at the evaporator surface during seawater desalination based on air-water interfacial solar heating"
+],
+[
+"W4389898761",
+"Practical design of a small-scale PVRO desalination unit using longtime measured water quality reports: A case study for Khuzestan, Iran"
+],
+[
+"W4416972501",
+"A global outlook of the desalination industry and state-of-the-art technologies for brine valorisation"
+],
+[
+"W3133646780",
+"Assessment of physicochemical performance of draw compounds for desalination using multi-criteria analysis"
+],
+[
+"W4406103990",
+"Large-scale implementation of solar interfacial desalination"
+],
+[
+"W3163231413",
+"Control of Electrodialysis Desalination Systems as Smart Loads in Microgrids with High Penetration of Renewable Generation"
+],
+[
+"W2803897748",
+"A process for combined CO2 utilization and treatment of desalination reject brine"
+],
+[
+"W4407196564",
+"Encapsulation of phase change materials in conjugated microporous polymers hollow microspheres for continuous solar-driven seawater desalination"
+]
+]
+},
+"aiedu": {
+"q": "(\"ChatGPT\" OR \"generative AI\" OR \"generative artificial intelligence\") AND (education OR students OR learning OR teaching)",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4415814275",
+"ChatGPT Acceptance Among Students: An Information System View"
+],
+[
+"W4412586275",
+"Uso de inteligência artificial generativa e análise de palavras-chave para apoiar o planejamento de projetos de pesquisa no ensino superior"
+],
+[
+"W7166067794",
+"Generative AI and Social Work Pedagogy in Pakistan: Challenges to Traditional Teaching Methods and Academic Integrity"
+],
+[
+"W4395117938",
+"Innovative music education: An empirical assessment of ChatGPT-4’s impact on student learning experiences"
+],
+[
+"W7207683281",
+"Bracing for the Future : Student Usage of Generative Artificial Intelligence"
+],
+[
+"W4398185604",
+"Generative AI in higher education and beyond"
+],
+[
+"W4400174037",
+"An Empirical Research on Attitudes and Influencing Variables of Generative Artificial Intelligence Assisted English Learning among College Students"
+],
+[
+"W4414005603",
+"Development of a Clinical Clerkship Mentor Using Generative AI and Evaluation of Its Effectiveness in a Medical Student Trial Compared to Student Mentors: 2-Part Comparative Study"
+],
+[
+"W4412879842",
+"Revolutionizing English Learning with AI: Insights from ChatGPT and Google Gemini"
+],
+[
+"W4412722838",
+"Learning by Doing: The Importance of Limited and Thoughtful Generative AI use in the 1L Legal Writing Classroom"
+]
+]
+},
+"personal": {
+"q": "\"personalized learning\" OR \"intelligent tutoring system\" OR \"intelligent tutoring systems\" OR \"adaptive learning system\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W7128537531",
+"Construction of a personalized learning path for vocal music teaching through cloud platform in college music courses"
+],
+[
+"W4410540676",
+"AI-Teaching Chatbot: Personalized Learning Platform with an AI Teaching Bot"
+],
+[
+"W4400282731",
+"Personalized Learning in English Flipped Classrooms: Exploring ESL Learners’ Decision-Making Styles in Academic Reading"
+],
+[
+"W4415614156",
+"The promise and limits of LLMs in constructing proofs and hints for logic problems in intelligent tutoring systems"
+],
+[
+"W4410459205",
+"Cloud eLearning - A New Paradigm of eLearning System Using Artificial Intelligence Techniques for Generating Personalized Learning Paths"
+],
+[
+"W4408409471",
+"Research on the Optimization of English Teaching Mode and Personalized Learning Path in Colleges and Universities Based on Big Data Regression Analysis"
+],
+[
+"W4248982364",
+"Framework for Assessment the Quality of Digital Learning Resources for Personalized Learning Intensification"
+],
+[
+"W2372166474",
+"Research on Construction of Personalized Learning Enviroments Based on Social Network"
+],
+[
+"W3201648265",
+"A New Approach to Modelling Students’ Socio-Emotional Attributes to Predict Their Performance in Intelligent Tutoring Systems"
+],
+[
+"W7215539774",
+"AI-POWERED PERSONALIZED LEARNING: ENHANCING EDUCATION THROUGH INTELLIGENCE"
+]
+]
+},
+"humanai": {
+"q": "\"human-AI interaction\" OR \"AI companion\" OR \"human-AI collaboration\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4408378139",
+"Maritime AI socialisation: Exploring the impact of digital enablers on human-AI collaboration and service and process innovation"
+],
+[
+"W4415096732",
+"Exploring Human-AI Collaboration Using Mental Models of Early Adopters of Multi-Agent Generative AI Tools"
+],
+[
+"W7117100984",
+"AI companions aid emotional support and role transition in early caregivers"
+],
+[
+"W4410332850",
+"Innovation and Supply Chain Efficiency in Chinese High-Tech Enterprises: The Moderating Role of Human-AI Collaboration"
+],
+[
+"W4281956587",
+"Utilization of Speculative Design for Designing Human-AI Interactions"
+],
+[
+"W7169849506",
+"Human–AI Interaction in Strategic Management: A Review of Research Trends and Future Directions"
+],
+[
+"W4411773725",
+"From Reactive to Proactive: Real-Time Human-AI Collaboration in Intelligent Alerting Systems"
+],
+[
+"W7127226817",
+"Human-AI Collaboration for Organizational Transformation through Generative Infrastructure Design"
+],
+[
+"W4395477639",
+"Integrating Physiological Data with Large Language Models for Empathic Human-AI Interaction"
+],
+[
+"W4405570729",
+"How does human-AI interaction affect employees' workplace procrastination?"
+]
+]
+},
+"math": {
+"q": "\"number theory\" OR \"arithmetic geometry\" OR \"automorphic forms\" OR \"elliptic curves\"",
+"range": "t",
+"relevant": 7,
+"titles": [
+[
+"W4306835869",
+"Cryptanalysis and Improved Image Encryption Scheme Using Elliptic Curve and Affine Hill Cipher"
+],
+[
+"W2963289921",
+"Elliptic Curves Arising From the Triangular Numbers"
+],
+[
+"W2921610369",
+"Inflection divisors of linear series on an elliptic curve"
+],
+[
+"W7204759898",
+"CONVERGENCE OF FORMAL SERIES OF JACOBI FORMS (Arithmetic aspects of automorphic forms and automorphic representations)"
+],
+[
+"W3084344521",
+"Developments of Basic Reproduction Number Theory"
+],
+[
+"W4378619855",
+"RANK JUMPS AND GROWTH OF SHAFAREVICH–TATE GROUPS FOR ELLIPTIC CURVES IN -EXTENSIONS"
+],
+[
+"W4416953470",
+"The possible adelic indices for elliptic curves admitting a rational cyclic isogeny"
+],
+[
+"W1946187972",
+"A Table of Elliptic Curves over the Cubic Field of Discriminant–23"
+],
+[
+"W2589050683",
+"Elliptic curves in isogeny classes"
+],
+[
+"W2981225489",
+"Cryptanalysis of elliptic curve hidden number problem from PKC 2017"
+]
+]
+},
+"physics": {
+"q": "\"dark energy\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W2951940277",
+"H 0 Tension and the Phantom Regime: A Case Study in Terms of an Infrared f(T) Gravity"
+],
+[
+"W4402482628",
+"Coupled phantom cosmological model motivated by the warm inflationary paradigm"
+],
+[
+"W3035558806",
+"Constraints on the Physical Properties of GW190814 through Simulations Based on DECam Follow-up Observations by the Dark Energy Survey"
+],
+[
+"W3126173827",
+"Scaling Behavior for the Susceptibility of the Vacuum"
+],
+[
+"W2808446029",
+"Cosmological Structure Formation: From Dawn till Dusk – From Reionization to Galaxy Clusters"
+],
+[
+"W2889702980",
+"Dark energy in Horndeski theories after GW170817: A review"
+],
+[
+"W3092107505",
+"Perturbations in a Chaplygin gas Cosmology"
+],
+[
+"W2953725804",
+"Stress testing the dark energy equation of state imprint on supernova data"
+],
+[
+"W4391973664",
+"PHYSICO-BIOLOGICAL NATURE OF DARK ENERGY"
+],
+[
+"W2507216446",
+"The Titius-Bode Law Once More"
+]
+]
+},
+"chemistry": {
+"q": "\"homochirality\" OR \"asymmetric catalysis\" OR \"asymmetric synthesis\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W3005783747",
+"The effect of CF3 functional group substituent on bifunctional activation model and enantioselectivity for BINOL N-triflylphosphoramides catalyzed rearrangement reaction"
+],
+[
+"W2995701462",
+"Green One-Pot Asymmetric Synthesis of Peptidomimetics via Sequential Organocatalyzed Aziridination and Passerini Multicomponent Reaction"
+],
+[
+"W4283714670",
+"Ketoreductase Catalyzed (Dynamic) Kinetic Resolution for Biomanufacturing of Chiral Chemicals"
+],
+[
+"W2939305935",
+"The self-disproportionation of enantiomers (SDE) of amino acids and their derivatives"
+],
+[
+"W2306864797",
+"Helical Nano‐crystallite (HNC) Phases: Chirality Synchronization of Achiral Bent‐Core Mesogens in a New Type of Dark Conglomerates"
+],
+[
+"W3119483734",
+"Polarized Radiation and the Emergence of Biological Homochirality on Earth and Beyond"
+],
+[
+"W2755101003",
+"Asymmetric Synthesis of Spirooxindole δ‐Lactones with Vicinal Tertiary and Quaternary Stereocenters via Regio‐, Diastereo‐, and Enantioselective Organocatalytic Vinylogous Aldol‐cyclization Cascade Reaction"
+],
+[
+"W4288428227",
+"Stereoretentive Regio‐ and Enantioselective Allylation of Isoxazolinones by a Planar Chiral Palladacycle Catalyst"
+],
+[
+"W4413444244",
+"Beyond Neuroprostanes: Total Synthesis and Epilipidomic Studies of a Novel Cyclopentenone Metabolite of Docosahexaenoic Acid"
+],
+[
+"W4411332644",
+"Enantioselective Magneto-Chiral Photochemistry Rediscovered"
+]
+]
+},
+"astronomy": {
+"q": "\"cosmic rays\" OR \"neutrino astronomy\" OR \"exoplanet\" OR \"exoplanets\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4415488504",
+"Direct simulations of very high energy cosmic ray acceleration in 3D MHD model of a compact star cluster"
+],
+[
+"W7123854828",
+"3D and 2D Transport Equations of Galactic Cosmic Rays in Modern Heliosphere Models. I"
+],
+[
+"W7123942025",
+"Features of Solar Activity Manifestations in Cosmic Rays on May 10–11, 2024"
+],
+[
+"W2337609501",
+"A new concept of a high-energy space-based cosmic ray telescope"
+],
+[
+"W2618500568",
+"Exoplanet Predictions Based on Harmonic Orbit Resonances"
+],
+[
+"W2802324539",
+"Exploration of Cosmic-ray Acceleration in Protostellar Accretion Shocks and a Model for Ionization Rates in Embedded Protoclusters"
+],
+[
+"W2913469163",
+"Cosmic ray direct measurements"
+],
+[
+"W3045535079",
+"This is the first picture of a sunlike star with multiple exoplanets"
+],
+[
+"W2901552867",
+"Local fading accelerator and the origin of TeV cosmic ray electrons"
+],
+[
+"W4406890326",
+"Ultrahigh-energy cosmic ray deflections in the coherent Galactic magnetic field"
+]
+]
+},
+"quantumphys": {
+"q": "\"quantum entanglement\" OR \"macroscopic quantum\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W7248861309",
+"The concavity of multi-body quantum entanglement measurements"
+],
+[
+"W4405030124",
+"Looking into the quantum entanglement in $H\\to ZZ^\\star$ at LHC within SMEFT framework"
+],
+[
+"W3202352167",
+"Suppression of macroscopic quantum effects in arrays with spiral nanotubes associated with the dispersion of their typical sizes"
+],
+[
+"W345739448",
+"If God Plays Dice, Must We do the Same? Quantum Entanglement as a Deterministic Phenomenon"
+],
+[
+"W2733964239",
+"Classical hallmarks of macroscopic quantum wave function propagation"
+],
+[
+"W4313266499",
+"Complete hierarchy of linear systems for certifying quantum entanglement of subspaces"
+],
+[
+"W4387576145",
+"Multicolor Continuous‐Variable Quantum Entanglement in the Kerr Frequency Comb"
+],
+[
+"W4402861477",
+"Quantum entanglement in a mixed-spin trimer: Effects of a magnetic field and heterogeneous g factors"
+],
+[
+"W3035191438",
+"On Black Holes as Macroscopic Quantum Objects"
+],
+[
+"W7104628821",
+"Quantum entanglement"
+]
+]
+},
+"particle": {
+"q": "\"CP violation\" OR \"beyond the Standard Model\" OR \"Higgs boson\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4394861214",
+"Search for Higgs Boson Pair Production with One Associated Vector Boson in Proton-Proton Collisions at $\\sqrt{s}$ = 13 TeV"
+],
+[
+"W4408076359",
+"CP Violation Problem"
+],
+[
+"W2610200842",
+"Comments on the validity of the Effective Field Theory approach to physics beyond the Standard Model"
+],
+[
+"W4385259606",
+"Search for Nonresonant Pair Production of Highly Energetic Higgs Bosons Decaying to Bottom Quarks"
+],
+[
+"W2909677997",
+"The Relationship Between CKM and PMNS Matrices in the CP-Violation Sectors"
+],
+[
+"W4319598833",
+"Zooming into CP violation in B(s) → hh decays"
+],
+[
+"W2783685328",
+"HIGGS’ BOSON AND THE PROBLEM OF INTERPRETATION IN POST POSITIVISM"
+],
+[
+"W4396600318",
+"Large CP violation in charmed baryon decays"
+],
+[
+"W3127744501",
+"Contributions to $$ZZV^*$$ ($$V=\\gamma ,Z,Z'$$) couplings from CP violating flavor changing couplings"
+],
+[
+"W2767837474",
+"Higgs boson coupling to b quarks: targets in the MSSM"
+]
+]
+},
+"ecologyx": {
+"q": "\"ecosystem resilience\" OR \"ecosystem regime shift\" OR \"ecological regime shift\" OR \"ecological tipping point\" OR \"ecosystem collapse\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4417236241",
+"Drivers of agricultural ecosystem resilience under compound atmospheric-soil drought in Northeast China"
+],
+[
+"W4404291801",
+"Ecosystems Resilience Modeling: Network-Based Simulation of Habitat Loss and Species Extinction"
+],
+[
+"W4205577634",
+"Spatiotemporal change analysis of ecosystem resilience in Yushen mining area of northern Shaanxi coal base"
+],
+[
+"W4409340310",
+"Understanding the Impact of Climate Change on Soil Health and Ecosystem Resilience"
+],
+[
+"W2569553309",
+"Natural enemies govern ecosystem resilience in the face of extreme droughts"
+],
+[
+"W3198714696",
+"Study on ecosystem resilience of large-scale open pit mining area in north Shanxi."
+],
+[
+"W4410279269",
+"Integrated Environmental Monitoring of El Shatt Lake: Exploring Microbial Diversity, Physicochemical Properties, and Ecosystem Resilience to Pollution"
+],
+[
+"W4402288534",
+"Ecosystem regime shifts and its application prospects to ecosystem management in cold and arid regions."
+],
+[
+"W2798136433",
+"Novel crab predator causes marine ecosystem regime shift"
+],
+[
+"W2766329715",
+"Ecosystem regime shifts disrupt trophic structure"
+]
+]
+},
+"evolution": {
+"q": "\"Asgard archaea\" OR \"eukaryogenesis\" OR \"experimental evolution\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4414290324",
+"Reproductive Isolation due to Divergent Ecological Selection Is Accompanied by Vast Genomic Instability in Experimentally Evolved Yeast Populations"
+],
+[
+"W2769838709",
+"Key Metabolites and Mechanistic Changes for Salt Tolerance in an Experimentally Evolved Sulfate-Reducing Bacterium, Desulfovibrio vulgaris"
+],
+[
+"W3177596996",
+"The neural crest cell hypothesis: no unified explanation for domestication"
+],
+[
+"W2788533849",
+"The role of archaea in the origin of eukaryotes"
+],
+[
+"W2911419738",
+"Predictable Molecular Adaptation of Coevolving Enterococcus faecium and Lytic Phage EfV12-phi1"
+],
+[
+"W4404688684",
+"Reconstructing the last common ancestor of all eukaryotes"
+],
+[
+"W2265066085",
+"Living in Thin Air: New Fruit Fly Research Pinpoints Genomic Hallmarks of Human High Altitude Adaptation"
+],
+[
+"W2792447269",
+"Turning natural adaptations to oncogenic factors into an ally in the war against cancer"
+],
+[
+"W4414147132",
+"Partner fidelity and coevolution: Useful but not required for rapidly increased mutualistic benefits"
+],
+[
+"W2772645612",
+"Fair is foul, and foul is fair: experimental evolutionary studies of mismatch"
+]
+]
+},
+"entomology": {
+"q": "\"insect decline\" OR \"insect biodiversity\" OR \"pollinator decline\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W2927852460",
+"Worldwide insect declines: An important message, but interpret with caution"
+],
+[
+"W2884567419",
+"Habitat and landscape factors influence pollinators in a tropical megacity, Bangkok, Thailand"
+],
+[
+"W2811461407",
+"Natural History Collection Data: Traits to Identify Plant-Pollinator Interactions in a Spatial Context"
+],
+[
+"W4406246939",
+"Interaction between Apis mellifera L., 1758 and wild bees (Apiformes): implications for designing flower strips in the Mediterranean area."
+],
+[
+"W4380591154",
+"Glyphosate and a glyphosate-based herbicide affect bumblebee gut microbiota"
+],
+[
+"W4321443578",
+"Landscape type affects the functional diversity of carabid beetles in agricultural landscapes"
+],
+[
+"W4402919985",
+"Insect Diversity of Freshwater Ecosystems in Meghalaya, Northeast of India"
+],
+[
+"W3096839008",
+"Ants of the Hengduan Mountains: a new altitudinal survey and updated checklist for Yunnan Province highlight an understudied insect biodiversity hotspot"
+],
+[
+"W2989637008",
+"The Effect of Forest Fragmentation on Polistinae"
+],
+[
+"W7241423723",
+"Insect decline is most dramatic in grasslands in the vicinity of intensively farmed croplands"
+]
+]
+},
+"behavior": {
+"q": "\"animal cognition\" OR \"animal behaviour\" OR \"animal behavior\" OR \"collective animal behaviour\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2590695494",
+"ANIMAL BEHAVIOR AND WELL-BEING SYMPOSIUM: Poultry welfare assessments: Current use and limitations"
+],
+[
+"W4407556563",
+"YOLO ‐Behaviour: A simple, flexible framework to automatically quantify animal behaviours from videos"
+],
+[
+"W3093684791",
+"Unifying psychological and biological approaches to understanding animal cognition."
+],
+[
+"W2810013645",
+"Animal behavior management by energy-efficient wireless sensor networks"
+],
+[
+"W3115507227",
+"Workshop Effectiveness on Content Knowledge of Behavioral Observation Techniques in an Applied Animal Behavior Context"
+],
+[
+"W3194600974",
+"Using remote seminars to teach animal behavior"
+],
+[
+"W4417531931",
+"المعالجات التشكيلية والسمات التعبيرية لسلوكيات الحيوانات في الأعمال النحتية المعاصرة Figurative treatments and expressive qualities of animal behavior in contemporary sculpture"
+],
+[
+"W3044504199",
+"Ecological impacts of human‐induced animal behaviour change"
+],
+[
+"W3011454271",
+"Development of animal behavior evaluation method by image analysis"
+],
+[
+"W4281641805",
+"The role of natural history in animal cognition"
+]
+]
+},
+"botany": {
+"q": "\"nitrogen fixation\" AND (symbiosis OR nodulation)",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W3200212736",
+"Adaptability to local conditions and phylogenetic differentiation of microsymbionts of TGx soybean genotypes in the semi-arid environments of Ghana and South Africa"
+],
+[
+"W4200083613",
+"Biochar Enhanced Growth and Biological Nitrogen Fixation of Wild Soybean (Glycine max subsp. soja Siebold & Zucc.) in a Coastal Soil of China"
+],
+[
+"W3040867264",
+"Assessment of Nitrogen Fixation by Mungbean Genotypes in Different Soil Textures Using 15N Natural Abundance Method"
+],
+[
+"W2995032251",
+"Ammonium acts systemically while nitrate exerts an additional local effect on Medicago truncatula nodules"
+],
+[
+"W1944823029",
+"Biochemical and Molecular Phylogenetic Study of Agriculturally Useful Association of a Nitrogen-Fixing Cyanobacterium and Nodule Sinorhizobium with Medicago sativa L."
+],
+[
+"W4214855973",
+"A rhizobial non-coding RNA has an effect on symbiotic nodulation by regulating an ABC transporter"
+],
+[
+"W4414019737",
+"Optimising cobalt and vitamin B12 supplementation: enhancing growth, biological nitrogen fixation, yield, and nutritional quality of common beans in arid regions"
+],
+[
+"W4405977745",
+"Role & consequences of optimal phosphorus application on Performance & Productivity of mungbean: A review"
+],
+[
+"W4223413437",
+"Pangenome Evolution Reconciles Robustness and Instability of Rhizobial Symbiosis"
+],
+[
+"W2955334678",
+"A protein complex required for polar growth of rhizobial infection threads"
+]
+]
+},
+"microbio": {
+"q": "\"antimicrobial resistance\" OR \"microbiome\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W7104595199",
+"Fluoroquinolone Resistance in Campylobacter Isolates from Broiler Meat: A Systematic Review and Meta-Analysis at a Global Scale"
+],
+[
+"W4382775439",
+"Lifestyles, arterial aging, and its relationship with the intestinal and oral microbiota (MIVAS III study): a research protocol for a cross-sectional multicenter study"
+],
+[
+"W3004048731",
+"Effect of Pepper-Containing Diets on the Diversity and Composition of Gut Microbiome of Drosophila melanogaster"
+],
+[
+"W4380685036",
+"A global genomic analysis of Salmonella Concord reveals lineages with high antimicrobial resistance in Ethiopia"
+],
+[
+"W2946862570",
+"For the future: delivering better health in the Western Pacific region"
+],
+[
+"W3123165103",
+"On the Variability of Microbial Populations and Bacterial Metabolites within the Canine Stool. An in-Depth Analysis"
+],
+[
+"W2801621239",
+"Recent Progress in Polymer Research to Tackle Infections and Antimicrobial Resistance"
+],
+[
+"W4308325201",
+"The Role of Microbiome-Based Therapeutics in Clostridioides difficile Infection: Durable, Long-Term Results of RBX2660"
+],
+[
+"W2212049841",
+"Lactation and Intestinal Microbiota: How Early Diet Shapes the Infant Gut"
+],
+[
+"W4397024184",
+"Short communication: Metabolic synthesis of vitamin D2 by the gut microbiome"
+]
+]
+},
+"biodiversity": {
+"q": "\"biodiversity loss\" OR \"species extinction\" OR \"biodiversity decline\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W3118133752",
+"Assessment and Conservation of Biodiversity Loss in Irrigation Ponds"
+],
+[
+"W3116322446",
+"Institutions and inequality interplay shapes the impact of economic growth on biodiversity loss"
+],
+[
+"W3217433423",
+"Biodiversity loss and conservation challenges in Chimit Kolla, Gozamen District, East Gojam Zone, Amhara Region, Ethiopia"
+],
+[
+"W4413327446",
+"Longer global value chains, larger biodiversity loss?"
+],
+[
+"W4401976656",
+"Multiple ways to bend the curve of biodiversity loss: An analytical framework to support transformative change"
+],
+[
+"W2153608829",
+"Species traits outweigh nested structure in driving the effects of realistic biodiversity loss on productivity"
+],
+[
+"W4285396369",
+"Stressors Increase the Impacts of Coastal Macrofauna Biodiversity Loss on Ecosystem Multifunctionality"
+],
+[
+"W4385735987",
+"Historical changes in fish landings indicate a significant shift in fish catch composition and biodiversity loss in the Nile-Delta lakes"
+],
+[
+"W2956000663",
+"The deadly amphibian bsal disease: How science-management partnerships are forestalling amphibian biodiversity losses"
+],
+[
+"W2884644626",
+"Understanding Durban University of Technology Students’ Perceptions of Biodiversity Loss"
+]
+]
+},
+"conservation": {
+"q": "\"conservation effectiveness\" OR \"protected areas\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4405108369",
+"Identifying the Key Protection Areas of Alpine Marsh Wetlands in the Qinghai Qilian Mountains, China: An Ecosystem Patterns–Characteristics–Functions Combined Method"
+],
+[
+"W3198512533",
+"Human-Wildlife Conflict Management in a Rapidly Changing World"
+],
+[
+"W2945970066",
+"Proposal for an analysis to illustrate research trends on national parks in Korea."
+],
+[
+"W4389437710",
+"Monastic silviculture legacies and current old-growthness of silver fir (Abies alba) forests in the northern Apennines (Italy)"
+],
+[
+"W4206771089",
+"Reimagining U.S. Federal Land Management through Decolonization and Indigenous Value Systems"
+],
+[
+"W2972747880",
+"Polychaetes from Burdwood Bank: “Namuncurá I” Marine Protected Area and slope, SW Atlantic Ocean"
+],
+[
+"W2778087582",
+"Metals and their ecological impact on beach sediments near the marine protected sites of Sodwana Bay and St. Lucia, South Africa"
+],
+[
+"W4405757556",
+"Representativeness, Complementarity, and Degree of Local Extirpation Risk for Thamnophis Species Inside and Outside of Protected Areas of Mexico"
+],
+[
+"W2762103294",
+"มาตรการทางกฎหมายในการบริหารจัดการทรัพยากรทางทะเลและชายฝั่งตามพระราชบัญญัติส่งเสริมการบริหารจัดการทรัพยากรทางทะเลและชายฝั่ง พ.ศ. 2558"
+],
+[
+"W2773990815",
+"Оценка уязвимости ООПТ к изменениям климата - перспективная задача для заповедной науки"
+]
+]
+},
+"climatesci": {
+"q": "\"equilibrium climate sensitivity\" OR \"extreme event attribution\" OR \"transient climate response\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2964696470",
+"Climate extreme event attribution using multivariate peaks-over-thresholds modeling and counterfactual theory"
+],
+[
+"W4289743493",
+"Code And Data For \"An Estimate Of Equilibrium Climate Sensitivity From Interannual Variability\" By Dessler And Forster, Jgr, 2018"
+],
+[
+"W2751847990",
+"Beyond equilibrium climate sensitivity"
+],
+[
+"W2617976810",
+"Equilibrium Climate Sensitivity and the Relative Weightings of Various Climate Forcings on Local Temperature Records"
+],
+[
+"W2774213279",
+"Behind the veil of extreme event attribution"
+],
+[
+"W3016849415",
+"Role of AMOC in Transient Climate Response to Greenhouse Gas Forcing in Two Coupled Models"
+],
+[
+"W2944879886",
+"The Effect of Ocean Ventilation on the Transient Climate Response to Emissions"
+],
+[
+"W4401724841",
+"Machine learning–based extreme event attribution"
+],
+[
+"W4200356881",
+"Biased Estimates of Equilibrium Climate Sensitivity and Transient Climate Response Derived From Historical CMIP6 Simulations"
+],
+[
+"W2890326745",
+"Low clouds link equilibrium climate sensitivity to hydrological sensitivity"
+]
+]
+},
+"oceansci": {
+"q": "\"Atlantic meridional overturning circulation\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W4399997205",
+"Predicting the Atlantic Meridional Overturning Circulation Using Nonlinear System Identification Methods and the NARMAX Model"
+],
+[
+"W1160342723",
+"The Plio-Pleistocene development of Atlantic deep-water circulation and its influence on climate trends"
+],
+[
+"W2998534717",
+"Transition Probabilities of Noise-induced Transitions of the Atlantic Ocean Circulation"
+],
+[
+"W3176257294",
+"Paleoclimatic responses in the tropical Indian Ocean to regional monsoon and global climate change over the last 42 kyr"
+],
+[
+"W2592590281",
+"Glacial reduction of AMOC strength and long-term transition in weathering inputs into the Southern Ocean since the mid-Miocene: Evidence from radiogenic Nd and Hf isotopes"
+],
+[
+"W1882032458",
+"Observing the Atlantic Meridional Overturning Circulation yields a decade of inevitable surprises"
+],
+[
+"W3194221996",
+"Reconstructing the Atlantic Overturning Circulation Using Linear Machine Learning Techniques"
+],
+[
+"W4280580994",
+"A data-model perspective on the Brazilian margin surface warming from the Last Glacial Maximum to the Holocene"
+],
+[
+"W4324319937",
+"Role of multi-decadal variability of the winter North Atlantic Oscillation on Northern Hemisphere climate"
+],
+[
+"W2949062392",
+"Insights into Decadal North Atlantic Sea Surface Temperature and Ocean Heat Content Variability from an Eddy-Permitting Coupled Climate Model"
+]
+]
+},
+"geology": {
+"q": "\"earthquake prediction\" OR \"earthquake early warning\" OR \"induced seismicity\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W4388643866",
+"Analysis and Prediction of Earthquake Impact using Convolutional Neural Networks"
+],
+[
+"W2787568885",
+"Injection-induced seismicity: The end of the beginning?"
+],
+[
+"W2545500575",
+"Feasibility study for the implementation and the integrationof earthquake early warning systems to national scale and forspecific site"
+],
+[
+"W3036654738",
+"Laboratory True Triaxial Hydraulic Fracturing of Granite Under Six Fluid Injection Schemes and Grain-Scale Fracture Observations"
+],
+[
+"W2255084026",
+"An Examination of the Threshold-Based Earthquake Early Warning Approach Using a Low-Cost Seismic Network"
+],
+[
+"W4405000454",
+"Double-Pair Double-Difference Relocation Improves Depth Precision and Highlights Detailed 3D Fault Geometry for Induced Seismicity in Alberta, Canada"
+],
+[
+"W2796358767",
+"ShakingAlarm: A Nontraditional Regional Earthquake Early Warning System Based on Time‐Dependent Anisotropic Peak Ground‐Motion Attenuation Relationships"
+],
+[
+"W2967165387",
+"Seismic effects on leaning slender structures and tall buildings"
+],
+[
+"W3000225859",
+"DEVELOPMENT AND TESTING OF DEVICES FOR CONTINUOUS MONITORING OF RADON ACTIVITY CONCENTRATION IN WATERS"
+],
+[
+"W4416334344",
+"Coupled evolution of seismicity and permeability in fault zones"
+]
+]
+},
+"polar": {
+"q": "\"Antarctic ice sheet\" OR \"Greenland ice sheet\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W2597874683",
+"Ice flux evolution in fast flowing areas of the Greenland ice sheet over the 20th and 21st centuries"
+],
+[
+"W2765732860",
+"Evidence of marine ice-cliff instability in Pine Island Bay from iceberg-keel plough marks"
+],
+[
+"W2608740302",
+"Greenland's ice loss"
+],
+[
+"W2604367904",
+"Asynchronous instability of the North American-Arctic and Greenland ice sheets during the last deglaciation"
+],
+[
+"W4396598972",
+"Developing a Hybrid Wavelet-Artificial Neural Network model for simulating high-resolution Antarctic ice core CO2 concentration records during 9–120 thousand years ago"
+],
+[
+"W4406098587",
+"Rethinking the Lake History of Taylor Valley, Antarctica During the Ross Sea I Glaciation"
+],
+[
+"W4395674752",
+"A cold laboratory hyperspectral imaging system to map grain size and ice layer distributions in firn cores"
+],
+[
+"W4414162222",
+"Greenland ice sheet runoff reduced by meltwater refreezing in bare ice"
+],
+[
+"W4247434059",
+"On recovering Last Interglacial changes in the Antarctic ice sheet"
+],
+[
+"W2089774562",
+"Albany/FELIX: a parallel, scalable and robust, finite element, first-order Stokes approximation ice sheet solver built for advanced analysis"
+]
+]
+},
+"earthsystem": {
+"q": "(\"climate tipping points\" OR \"tipping elements\" OR \"planetary boundaries\") NOT \"boundary layer\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4403176213",
+"Planetary boundaries as a way of assessing environmental performance: a methodological approach proposal"
+],
+[
+"W3133339215",
+"National Limits of Sustainability: The Czech Republic’s CO2 Emissions in the Perspective of Planetary Boundaries"
+],
+[
+"W4409450282",
+"A combination of Planetary Boundaries-LCA and the Doughnut to assess social impacts of systems"
+],
+[
+"W4411163659",
+"Ocean Acidification: Another Planetary Boundary Crossed"
+],
+[
+"W4360987724",
+"Anthropocene under dark skies: The compounding effects of nuclear winter and overstepped planetary boundaries"
+],
+[
+"W4404306058",
+"Keeping the global consumption within the planetary boundaries"
+],
+[
+"W2980226224",
+"Approssimandosi ai limiti: dai Planetary Boundaries alle Ecological Minds. Argomentando intorno alle Culture della Sostenibilità."
+],
+[
+"W3163857145",
+"Weathering Plastics as a Planetary Boundary Threat: Exposure, Fate, and Hazards"
+],
+[
+"W4406755370",
+"Developing sufficiency-based sharing principles for absolute environmental sustainability assessment using decent living standards and planetary boundaries"
+],
+[
+"W4410253606",
+"Community-Based Resilience: Digital technologies for living within Planetary Boundaries"
+]
+]
+},
+"psych": {
+"q": "\"replication crisis\" OR \"neural correlates of consciousness\" OR \"theories of consciousness\" OR \"reproducibility crisis\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W2177128208",
+"No-Report Paradigms: Extracting the True Neural Correlates of Consciousness"
+],
+[
+"W4295708815",
+"The Early Childhood Development Replication Crisis, and How Wearable Technologies Could Help Overcome It"
+],
+[
+"W2585825117",
+"Theories of Consciousness and Death: Does Consciousness End, Continue, Awaken, or Transform When the Body Dies?"
+],
+[
+"W3049730106",
+"Psychological measurement and the replication crisis: Four sacred cows."
+],
+[
+"W3154436751",
+"Making Sense of Ego Depletion: The Replication Crisis, a Path Forward, and Lessons for Accounting Researchers"
+],
+[
+"W2902881868",
+"To Read More Papers, or to Read Papers Better? A Crucial Point for the Reproducibility Crisis"
+],
+[
+"W4242720154",
+"Dealing with the replication crisis in psychological science: The contribution of Type M and Type S errors"
+],
+[
+"W4411161870",
+"Beyond accommodation: on the structural turn in computational functionalist theories of consciousness"
+],
+[
+"W4404333190",
+"Comparing the Orch OR and B-Man Stra/Tac theories of Consciousness"
+],
+[
+"W4379977665",
+"The reproducibility crisis meets stock assessment science: Sources of inadvertent bias in the stock assessment prioritization and review process"
+]
+]
+},
+"sociology": {
+"q": "\"social networks\" AND sociology OR \"social capital\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W2992874837",
+"iBridge: Inferring bridge links that diffuse information across communities"
+],
+[
+"W3083453089",
+"Social Capital, Networks, and Economic Wellbeing"
+],
+[
+"W3177816149",
+"Echo Chambers and Segregation in Social Networks: Markov Bridge Models and Estimation"
+],
+[
+"W4323020770",
+"The dark social capital as an effective way in getting things done: explaining dark sides of social capital in Albania"
+],
+[
+"W4415140117",
+"ЄВРОПЕЙСЬКИЙ ДОСВІД ІНТЕГРОВАНОГО ПЛАНУВАННЯ РОЗВИТКУ ГРОМАД: МОЖЛИВОСТІ АДАПТАЦІЇ В УКРАЇНСЬКОМУ ПРАВОВОМУ ПОЛІ"
+],
+[
+"W3007207067",
+"A study on the relationship between social capital and local residents’ perceptions toward regional changes : Focused on the role of the Jebudo art park"
+],
+[
+"W2339983024",
+"The use of digital social networks from an analytical sociology perspective: The case of Spain"
+],
+[
+"W7117745710",
+"Climate change impact and adaptation responses in Africa’s major river basins: increasing resilience through transformative adaptation"
+],
+[
+"W4307651521",
+"Information and Communication Factors for Formation of New Civil Activism Practices"
+],
+[
+"W4405420913",
+"Kenmerken van ideaal slachtofferschap bij mensenhandel: Een media-analyse"
+]
+]
+},
+"philosophy": {
+"q": "\"machine consciousness\" OR \"artificial consciousness\" OR \"AI ethics\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W3157143451",
+"Defining a role for AI ethics in national security"
+],
+[
+"W4406424192",
+"AI and digital technology paradigm for seniors: a Singapore lens to healthy longevity"
+],
+[
+"W4406184419",
+"Ethical and Philosophical Parallels of Artificial Intelligence (AI) in the Hindu Mythology The Mahabharat"
+],
+[
+"W4389998118",
+"Analyzing How AI And Emotional Intelligence Affect Indian IT Professional’s Decision-Making"
+],
+[
+"W7115595942",
+"Ethical AI in Multilingual Institutions: Semantic Drift in Fairness Principles and the Hybrid Justice Model"
+],
+[
+"W4205551451",
+"AI ethics and systemic risks in finance"
+],
+[
+"W4417182029",
+"Mapping WUN expert discourse on responsible and ethical AI: a multinational expert network analysis"
+],
+[
+"W2981462450",
+"Investigation on human rights ethics in artificial intelligence researches with library literature analysis method"
+],
+[
+"W4404315390",
+"Development of AI Ethics Education Model Based on Dilemma Discussion"
+],
+[
+"W7122890179",
+"Artificial Intelligence and Ethics: Public Perceptions, Social Impact, and Policy Challenges in Contemporary Society"
+]
+]
+},
+"history": {
+"q": "\"ancient DNA\" OR \"palaeoproteomics\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W3217575570",
+"Librado et al 2021 origins spread of domestic horses from ancient DNA"
+],
+[
+"W4417180137",
+"Global trends in DNA research on aged human skeletal remains: a bibliometric analysis (1989–2024)"
+],
+[
+"W4224251299",
+"Updating the Phylogeography and Temporal Evolution of Mitochondrial DNA Haplogroup U8 with Special Mention to the Basques"
+],
+[
+"W4408348130",
+"High continuity of forager ancestry in the Neolithic period of the eastern Maghreb"
+],
+[
+"W3177596996",
+"The neural crest cell hypothesis: no unified explanation for domestication"
+],
+[
+"W2270585996",
+"Identifications of ancient Egyptian royal mummies from the 18th Dynasty reconsidered"
+],
+[
+"W4317649422",
+"Chronology of the Pleistocene Finds of Homo Remains in Siberia: Results and Problems (A Short Overview)"
+],
+[
+"W4317438845",
+"Historic samples reveal loss of wild genotype through domestic chicken introgression during the Anthropocene"
+],
+[
+"W3157681803",
+"Quantitative Human Paleogenetics: What can Ancient DNA Tell us About Complex Trait Evolution?"
+],
+[
+"W4282973892",
+"A 16th century Escherichia coli draft genome associated with an opportunistic bile infection"
+]
+]
+},
+"educres": {
+"q": "\"retrieval practice\" OR \"spaced practice\" OR \"spacing effect\" OR \"desirable difficulties\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4362505856",
+"Retrieval practice is costly and is beneficial only when working memory capacity is abundant"
+],
+[
+"W3137014350",
+"A Review of Retrieval Practice and Applications"
+],
+[
+"W2947438817",
+"Retrieval Practice for Retention and Transfer"
+],
+[
+"W4250760677",
+"How and Why Do Students Use Learning Strategies? A Mixed Methods Study on Learning Strategies and Desirable Difficulties With Effective Strategy Users"
+],
+[
+"W2791353060",
+"Is Speed a Desirable Difficulty for Learning Procedures? An Initial Exploration of the Effects of Chronometric Pressure"
+],
+[
+"W4386982502",
+"Encouraging Students to Use Retrieval Practice: a Review of Emerging Research from Five Types of Interventions"
+],
+[
+"W2264129749",
+"Does the number of prior oocyte retrieval practices increase the amount of blood loss in subsequent OPU procedures?"
+],
+[
+"W4250136881",
+"Desirable difficulties"
+],
+[
+"W4413957062",
+"The role of mental rehearsal and working memory resource depletion in the spacing effect: influence of element interactivity on learning"
+],
+[
+"W4389776527",
+"Mechanisms of Retrieval Practice on Learning Effectiveness in Online Learning and Their Pedagogical Applications"
+]
+]
+},
+"politics": {
+"q": "\"democratic backsliding\" OR \"democratic erosion\" OR \"democratic decline\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4390746691",
+"Conceptual and Measurement Issues in Assessing Democratic Backsliding"
+],
+[
+"W4366779730",
+"Korea 2022: Yoon’s Administration and Democratic Backsliding"
+],
+[
+"W4389289213",
+"Elite polarization and democratic backsliding in Tunisia: tracing agency-driven mechanisms"
+],
+[
+"W7115729164",
+"Media Capture and Electoral Manipulation: A Causal Inference Analysis of Hungary's Democratic Backsliding (2010-2025)"
+],
+[
+"W3113086806",
+"How Turkey’s democratic backsliding compromises the international dimension of democratization"
+],
+[
+"W4404980512",
+"Democratic Backsliding and Ethnic Politics: The Republican Party in the United States"
+],
+[
+"W4313565109",
+"Healing Our Republic with COVID-19 Era Innovations: Online Jury Trials as a Barrier to Democratic Backsliding"
+],
+[
+"W3196352134",
+"Transitions, populism, and democratic decline: evidence from Hungary and the Czech Republic"
+],
+[
+"W4412354974",
+"Human Rights Violations and Democratic Backsliding in the Philippines under Duterte"
+],
+[
+"W4312890148",
+"Democratic Erosion and Democratic Resilience in Central Europe during COVID-19"
+]
+]
+},
+"law": {
+"q": "(\"copyright\" AND (\"artificial intelligence\" OR \"generative AI\"))",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4416557542",
+"Erasing Concepts, Steering Generations: A Comprehensive Survey of Concept Suppression"
+],
+[
+"W4412958054",
+"Проблемы законодательного регулирования применения искусственного интеллекта в политике"
+],
+[
+"W4410177181",
+"Research on Copyright Protection Methods for DeepLearning Models Based on Adversarial Examples"
+],
+[
+"W4413988746",
+"Seven Aspects of Generative AI for Analyzing Copyright Infringement and Fair Use"
+],
+[
+"W7154668017",
+"A Rawlsian Perspective for Generative AI"
+],
+[
+"W4402004980",
+"Behind the Scenes: A Critical Perspective on GenAI and Open Educational Practices"
+],
+[
+"W4410571728",
+"Overfitting and Copyright Infringement: How Should Copyright Law Address the Italian Plumber Problem?"
+],
+[
+"W7219216849",
+"กลไกปฏิเสธไม่ให้ใช้ข้อมูลเพื่อควบคุมการใช้งานลิขสิทธิ์ในการฝึกสอนปัญญาประดิษฐ์:ประเด็นกฎหมายและนโยบาย"
+],
+[
+"W7106691822",
+"Intellectual Property Rights of AI-Generated Works: Challenges for National Law"
+],
+[
+"W4407930496",
+"Issues and trends in generative AI technologies for decision making"
+]
+]
+},
+"demography": {
+"q": "\"population projections\" OR \"demographic transition\" OR \"fertility decline\" OR \"fertility rates\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4387158114",
+"DEMOGRAFİK GEÇİŞ SÜRECİNİN EPİSTEMOLOJİSİ VE NÜFUS YAŞLANMASINA İLİŞKİN GENEL BİR DEĞERLENDİRME"
+],
+[
+"W2400560239",
+"Demographic transition and the emerging windows of opportunities and challenges in Bangladesh"
+],
+[
+"W2795152156",
+"The Future of International Migration: Developing Expert-Based Assumptions for Global Population Projections"
+],
+[
+"W2582459937",
+"Regional Population Projections for Labrador and theNorthern Peninsula 2016-2036"
+],
+[
+"W1495309222",
+"Son Preference, Fertility Decline, and the Nonmissing Girls of Turkey"
+],
+[
+"W4390592682",
+"Population Projections of Invasive Burmese Pythons in the Florida Everglades"
+],
+[
+"W7128473370",
+"Development and Fertility Decline in the Arabian Gulf Cooperation Council Countries: The Case of the United Arab Emirates"
+],
+[
+"W4312275184",
+"Ethnic Fractionalization Is Associated with Higher Fertility Rates"
+],
+[
+"W7144291494",
+"Model Construction Using a Prospective Approach Based on the Demographic Transition Theory"
+],
+[
+"W2588537872",
+"Adaptability of small brown planthopper to four rice cultivars using life table and population projection method"
+]
+]
+},
+"rocket": {
+"q": "\"launch vehicle\" OR \"rocket engine\" OR \"rocket propulsion\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2766468072",
+"Smart Sensors for Launch Vehicles"
+],
+[
+"W4400619490",
+"The plasma reforming of methane in rocket engines under multiple working conditions and its effect on ignition delay"
+],
+[
+"W4210490646",
+"Ensuring reliable cooling of the combustion chamber of an oxygen-hydrogen liquid rocket engine of the first stage launcher with deep thrust throttling"
+],
+[
+"W4402791048",
+"Video Information-Based Liquid Rocket Engine Fault Simulation Test Method under Complex Environment"
+],
+[
+"W4294053344",
+"Quaternion observer-based sliding mode attitude fault-tolerant control for the Reusable Launch Vehicle during reentry stage"
+],
+[
+"W2900469345",
+"Throttling capability and LOX vaporization for hybrid rocket engine with multi-section swirl injection method"
+],
+[
+"W2800643676",
+"Prenosologic evaluation of status in adult population living in area falled «Proton» launch vehicle"
+],
+[
+"W2783207315",
+"Quality Assurance Challenges in Testing and Evaluation of Reusable Launch Vehicle Systems"
+],
+[
+"W4365456039",
+"Aerodynamic Interference Reduction Using Aerospike for Two-Stage Reusable Launch Vehicle"
+],
+[
+"W2889175772",
+"Pressure Control of Staged Combustion Liquid Rocket Engine"
+]
+]
+},
+"reusable": {
+"q": "\"reusable launch vehicle\" OR \"reusable rocket\" OR \"reusable launch vehicles\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W3164763475",
+"Advanced modeling and trajectory optimization of the in-air-capturing maneuver for winged RLVs"
+],
+[
+"W4415727376",
+"Comparative Analysis of Landing-Leg Architectures for Reusable Launch Vehicles"
+],
+[
+"W4408927659",
+"Dynamics Modeling and Analysis of a Vertical Landing Mechanism for Reusable Launch Vehicle"
+],
+[
+"W4396711529",
+"A Deformation Decision-Making Method Based on Deep Reinforcement Learning for Morphing Reusable Launch Vehicle"
+],
+[
+"W4205589671",
+"Aerothermal databases and load predictions for Retro Propulsion-Assisted Launch Vehicles (RETALT)"
+],
+[
+"W2346982443",
+"Improvement of Low-Temperature Impact Value of Sandwich-Structural (CFRP/ABS/CFRP) Laminate Plies by Homogeneous Low-Energy Electron Beam Irradiation (HLEBI)"
+],
+[
+"W4408266674",
+"Laser Tracking Analysis of Satellite and Space Debris using NSLR System"
+],
+[
+"W3212998687",
+"Performance improvement-oriented reentry attitude control for reusable launch vehicles with overload constraint"
+],
+[
+"W3154042786",
+"PARTIALLY REUSABLE SUPER HEAVY LAUNCH SYSTEMS ON THE BASE OF WING ROCKET UNIT \"BAIKAL\" FOR PROJECT OF RUSSIAN REUSABLE ROCKET SPACE SYSTEM (RRSS-1)"
+],
+[
+"W4311628562",
+"Life Analysis of Reusable Liquid Rocket Engine Thrust Chamber"
+]
+]
+},
+"station": {
+"q": "\"International Space Station\" AND (microgravity OR experiment OR astronauts)",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2315239322",
+"Effects of a Closed Space Environment on Gene Expression in Hair Follicles of Astronauts in the International Space Station"
+],
+[
+"W2525369124",
+"Protein crystallization under microgravity conditions. Analysis of the results of Russian experiments performed on the International Space Station in 2005−2015"
+],
+[
+"W2587056594",
+"Materials International Space Station Experiment (MISSE): Overview, NASA Glenn's Experiments and Future Needs"
+],
+[
+"W3107458716",
+"Astronauts Harvest Radish Crop on International Space Station"
+],
+[
+"W2894459995",
+"The Telemetry, Command, and Precision Control System for the GRIS-FKI-1 Space Experiment Onboard the International Space Station"
+],
+[
+"W4378895525",
+"Parametric experimental trends, interfacial behavior, correlation assessment, and interfacial lift-off model predictions of critical heat flux for microgravity flow boiling with subcooled inlet conditions – Experiments onboard the International Space Station"
+],
+[
+"W4285727195",
+"Capillary Flow Experiments Conducted Aboard the International Space Station: Experiments and Simulations"
+],
+[
+"W2620909986",
+"New NASA Experiments, Research Headed to International Space Station"
+],
+[
+"W3029315251",
+"Preliminary Experiments Using Electromagnetic Levitation On the International Space Station"
+],
+[
+"W4404735591",
+"Thermophysical Properties of Molten Fe–Cu Alloy Measured Using the Electrostatic Levitation Furnace Aboard the International Space Station (ISS-ELF) under Microgravity Conditions"
+]
+]
+},
+"ev": {
+"q": "\"electric vehicle\" OR \"electric vehicles\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2553269151",
+"Hesitant fuzzy integrated MCDM approach for quality function deployment: a case study in electric vehicle"
+],
+[
+"W2199273876",
+"A ZCS buck excitation converter for electric vehicle with wound rotor synchronous motors"
+],
+[
+"W2627234336",
+"A robust H∞ control-based hierarchical mode transition control system for plug-in hybrid electric vehicle"
+],
+[
+"W3190266004",
+"Electric vehicles: To what extent are environmentally friendly and cost effective? – Comparative study by european countries"
+],
+[
+"W4390494467",
+"High Efficiency Hybrid Synchronous Motor Design With Loss and Thermal Analysis for Integrated Two-Speed e-Powertrain System in Electric Vehicles"
+],
+[
+"W4281764422",
+"A map matching-based method for electric vehicle charging station placement at directional road segment level"
+],
+[
+"W4390881872",
+"An urban-scale spatiotemporal optimization of rooftop photovoltaic charging of electric vehicles"
+],
+[
+"W4412072338",
+"A temperature prediction method for electric vehicle charging connectors using a CFD-based deep learning model"
+],
+[
+"W4410514926",
+"Probabilistic prediction of electric vehicle load in service area incorporating highway spatiotemporal traffic information"
+],
+[
+"W7219262069",
+"An Assessment of Power Demand for Electric Vehicles in Comparison to Conventional on Real and Standard Driving Cycles"
+]
+]
+},
+"newtransit": {
+"q": "\"hyperloop\" OR \"maglev train\" OR \"personal rapid transit\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W2955034243",
+"Research on the Improvement of Feedback Linearization Control in Suspension System Countering Inductance Variation"
+],
+[
+"W4403390254",
+"Design of an Electromagnetic Suspension System Based on a New Type of High-Temperature Superconducting and Normal Conducting Hybrid Electromagnet"
+],
+[
+"W4411348330",
+"The aerodynamic performance of moving high-speed maglev train–guideway system under crosswind"
+],
+[
+"W4410984395",
+"Technological Advancements in High-Speed Ground Transportation: A Review of Hyperloop and Maglev Systems"
+],
+[
+"W4413722757",
+"Study on the Influence of Aerodynamic Effect of High-speed Maglev Train Crossing Underground Tunnel Station"
+],
+[
+"W4409473790",
+"Determination and Evaluation of the Critical Liquid Nitrogen for Superconducting Levitator Based on Multisensor Fusion Method"
+],
+[
+"W3021149177",
+"Finite element analysis method for electromagnetic induction to telecommunication line by MAGLEV train"
+],
+[
+"W2730103624",
+"FERROCARRILES DEL FUTURO: EVOLUCIÓN Y PERSPECTIVAS DE LA ALTA VELOCIDAD, DEL MAGLEV Y DEL HYPERLOOP (Parte 1)"
+],
+[
+"W2594703118",
+"Dynamic Interaction Analysis of Maglev and 3 Span Continuous Guideway Based on 3 D Multibody Dynamic Simulation"
+],
+[
+"W7106284415",
+"Investment Risk Assessment: Hyperloop and Intercity Maglev Systems - Technical Analysis"
+]
+]
+},
+"clinregen": {
+"q": "(\"mesenchymal stem cells\" OR \"stem cell therapy\" OR \"islet transplantation\" OR \"cell replacement therapy\") AND (\"clinical trial\" OR randomized OR \"phase I\" OR patients)",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4382402283",
+"Myocard Injury in COVID-19 Patients After Application Of Umbilical Cord Mesenchymal Stem Cell (UC-MSC) as Adjuvant Therapy in Persahabatan Hospital"
+],
+[
+"W4386193774",
+"Evaluating the plasma interleukin-1 beta and interleukin-8 levels in patients with chronic obstructive pulmonary diseases following treatment with allogeneic mesenchymal stem cell derived from umbilical cord tissues and platelet rich plasma"
+],
+[
+"W4207047969",
+"Autologous CD34+ Stem Cell Therapy Increases Coronary Flow Reserve and Reduces Angina in Patients With Coronary Microvascular Dysfunction"
+],
+[
+"W7164166077",
+"Secreted Trophic Factors of Mesenchymal Stem Cells Support Avascular Wound Recovery in A Patient with Vascular Occlusion"
+],
+[
+"W4323527582",
+"Efficacy and safety of mesenchymal stem cells in the treatment of perianal fistulas in Crohn's disease: a meta-analysis of randomized controlled trials"
+],
+[
+"W3210493238",
+"Mesenchymal stem cell treatment improves outcome of COVID-19 patients via multiple immunomodulatory mechanisms"
+],
+[
+"W2560415361",
+"Estimation of Mesenchymal Stem Cells (MSCs) and Monocytes in Peripheral Blood of Acute Traumatic Head and Spinal Cord Injuries in Patients with Concomitant Diaphyseal Femoral Fractures: A Clinical Prospective Controlled Cohort Study"
+],
+[
+"W2099150220",
+"Stereotactic brain injection of human umbilical cord blood mesenchymal stem cells in patients with Alzheimer's disease dementia: A phase 1 clinical trial"
+],
+[
+"W3047904671",
+"Biological characteristics of endometriotic mesenchymal stem cells isolated from ectopic lesions of patients with endometriosis"
+],
+[
+"W4388822012",
+"Intravenous infusion of auto-serum-expanded autologous mesenchymal stem cells into chronic severe brain injury patients"
+]
+]
+},
+"resource": {
+"q": "\"critical minerals\" OR \"critical raw materials\" OR \"mineral exploration\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2990539251",
+"Design for Recycling in a Critical Raw Materials Perspective"
+],
+[
+"W4403639922",
+"From Critical Raw Materials to Circular Raw Materials"
+],
+[
+"W4396721095",
+"The race for critical minerals in Africa: A blessing or another resource curse?"
+],
+[
+"W2971509717",
+"Joint Inversion of 2D Gravity Gradiometry and Magnetotelluric Data in Mineral Exploration"
+],
+[
+"W7112964518",
+"The Energy Transition Amidst Global Uncertainties: A Focus on Critical Minerals"
+],
+[
+"W4387675423",
+"Mineral and Raw-Material Potential of Strategic Critical Mineral Raw Material for Development of the High-Tech Industry of the Russian Federation"
+],
+[
+"W3201675394",
+"Integration of geological and geophysical studies in order to mineral exploration at the Zaveh mineralization area, NE Iran"
+],
+[
+"W4200390980",
+"Greenland and the geopolitics of critical minerals"
+],
+[
+"W3128035922",
+"Geological Surveys Unite to Improve Critical Mineral Security"
+],
+[
+"W3111583684",
+"The role of industry-academia collaborative research in mineral exploration"
+]
+]
+},
+"markets": {
+"q": "\"stock market\" OR \"bond market\" OR \"equity market\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W3162782903",
+"The Evaluation of Methodology Influence on the WACC Value: The Case of the Czech Republic"
+],
+[
+"W4405983208",
+"Research on the Monthly Effect of China’s A-Share Market"
+],
+[
+"W2895467301",
+"Voluntary disclosure and the pricing of earnings components"
+],
+[
+"W4379160354",
+"Forecasting China’s stock market risk under the background of the Stock Connect programs"
+],
+[
+"W4416417216",
+"Regulating financial markets in the face of demographic shifts: The role of labor participation and economic growth in government bond yields"
+],
+[
+"W3209271283",
+"Open markets and hybrid Jacobi processes"
+],
+[
+"W4387412071",
+"Political violence and financial markets in Tsarist Russia"
+],
+[
+"W7237337729",
+"Analysis of Liquidity Indicators in the Iraqi Stock Market for the Period (2005-2021)"
+],
+[
+"W3083012865",
+"Stock market reaction to corporate philanthropic response and silence: does charity style matter?"
+],
+[
+"W2488320241",
+"Industrial Diversification and Shareholders' Value in China: The Case of Shanghai Listed Manucfaturing Firms"
+]
+]
+},
+"fintech": {
+"q": "\"fintech\" OR \"mobile payment\" OR \"digital payment\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W7217242663",
+"ANALISIS HUKUM EKONOMI SYARIAH TENTANG PENGATURAN SISTEM PEMBAYARAN DIGITAL SYARIAH DI INDONESIA"
+],
+[
+"W4399902320",
+"Konsep Mata Wang Kripto Sebagai Mata Wang Dari Perspektif Syariah The Concept of Cryptocurrency as a Currency From a Shariah Perspective"
+],
+[
+"W4391760597",
+"Peran Pembayaran Digital Payment Gateway Dalam Meningkatkan Kinerja Keuangan Pada UMKM"
+],
+[
+"W4409960304",
+"DAMPAK PEGADAIAN DAN KOPERASI TERHADAP PEREKONOMIAN MASYARAKAT"
+],
+[
+"W3012867090",
+"An Introduction to the Mobile Payment Market and Trend in China"
+],
+[
+"W4285553319",
+"RESEARCH ON MARKETING COMMUNICATIONS IN THE SPHERE OF RETAIL TRADE DURING THE COVID-19 PANDEMIC"
+],
+[
+"W4401367511",
+"FinTech and consumers: a systematic review and integrative framework"
+],
+[
+"W4408112469",
+"Blockchain and Digital Payments: Revolutionizing Financial Transactions"
+],
+[
+"W2901427327",
+"Maja Kadievska-Vojnovik: Fintech and digital transformation - \"Regulating an anonymous world\""
+],
+[
+"W2991876368",
+"Problematika Hukum Pada Peer To Peer Lending di Indonesia Dalam Perspektif Hukum Persaingan Usaha"
+]
+]
+},
+"digitalmoney": {
+"q": "\"central bank digital currency\" OR \"stablecoin\" OR \"stablecoins\" OR \"asset tokenization\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4381516436",
+"Venture Capital Tokenized Investment"
+],
+[
+"W4385460054",
+"Front and Back Covers, Volume 39, Number 4. August 2023"
+],
+[
+"W4405464621",
+"CBDC and trust in A central bank: transitivity of preferences vs. the privacy paradox"
+],
+[
+"W7247600497",
+"강화학습 기반의 CBDC 처리량 및 네트워크 부하 문제 해결 기술"
+],
+[
+"W4410234713",
+"Antecedents of consumers' acceptance of central bank digital currency: The role of technology perceptions, social influence and personal traits"
+],
+[
+"W4392007345",
+"Tango with Central Bank Digital Currency"
+],
+[
+"W2980572930",
+"Lael Brainard: Digital currencies, stablecoins, and the evolving payments landscape"
+],
+[
+"W3158193279",
+"Central Bank Digital Currency with Asymmetric Privacy"
+],
+[
+"W4402568114",
+"The Distributive Impact of Unconventional Monetary Policies: Old and New"
+],
+[
+"W7117367623",
+"The impact of MiCA Regulation implementation on the polish crypto-asset market – consequences, regulatory challenges and prospects for reform"
+]
+]
+},
+"trade": {
+"q": "\"international trade\" OR \"trade war\" OR \"trade policy\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2884050838",
+"Research and Development Intensity and its Impact on the International Trade Performance of Automobile Firms"
+],
+[
+"W4409195317",
+"Trade policy uncertainty and market diversification by risk-averse firms"
+],
+[
+"W3179959086",
+"The EAEU Free Trade Agreements as a New Viable Format for the Russian Trade Policy"
+],
+[
+"W4293181252",
+"Development of international trade of the European Union and mechanisms of partner countries’ interaction in the domestic market"
+],
+[
+"W3116354422",
+"Trade Policy and National Economic Interests in Korea"
+],
+[
+"W2915694962",
+"NON-TARIFF MEASURES AND RESTRICTIONS IN INTERNATIONAL TRADE"
+],
+[
+"W4312275565",
+"US-CHINA RELATIONS: TRADE WAR AND THE QUEST FOR GLOBAL HEGEMONY"
+],
+[
+"W3196679940",
+"Impacts of Changes in Consumption, Production and Trade Policies in China and India on the European Union and New Zealand"
+],
+[
+"W4403014398",
+"International Trade"
+],
+[
+"W2953995853",
+"Trade war threatens sustainability"
+]
+]
+},
+"capital": {
+"q": "\"capital flows\" OR \"foreign direct investment\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4288474801",
+"The Role of Foreign Direct Investment In The Relationship Between Global Innovation Index and Gross Domestic Product"
+],
+[
+"W3025134284",
+"Empirical Analysis on Agglomeration of Small-and-Medium Firms and Large Firms: Evidence from Korean Firm-level Data on Foreign Direct Investments"
+],
+[
+"W7238560335",
+"The Effects of Financial Development and Foreign Direct Investment on Ecological Footprint in Upper-Middle Income Countries"
+],
+[
+"W3208487808",
+"Analysis of Determinants of Foreign Capital Flow: Focused on Interest Rate and Exchange"
+],
+[
+"W2767728552",
+"The Shifting Landscape of Global Foreign Direct Investment: Emerging Patterns"
+],
+[
+"W4286832087",
+"AN INVESTIGATION OF FOREIGN DIRECT INVESTMENT INFLOW IN INDIA"
+],
+[
+"W3169237249",
+"Foreign direct investment, institutional development, financial development and economic growth"
+],
+[
+"W4306960141",
+"REVISITING THE IMPACT OF FOREIGN DIRECT INVESTMENT ON ECONOMIC GROWTH IN THAILAND"
+],
+[
+"W4410845522",
+"The Relationship between Foreign Direct Investment and Economic Growth: A Review of the Literature (1994-2023)"
+],
+[
+"W4400691481",
+"Determinants of Foreign Direct Investment in ASEAN: Evidence from ASEAN 4 (Cambodia, Laos, Myanmar, and Vietnam)"
+]
+]
+},
+"monetary": {
+"q": "\"monetary policy\"",
+"range": "a",
+"relevant": 9,
+"titles": [
+[
+"W2610349396",
+"Monetary Policy and Economic Growth in Nigeria"
+],
+[
+"W4389690479",
+"On the Devaluation of Currency in the Tang Dynasty"
+],
+[
+"W4415711427",
+"There Ain’t No Such Thing as a Sticky Price"
+],
+[
+"W4293211386",
+"Predictable Forecast Errors in Full-Information Rational Expectations Models with Regime Shifts"
+],
+[
+"W2606303601",
+"The mysterious overvaluation of KRW in the 1990s"
+],
+[
+"W4413779200",
+"Influence of monetary policy rate on credit extension of Nigeria deposit money banks : An issue for non- performing loans"
+],
+[
+"W3087407474",
+"Quantitative easing impotence in the liquidity trap: Further evidence"
+],
+[
+"W2333327894",
+"The Determinant of Consumer Price Index in Malaysia"
+],
+[
+"W2741931099",
+"Financial Integration, Macroeconomic Volatility And Economic Growth In The East African Community"
+],
+[
+"W2806191691",
+"The Folk Theorem of Decreasing Effectiveness of Monetary Policy: What Do the Data Say?"
+]
+]
+},
+"smartcity": {
+"q": "\"smart city\" OR \"smart cities\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4414333800",
+"UAV-Based Transport Management for Smart Cities Using Machine Learning"
+],
+[
+"W4406405734",
+"How do boundary objects influence people-centered smart cities? A systematic literature review"
+],
+[
+"W7209624751",
+"Smart City Meter 2020 Eindrapport"
+],
+[
+"W3044944269",
+"Stad voor iedereen met Smart City Hospitality"
+],
+[
+"W3199341629",
+"Big data analytics, resource orchestration, and digital sustainability: A case study of smart city development"
+],
+[
+"W4212864043",
+"Effects of Accelerated Aging on the Performance of Low-Cost Ultrasonic Sensors Used for Public Lighting and Mobility Management in Smart Cities"
+],
+[
+"W2572565154",
+"Using a Use Case Methodology and an Architecture Model for Describing Smart City Functionalities"
+],
+[
+"W7216462518",
+"Environmental Impacts Of Smart City Projects: A Geographical Analysis Of Kanpur"
+],
+[
+"W4387349637",
+"Smart city traffic evaluation system based on neural network model"
+],
+[
+"W2991674154",
+"Smart Cities in Future Energy System Architecture"
+]
+]
+},
+"contech": {
+"q": "\"building information modeling\" OR \"modular construction\" OR \"3D concrete printing\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W7250305529",
+"BIM and Information Systems Education for the CME Master"
+],
+[
+"W2180535837",
+"Design Study on Green Sports Building Based on BIM"
+],
+[
+"W7128209432",
+"Documentation and Compliance Framework for Global Facility Management Standards"
+],
+[
+"W7250158623",
+"Multi-disciplinary learning from OpenBIM"
+],
+[
+"W4404391646",
+"Digital Revolution: Emerging Technologies for Enhancing Citizen Engagement in Urban and Environmental Management"
+],
+[
+"W7105825572",
+"Structural Health Monitoring of Buildings Using Computer Vision: A State-of-the-Art Review"
+],
+[
+"W2885968364",
+"BIM pilot project Granitztal tunnel chain – Development of data structures for tunnel structure and track superstructure"
+],
+[
+"W3116570014",
+"A Seven‐Dimensional Building Information Model for the Improvement of Construction Efficiency"
+],
+[
+"W2547737040",
+"Driving lean and green project outcomes using BIM: A qualitative comparative analysis"
+],
+[
+"W4401625807",
+"Whole-Process Project Cost Management Based on Building Information Modeling (BIM)"
+]
+]
+},
+"urban": {
+"q": "\"urban planning\" OR \"urbanization\" OR \"urban expansion\"",
+"range": "t",
+"relevant": 7,
+"titles": [
+[
+"W4283361339",
+"Coupling coordination degree and driving factors of new-type urbanization and low-carbon development in the Yangtze River Delta: based on nighttime light data"
+],
+[
+"W3203545430",
+"Virome in roof-harvested rainwater of a densely urbanized low-income region"
+],
+[
+"W4386851505",
+"China's cities go carbon neutral: How can new-type urbanization policies improve urban carbon performance?"
+],
+[
+"W2895716815",
+"Influence measurement of rapid urbanization on agricultural production factors based on provincial panel data"
+],
+[
+"W3204040414",
+"Preparing for COVID-2x: Urban Planning Needs to Regard Urological Wastewater as an Invaluable Communal Public Health Asset and Not as a Burden"
+],
+[
+"W2735550373",
+"Continent-wide analysis of how urbanization affects bird-window collision mortality in North America"
+],
+[
+"W4309852277",
+"Plant Diversity along an Urbanization Gradient of a Tropical City"
+],
+[
+"W2485345520",
+"Peripheral urbanization: Autoconstruction, transversal logics, and politics in cities of the global south"
+],
+[
+"W2336190404",
+"The Cities We Want: Using Visionary Methodologies to Create Feminist Alternatives to Urban Planning"
+],
+[
+"W4412593883",
+"Urban planning regulation and the placement of theatrical institutions in the largest urban agglomerations."
+]
+]
+},
+"infraauto": {
+"q": "\"structural health monitoring\" OR \"bridge inspection\" OR \"pavement distress detection\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W3118812063",
+"An Experimental Study on Bolt Looseness Monitoring Using Low-Cost Transfer Impedance Technique"
+],
+[
+"W2966812119",
+"Pixel-based operating modes from surveillance videos for structural vibration monitoring: A preliminary experimental study"
+],
+[
+"W2991442183",
+"An efficient analytical global–local (AGL) analysis of the Lamb wave scattering problem for detecting a horizontal crack in a stiffened plate"
+],
+[
+"W4406283355",
+"Graph Neural Network–Based Spatiotemporal Structural Response Modeling in Buildings"
+],
+[
+"W3102544685",
+"Crack Assessment in Concrete Using Digital Image Processing: A Review"
+],
+[
+"W3209022523",
+"Intrinsic graphene/cement-based sensors with piezoresistivity and superhydrophobicity capacities for smart concrete infrastructure"
+],
+[
+"W7105825572",
+"Structural Health Monitoring of Buildings Using Computer Vision: A State-of-the-Art Review"
+],
+[
+"W7208892150",
+"LTAP Technology Exchange (December 2017, vol. 25, no. 4)"
+],
+[
+"W4307831695",
+"Fiber SPR micro displacement sensor based on heterocore structure of graded index multimode fiber"
+],
+[
+"W3194252101",
+"Assessment of modal characteristics of cross-laminated timber beams subject to successive damages"
+]
+]
+},
+"knowledge": {
+"q": "\"knowledge management\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W3025403138",
+"The effect of the application of ICT skills on the process of knowledge management components and the effectiveness of creativity indicators for the improvement of employees’ performance system in the Ministry of Sports and Youth"
+],
+[
+"W2896128208",
+"Strategic knowledge management: theory, practice and future challenges"
+],
+[
+"W2760183312",
+"KNOWLEDGE MANAGEMENT SYSTEM USAGE IN ORGANIZATION: A SYSTEMATIC LITERATURE REVIEW"
+],
+[
+"W2810333659",
+"TOWARDS THE INTEGRATION OF QUALITY MANAGEMENT SYSTEMS AND KNOWLEDGE MANAGEMENT SYSTEM IN HIGHER EDUCATION INSTITUTION: DEVELOPMENT OF Q-EDGE KMS MODEL"
+],
+[
+"W3010080156",
+"Knowledge Management Practices, Challenges and Coping Strategies Adopted by Public Agricultural Extension: A Case of Nandi-Hills Sub-County, Nandi County, Kenya"
+],
+[
+"W3160782069",
+"A knowledge management-based engineering design system for highway design projects"
+],
+[
+"W1658261494",
+"Institutional Information and Knowledge Management for Development: The Case of Nairobi County Council, Kenya"
+],
+[
+"W4321160340",
+"Knowledge management and its importance in improving the performance of small and medium-size enterprises"
+],
+[
+"W3039397682",
+"Capital intelectual, gestión del conocimiento y desempeño en universidades"
+],
+[
+"W7117276400",
+"Designing a knowledge management implementation model in the financial supervision of the Accounts Court in the banking sector"
+]
+]
+},
+"edtech": {
+"q": "\"educational technology\" OR \"MOOC\" OR \"massive open online courses\" OR \"learning management system\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W7225758614",
+"Psychometrics of MOOCs: How to Measure Proficiency?"
+],
+[
+"W4400385630",
+"درجة اتجاهات المعلمات بمدينة مكة المكرمة نحو استخدام المنصات المفتوحة المصدر MOOCs)) في التنمية المهنية"
+],
+[
+"W4206258327",
+"‘It’s like a wedding planner’: Dying2Learn Massive Open Online Course participants views of the Death Doula role"
+],
+[
+"W4400656193",
+"Unlocking the Potential in a Gamification-Based MOOC: Assessing Autonomous Learning and Self-Directed Learning Behaviors"
+],
+[
+"W4292242204",
+"Learning Management System and Its Role in the Effective Delivery of Medical Education"
+],
+[
+"W2908238509",
+"The Implication of MOOCs for Chinese Language Education"
+],
+[
+"W3033578154",
+"APPLICATION OF MODERN METHODS AND EDUCATIONAL TECHNOLOGIES FOR QUALITY ASSURANCE OF EDUCATIONAL PROCESS IN GENERAL EDUCATIONAL INSTITUTIONS IN THE CONTEXT OF LABOR TRAINING AND TECHNOLOGIES"
+],
+[
+"W4281639266",
+"Exploring Flipped Learning Experience of Pre-Service Teachers: Focusing on Teaching Methods and Educational Technology Courses"
+],
+[
+"W7215163399",
+"Modern Educational Technologies in Russian Language Lessons at School"
+],
+[
+"W4226341237",
+"Indigenous pedagogies and online learning environments: a massive open online course case study"
+]
+]
+},
+"talent": {
+"q": "\"workforce development\" OR \"skills gap\" OR \"upskilling\" OR \"reskilling\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4396626558",
+"Transforming academic librarianship through AI reskilling: Insights from the GPT-4 exploration program"
+],
+[
+"W7124695790",
+"Strategi Human Capital di Era Disrupsi AI: Systematic Literature Reviews tentang Reskilling, Upskilling, dan Pengelolaan Talent"
+],
+[
+"W3136181010",
+"Standardization, workforce development and advocacy in cell and gene therapies: a summary of the 2020 Regenerative Medicine InterCHANGE"
+],
+[
+"W2786699187",
+"Filling the Skills Gap: Maine System’s Bold $150M Graduate Center Plan Addresses Need for High-skill Workers"
+],
+[
+"W3171139699",
+"Tasmanian Government urged to pay young unemployed to upskill during coronavirus pandemic: interview with Alexandra Humphries"
+],
+[
+"W7119350140",
+"STRATEGIC IMPACT OF EMPLOYEE UPSKILLING IN FINANCIAL AND MANAGEMENT ACCOUNTING ON BUSINESS PERFORMANCE"
+],
+[
+"W2965964570",
+"Mapping Employer’s Perspectives on Student Employability to Address Skills-Gaps in the United Arab Emirates."
+],
+[
+"W2533990310",
+"The case for workforce development in social marketing"
+],
+[
+"W4385253848",
+"Skills Gap: The Perceptions of Importance of Soft Skills in Graduate Employability Between Employers and Graduates"
+],
+[
+"W3021792663",
+"Workforce development for strengthening of social health protection is essential to achieve Universal Health Coverage"
+]
+]
+},
+"population": {
+"q": "\"population ageing\" OR \"population aging\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W4387158114",
+"DEMOGRAFİK GEÇİŞ SÜRECİNİN EPİSTEMOLOJİSİ VE NÜFUS YAŞLANMASINA İLİŞKİN GENEL BİR DEĞERLENDİRME"
+],
+[
+"W2972412094",
+"KEYWORDSBronchial Asthma, FEV1 (Forced Expiratory Volume 1), Study Population, Age Distribution, Gender Distribution, Seasonal Attacks, Perennial Attacks, Diurnal Variation"
+],
+[
+"W4309588197",
+"Impact Analysis of Population Aging on Public Education Financial Expenditure in China"
+],
+[
+"W1500098603",
+"Population ageing, income growth and CO2emission: Empirical evidence from high income OECD countries"
+],
+[
+"W2939717423",
+"Population Ageing in Cuba: Policy Options from a Global Perspective"
+],
+[
+"W4401428026",
+"Does population ageing affect tourism flows in OECD countries? Evidence from a panel cointegration analysis"
+],
+[
+"W2531111012",
+"Impact of Population Aging on Household Savings and Portfolio Choice in Japan"
+],
+[
+"W3110122620",
+"The Effects of Population Aging on the Future of Iran's Pension System"
+],
+[
+"W4402839495",
+"Study on Actively Coping with Population Aging in Dalian Lushunkou District"
+],
+[
+"W3163344890",
+"Determinantes de gastos en salud durante el último año de vida de la población mexicana de 50 años o más"
+]
+]
+},
+"work": {
+"q": "\"remote work\" OR \"gig economy\" OR \"future of work\" OR \"working from home\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W3214638826",
+"Evaluating the effectiveness of working from home on employee productivity and work life balance"
+],
+[
+"W4408103302",
+"The Gig Economy: Opportunity or Exploitation?"
+],
+[
+"W4415954910",
+"The duality of remote work: a transactional perspective"
+],
+[
+"W7215795037",
+"THE IMPLICATIONS OF REMOTE WORK ON BUSINESS-TO-BUSINESS (B2B) CUSTOMER ENGAGEMENT AT A SOUTH AFRICAN TECHNOLOGY COMPANY"
+],
+[
+"W7216753598",
+"Status Hukum Pengemudi Ojek Online Dalam Gig Economy: Tantangan Perlindungan Sosial Dan Reformasi Hukum Di Indonesia"
+],
+[
+"W4378650024",
+"Human capital and legal perspectives on remote work: recommendations for organizations"
+],
+[
+"W4400770820",
+"Remote work transition amidst COVID-19: Impacts on presenteeism, absenteeism, and worker well-being—A scoping review"
+],
+[
+"W4400189009",
+"Unveiling The Challenges of the Gig Economy in Tamil Nadu: An Empirical Study"
+],
+[
+"W4412387268",
+"Legal regulation of remote work in the context of digital transformation and martial law in Ukraine"
+],
+[
+"W3118135745",
+"The impact of working from home during COVID-19 on work and life domains: an exploratory study on Hong Kong"
+]
+]
+},
+"institution": {
+"q": "\"institutional trust\" OR \"trust in institutions\" OR \"welfare state\" OR \"trust in government\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W3180717591",
+"UNH Research Finds N.H.’s Civic Health Strong Overall but Trust in Government Has Plummeted"
+],
+[
+"W2319364252",
+"Beyond Historical Path Dependence: The Decline of the Developmental Welfare State and Institutional Dynamics"
+],
+[
+"W2884700137",
+"The beginnings of the welfare state along the Romanian path: a brief retrospective on the stages of re-conceptualization"
+],
+[
+"W4390269459",
+"Refah Devletinin dönemsel ayrışması ve Neoliberal yaklaşımın Refah Devleti politikalarına yansıması"
+],
+[
+"W2948790336",
+"The birdcage is open, but will the bird fly? How interactional and institutional trust interplay in public organisations"
+],
+[
+"W2158085867",
+"Market Behavior in the Welfare State"
+],
+[
+"W2775404440",
+"Automation and the Welfare State: Technological Change as a Determinant of Redistribution Preferences"
+],
+[
+"W3008802525",
+"Examining the Extent and Coherence of Nonprofit Hybridization Toward the Market in a Post-corporatist Welfare State"
+],
+[
+"W4415725398",
+"Personality Traits, Trust in Institutions and Interpersonal Relationships Insights from Slovakia"
+],
+[
+"W2766358353",
+"Gender Differences in Retirement in a Welfare State with High Female Labour Market Participation and Competing Exit Pathways"
+]
+]
+},
+"culture": {
+"q": "\"cultural evolution\" OR \"cultural transmission\" OR \"sociocultural change\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W2791248381",
+"Cultural evolution and the social sciences: a case of unification?"
+],
+[
+"W4392866898",
+"Cultural evolution in populations of Large Language Models"
+],
+[
+"W2901043280",
+"Vertical and oblique cultural transmission fluctuating in time and in space"
+],
+[
+"W2163693299",
+"Endogenous growth and demographic transition in a model of cultural transmission"
+],
+[
+"W2977905804",
+"Inductive Biases Constrain Cumulative Cultural Evolution"
+],
+[
+"W7220116579",
+"Intergenerational Cultural Transmission in Rapidly Globalizing Societies"
+],
+[
+"W4379145161",
+"A cultural evolution with a modified selection function and adaptive α -cognition procedure for numerical optimization"
+],
+[
+"W3161161744",
+"Cultural evolution leads to vocal iconicity in an experimental iterated learning task"
+],
+[
+"W2337531698",
+"Understanding Intergenerational Cultural Transmission Through the Role of Perceived Norms"
+],
+[
+"W3082037432",
+"Price equation and cultural evolution: simulations"
+]
+]
+},
+"consumer": {
+"q": "\"consumer behavior\" OR \"consumer behaviour\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W3116720121",
+"Effect of the Factors of Consumer Behaviour on Purchase of Green Products"
+],
+[
+"W4411770631",
+"The Impact of Personalized Ads on Consumer Behaviour in Video Streaming Services"
+],
+[
+"W7137546312",
+"Believing in the Unbelievable: The Hidden Utility of Superstitious Belief in Consumer Behaviour"
+],
+[
+"W2764209054",
+"SELECT: A CASE STUDY IN INNOVATIVE CONSUMER BEHAVIOR STUDY STRATEGIES - Selfcare Journal"
+],
+[
+"W3048913343",
+"Applications of AI and ML Techniques on Twitter Data to Understand Consumer Behavior: Critical Insights"
+],
+[
+"W7217644933",
+"CUSTOMER JOURNEY MAPPING: UNDERSTANDING CONSUMER BEHAVIOR DIGITALLY"
+],
+[
+"W3039413907",
+"Consumer behavior of rural migrant workers in urban China"
+],
+[
+"W7220516754",
+"The Influence of Consumer Behavior on Consumer Purchasing Decisions at A Bee Mart Through The Purchase Intention Factor as an Intervening Variable"
+],
+[
+"W4280639163",
+"Analysis of the factors influencing consumer behavior in choosing of OTC medicines"
+],
+[
+"W7220330333",
+"Strategies to Increase Customer Satisfaction and Change Consumer Behavior towards Brands"
+]
+]
+},
+"brand": {
+"q": "\"brand equity\" OR \"brand loyalty\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W2531703872",
+"PENGARUH CUSTOMER ENGAGEMENT TERHADAP KEPUASAN PELANGGAN DAN KEPERCAYAAN MEREK SERTA DAMPAKNYA PADA LOYALITAS MEREK"
+],
+[
+"W3097678122",
+"Branding the hotel industry: The effect of step-up versus step-down brand extensions"
+],
+[
+"W4389224135",
+"TRENDS AND INNOVATIONS IN COSMETIC MARKETING"
+],
+[
+"W3087321863",
+"Face, fate and brand equity: service recovery justice and satisfaction"
+],
+[
+"W3175573731",
+"The Relationship between Customer Brand Engagement and Brand Loyalty for Local Car Brands in Malaysia"
+],
+[
+"W4406104447",
+"Strategy and Analysis of Tong Ren Tang's Digital Marketing Transformation"
+],
+[
+"W7132196925",
+"A STUDY OF THE CORRELATION BETWEEN THE BRAND EQUITY AND INITIAL QUALITY OF AUTOMOTIVE BRANDS"
+],
+[
+"W4396798065",
+"Investigating the Impact of Product Quality, Price Sensitivity, and Brand Reputation on Consumer Purchase Intentions in the FMCG Sector"
+],
+[
+"W3135438563",
+"Factors affecting Brand Loyalty on Green Product Consumption"
+],
+[
+"W4411784191",
+"El Dorado’s Edge: Unlocking Competitive Advantage at Demerara Distillers Limited (DDL)"
+]
+]
+},
+"bizmodel": {
+"q": "\"business model innovation\" OR \"subscription business model\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4387053101",
+"How to drive business model innovation for food and beverage enterprises after the pandemic: evidence from an emerging economy"
+],
+[
+"W3190899709",
+"Research on Entrepreneurship and Business Model Innovation—Taking Lemei Company as an Example"
+],
+[
+"W7110828276",
+"Optimization of a Sustainable Keratin Extraction Process from Waste Slaughterhouse Feathers: A Practice and Business Model Innovation"
+],
+[
+"W3154996205",
+"A circular economy business model innovation process for the electrical and electronic equipment sector"
+],
+[
+"W4396708208",
+"The Impact of Positivity in Multi Business Model Innovation in a World of VUCA – How Can Positive Emotions Stimulate the MBMI Process?"
+],
+[
+"W4417314436",
+"Research on the Impact Mechanism of Digital Economy on the Transformation and Upgrading of Traditional Industries"
+],
+[
+"W7215213047",
+"แบบจำลองปัจจัยเชิงสาเหตุของนวัตกรรมโมเดลธุรกิจที่ส่งผลต่อความได้เปรียบทางการแข่งขันของผู้ประกอบการวิสาหกิจขนาดกลางและขนาดย่อม (SMEs)"
+],
+[
+"W3169907505",
+"Business Model Innovation and the disruptive power ofE-business: the case of Uber."
+],
+[
+"W4312832764",
+"Business model innovation and development path selection of international cultural trade under circular economy"
+],
+[
+"W2937632525",
+"A Multidimensional Framework for Innovation Typology the Case of Moroccan Entrepreneurs"
+]
+]
+},
+"ecommerce": {
+"q": "\"e-commerce\" OR \"online shopping\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4401586322",
+"Research on the Path of Rural E-Commerce to Help Rural Tourism Integration and Development"
+],
+[
+"W4404681678",
+"The Role of Social Media Influencers in Shaping Consumer Preferences: Trends and Implications for Brand Strategy"
+],
+[
+"W4307670031",
+"Analyzing Online Marketing for Contemporary Snacks Through Instagram using SIR Model"
+],
+[
+"W4206632200",
+"E-Commerce Platforms and Supply Chain Management – Functionalities Study"
+],
+[
+"W3215258508",
+"Tackling Intellectual Property Rights Infringements in E-Commerce Through Digital Non-Formal Community-Based Education"
+],
+[
+"W4396612395",
+"Analisis Terhadap Putusan Hakim Dalam Tindak Pidana Perdagangan Kosmetik Melalui E-Commerce Tanpa Izin Edar Dari BPOM-RI Berdasarkan Undang-Undang Nomor 36 Tahun 2009 Tentang Kesehatan"
+],
+[
+"W4413877477",
+"Organizational efficiency in the context of e-business: Evidence from Ukrainian companies"
+],
+[
+"W7117581042",
+"Data Forgery in Indonesian E-Commerce: Harmonizing Sharia Principles and Positive Law for Consumer Protection"
+],
+[
+"W3113930699",
+"E-Commerce Challenges and Development"
+],
+[
+"W4412390645",
+"Sustainable Development Strategies for Women’s Participation in E-Commerce in Guizhou Province in the Digital Economy Era: A Social Work Perspective"
+]
+]
+},
+"supply": {
+"q": "\"supply chain resilience\" OR \"supply chain disruption\" OR \"global value chains\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W4393031938",
+"How Global Value Chain Reshapes the Relationship between Intellectual Property Rights Protection and Cross-Border M&A Activity?"
+],
+[
+"W4410115810",
+"Reimagining Labor Governance in Global Value Chains: Lessons from the Mathadi Model for Adapting Wage Boards to Transnational Labor Governance"
+],
+[
+"W4405992282",
+"Key Success Factors for Export Structure Optimization in East Asian Countries Through Global Value Chain (GVC) Reorganization"
+],
+[
+"W3000743739",
+"The Role of Mexico in Global Value Chains: Prospects and Obstacles"
+],
+[
+"W4414519034",
+"Geopolitical risk and global supply chain resilience"
+],
+[
+"W4404380794",
+"Research on the Upgrading of China’s Manufacturing under the Value-Added Capability and Correlation Effect of Global Value Chain"
+],
+[
+"W4414060564",
+"The Impact of Global Value Chains on the Russian Labor Market and Income of the Population"
+],
+[
+"W4388194798",
+"Global value chain upgrading effect of foreign capital withdrawal: Evidence from Chinese firms"
+],
+[
+"W2957827566",
+"Learning from Hurricane Maria: Island ports and supply chain resilience"
+],
+[
+"W2758605877",
+"Portfolio of port-centric supply chain disruption threats"
+]
+]
+},
+"startup": {
+"q": "\"startup ecosystem\" OR \"new venture\" OR \"venture capital\" OR \"startup companies\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2947697558",
+"Corporate venture capital syndication and relationships in syndication networks"
+],
+[
+"W3156618953",
+"Photography as Business: The Wild Ride of a Young Entrepreneur in His New Venture"
+],
+[
+"W7198198219",
+"A business plan prepared for a loan application for a startup company"
+],
+[
+"W4367018437",
+"Crowdfunding vs. Venture Capital: Complements or Substitutes? A Theoretical Assessment"
+],
+[
+"W2971955413",
+"Media Coverage and Investor Valuation in the Market for Initial Public Offerings: The Moderating Roles of Venture Capital and Foreign Investors"
+],
+[
+"W2751818002",
+"Policy-Driven Expansion of Venture Capital Industry: An Empirical Examination of Contexts, Factors, and Effects Behind the Recent Surge of Korean Venture Capital Industry"
+],
+[
+"W3161346572",
+"Entrepreneurs' Cognitive Ability and New Ventures' Performance"
+],
+[
+"W3106223331",
+"New Venture Competitive Advantage and Performance: The Role of Strategic Entrepreneurship"
+],
+[
+"W4403740672",
+"The impact of government data accessibility on cross-regional venture capital investments"
+],
+[
+"W4240547036",
+"Revisiting the Canadian public policy towards venture capital: Crowding-out or displacement"
+]
+]
+},
+"film": {
+"q": "\"film industry\" OR \"cinema audience\" OR \"box office\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W22435211",
+"Terminator 2: A Call to Economic Arms?"
+],
+[
+"W3195503208",
+"Impact and Challenges of GST in India with Reference to Media & Entertainment Sector – An Insight"
+],
+[
+"W4392858713",
+"The development of Chinese science-fiction films from the perspective of industrialization"
+],
+[
+"W2974682380",
+"Yaseen Auwal, dir. Fuska Biyu (“Double-faced”). 2018. 90 minutes. Hausa, with English subtitles. UK Entertainment. No price reported."
+],
+[
+"W2795257683",
+"Predicting volatility between China and Hollywood: Using network management to understand Sino-US film collaboration"
+],
+[
+"W3120860345",
+"Impact of Environmental Disaster Movies on Corporate Environmental and Financial Performance"
+],
+[
+"W2904029758",
+"For love or money? Assessing outcomes from direct public investment in film"
+],
+[
+"W4388469682",
+"Sense of Community Among Film Production Workers in Lithuania"
+],
+[
+"W2791257240",
+"Educational Offer at Polish Film Festivals Directed at Film Industry Representatives"
+],
+[
+"W2332170542",
+"Norwegianness in Hollywood: how the Hollywood version of Sonja Henie’s persona was interpreted at home"
+]
+]
+},
+"games": {
+"q": "\"video games\" OR \"game industry\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W3023168210",
+"Videojuegos y su Impacto en la Salud Mental: Estudio Experimental Sobre Exposición a Videojuegos Violentos en Estudiantes Universitarios"
+],
+[
+"W4414030704",
+"Born Global Strategies of South Korean Online Game Firms: Comparative Insights from Nexon, NCSoft, Smilegate, and Krafton"
+],
+[
+"W4416286186",
+"Deceptively Framed Lotteries in Consumer Markets"
+],
+[
+"W4386703651",
+"Applying video game motivation for creating engaging educational activities"
+],
+[
+"W2955555108",
+"The Study on Game Industry Budget Decision Patterns and Characteristics of Participatory Government"
+],
+[
+"W4413957058",
+"Addiction aux jeux vidéo et estime de soi chez les adolescents Marocains"
+],
+[
+"W2892265191",
+"Arqueologia de la interactivitat: el llibre mòbil i pop-up com a antecedent dels videojocs"
+],
+[
+"W3181095576",
+"University Students' Use of Twitter and Video Games -- From the Perspective of Their Online Behaviors"
+],
+[
+"W7166447711",
+"The Aggression Game: A review on General Aggression Model and the Heated Debate on the Impact of Violent Video Games"
+],
+[
+"W4226286790",
+"Personality Type and Motivation to Play MMO Games"
+]
+]
+},
+"animation": {
+"q": "\"animation industry\" OR \"animated film\" OR \"anime\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W2791444966",
+"CCT-2018-02-16-Mesa redonda: “Homenaje a Death Note: Quince años de mangas, animes y películas del cuaderno de la muerte” (solo audio)"
+],
+[
+"W4417417107",
+"Anime Studies' Big Year"
+],
+[
+"W2620163942",
+"PORNOGRAFI DALAM SERIAL ANIME ANAK (ANALISIS SEMIOTIKA DALAM SERIAL CRAYON SHIN CHAN)"
+],
+[
+"W4313210772",
+"PROSES MORFOFONOLOGIS VERBA IMPERATIF PADA TUTURAN LISAN ANIME ORANGE"
+],
+[
+"W4415584657",
+"Political Contexts and Their Visualizations in the Animated Films of Communist Yugoslavia"
+],
+[
+"W7218201359",
+"Anime’s Media Mix: Franchising Toys and Characters in Japan Minneapolis: University of Minnesota Press 2012"
+],
+[
+"W4408783078",
+"Anime as a Soft Power and Its Influence in India: A Review Article in a Nutshell"
+],
+[
+"W4312612838",
+"TINDAK TUTUR ILOKUSI TIDAK LANGSUNG DALAM ANIME BUNGOU STRAY DOGS"
+],
+[
+"W4386296524",
+"Storynomics: Intertextuality between Anime Naruto and Branding of a Creative Industry Product"
+],
+[
+"W3201664577",
+"SHORT ANIMATED FILMS AS A LEARNING TOOL IN RFL TEACHING (NARRATIVE SPEECH)"
+]
+]
+},
+"music": {
+"q": "\"music industry\" OR \"music streaming\" OR \"music recommendation\"",
+"range": "t",
+"relevant": 9,
+"titles": [
+[
+"W2754154175",
+"A bipartite fitness model for online music streaming services"
+],
+[
+"W4294891364",
+"Towards Ubiquitous Personalized Music Recommendation with Smart Bracelets"
+],
+[
+"W4318816937",
+"Fairness and Royalty Payment Systems on Music Streaming Platforms"
+],
+[
+"W4388506916",
+"Weather Tunes: A Weather Based Music Recommendation System"
+],
+[
+"W4381278397",
+"Chatbot Music recommendation Using Spotify API"
+],
+[
+"W2920845749",
+"The skipping behavior of users of music streaming services and its relation to musical structure"
+],
+[
+"W3108333395",
+"Approaching the Evolving Music Industry with Modern Marketing Theory"
+],
+[
+"W2803195759",
+"How Incumbents Manage Waves of Disruptive Innovations: An Exploratory Analysis of the Global Music Industry"
+],
+[
+"W3087611645",
+"A Comparative Analysis of the Effect Liquor Laws Have on Young Audiences and Their Potential Impact on the Music Industry: A Case for Change in Indianapolis"
+],
+[
+"W4362686753",
+"Evolving Music Industry in China"
+]
+]
+},
+"streaming": {
+"q": "\"streaming platforms\" OR \"Netflix\" OR \"video streaming services\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4411770631",
+"The Impact of Personalized Ads on Consumer Behaviour in Video Streaming Services"
+],
+[
+"W2577631532",
+"Netflix Generation? How Today's Undergraduates Watch Videos"
+],
+[
+"W4308404531",
+"Mujeres directivas y creadoras en el audiovisual. Análisis de las series de ficción españolas presentes en los catálogos de Amazon Prime Video, Movistar+ y Netflix (2019-2021)"
+],
+[
+"W4403110970",
+"Understanding Digital Literacy Using Film: Case Study of Netflix’s The Social Dilemma"
+],
+[
+"W4409958864",
+"ANALISIS TEKNIK TERJEMAHAN AMPLIFIKASI DAN REDUKSI PADA TAKARIR SERI LUPIN MELALUI PLATFORM STREAMING NETFLIX"
+],
+[
+"W3162494662",
+"Adapting to context: Creative strategies of video streaming services in Nigeria"
+],
+[
+"W4386587111",
+"The Influence of NetFlix Series on English Teachers’ Language Maintenance"
+],
+[
+"W4386164564",
+"Operational decisions of live-streaming platform supply chain based on control power: considering the dual preferences of consumers"
+],
+[
+"W4403445114",
+"A ‘Woke Witch’? Queerness and Quareness in Chilling Adventures of Sabrina (Netflix, 2018-2020)"
+],
+[
+"W4317502147",
+"ANÁLISE DAS ESTRATÉGIAS DE MARKETING DE RELACIONAMENTO DA NETFLIX PARA ENCANTAR OS CLIENTES NA ÚLTIMA DÉCADA"
+]
+]
+},
+"creator": {
+"q": "\"creator economy\" OR \"content creators\" OR \"social media influencer\"",
+"range": "a",
+"relevant": 8,
+"titles": [
+[
+"W4404681678",
+"The Role of Social Media Influencers in Shaping Consumer Preferences: Trends and Implications for Brand Strategy"
+],
+[
+"W4309074853",
+"#foodporn: examining Instagram food influencers through the systems model of creativity"
+],
+[
+"W4403658854",
+"Going against the grain? Appraising the aesthetic labour of male beauty influencers on Instagram"
+],
+[
+"W4388672677",
+"Tooth wear in children: prevalence, presentation and prevention"
+],
+[
+"W4308584554",
+"Influencer marketing effectiveness: the mechanisms that matter"
+],
+[
+"W4413838666",
+"Role of Social Media Influencers in Promoting Green Tourism"
+],
+[
+"W4408224418",
+"Exploring Emotional Contagion and Reciprocity Between Social Media Influencers and Followers: A Content Analysis of Autobiographic Content About Depression and Comments on Douyin"
+],
+[
+"W4411653975",
+"YouTube as a Medium for Accessing Da'wah Information among Students of the Islamic Communication and Broadcasting Department at STAIN Bengkalis"
+],
+[
+"W4402441008",
+"The Effect of Social Media Influencer Warranting Cues on Intentions to Use Non-Hormonal Contraception"
+],
+[
+"W4385674651",
+"Electronic Legality Of Employment Contracts On Minor Children"
+]
+]
+},
+"industrial": {
+"q": "\"industrial design\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4226530755",
+"Development and Application of 3D Printing Technology in Industrial Design"
+],
+[
+"W3129274671",
+"When Will I Return to the Uni Workshop? Studying Industrial Design in Colombia during the Pandemic"
+],
+[
+"W4386556080",
+"Combining Thermodynamics-based Model of the Centrifugal Compressors and Active Machine Learning for Enhanced Industrial Design Optimization"
+],
+[
+"W4412643139",
+"Designer experiences and perspectives on the role of generative AI in industrial design"
+],
+[
+"W4401524088",
+"Application and Development of Industrial Design from AIGC Perspective"
+],
+[
+"W2391658642",
+"达索系统推出SOLIDWORKS Industrial Design"
+],
+[
+"W2266282621",
+"Industrial design in contemporary Scandinavian modernisam housing"
+],
+[
+"W2903900741",
+"Different goals, different criteria: Perspectives of jury members in industrial design competitions in Turkey"
+],
+[
+"W4413956344",
+"APPLICATION OF RADAR SENSORS BASED ON LOW-CONSUMPTION INDUSTRIAL DESIGN IN ROAD DETECTION"
+],
+[
+"W7235624560",
+"The Metamorphosis of Twentieth Century “Good Design” to (Inherently Good) Industrial Design in the Twenty-First Century"
+]
+]
+},
+"architecture": {
+"q": "\"architectural design\" OR \"embodied carbon\"",
+"range": "t",
+"relevant": 7,
+"titles": [
+[
+"W3048207947",
+"Assessment of model-based data exchange between architectural design and structural analysis"
+],
+[
+"W7115586442",
+"BUSINESS MODELS IN ARCHITECTURAL ENTREPRENEURSHIP: An Interdisciplinary Journey Towards Financial Sustainability for Entrepreneurial Organisations in Architecture, Design, and the Creative Industries"
+],
+[
+"W2503794574",
+"The Implementation of Sustainable Approaches in the Architectural Design Studio Developing Architectural Designs Using the Solar Envelope Method"
+],
+[
+"W4391116114",
+"Within the Space of Drawing: Lines and the Locus of Creation in Architectural Design"
+],
+[
+"W803071933",
+"Algorithm and architecture design of the motion estimation for the H.265/HEVC 4K-UHD encoder"
+],
+[
+"W2791091905",
+"MASCOT 6: Achieving high dexterity tele-manipulation with a modern architectural design for fusion remote maintenance"
+],
+[
+"W4364360202",
+"Use of applications and rendering engines in architectural design – state-of-the-art"
+],
+[
+"W4414090909",
+"A Systematic Review on Federated Domain Generalization: Interactions and Trade-offs among Security, Communication Efficiency, and Architecture Design"
+],
+[
+"W7164888253",
+"VORTEXBLAZE ARENA: NEO-FUTURISTIC ARCHITECTURAL DESIGN FOR AN INTERNATIONAL BASKETBALL ARENA IN SURABAYA"
+],
+[
+"W4390272593",
+"Digital Data Management Practices for Effective Embodied Carbon Estimation: A Systematic Evaluation of Barriers for Adoption in the Building Sector"
+]
+]
+},
+"visualart": {
+"q": "\"contemporary art\" OR \"visual arts\"",
+"range": "t",
+"relevant": 10,
+"titles": [
+[
+"W3038604861",
+"Evaluation of social skills of visual arts teacher candidates according to personality traits"
+],
+[
+"W4280516759",
+"Introduction to Visual Arts Research Special Issue, Body Cam: The Visual Regimes of Policing"
+],
+[
+"W2900368290",
+"Terminologies of \"Modern\" and \"Contemporary\" \"Art\" in Southeast Asia's Vernacular Languages: Indonesian, Javanese, Khmer, Lao, Malay, Myanmar/Burmese, Tagalog/Filipino, Thai and Vietnamese"
+],
+[
+"W2999187905",
+"Los Textiles en el Arte Contemporáneo y su conservación. 'Estado de la cuestión'"
+],
+[
+"W2371542150",
+"Visual Arts and Visionary Women"
+],
+[
+"W3156525096",
+"Öz-Düzenlemeli Öğrenmenin Görsel Sanatlar Öğretmeni Adaylarının Sanat Eleştirisi Dersine Yönelik Akademik Başarılarına ve Kalıcılığa Etkisi"
+],
+[
+"W2735930241",
+"A Study on the Plagiarism Debates in Contemporary Art: The Case of Mongjoo Son vs. Jeonghyun Park"
+],
+[
+"W2898992093",
+"The Way of the Artist Educator: Understanding the Fusion of Artistic Studio Practice and Teaching Pedagogy of K-12 Visual Arts Educators"
+],
+[
+"W4403273634",
+"International Mobility and the “Academic” Ethos of Women in the Global Contemporary Art World: Double-Edged Means of Gaining Recognition"
+],
+[
+"W2789651789",
+"The Dialectic of Visual Arts Life in West Sumatra 1986-2003"
+]
+]
+},
+"fashion": {
+"q": "\"fast fashion\" OR \"sustainable fashion\" OR \"fashion industry\"",
+"range": "a",
+"relevant": 10,
+"titles": [
+[
+"W3019910677",
+"A relação entre o consumo do ‘fast fashion’ e sustentabilidade ambiental: uma análise com estudantes universitários pessoenses"
+],
+[
+"W3166886225",
+"Consumer perception vs sensory assessment of the quality of clothes of selected brands available on the Polish market"
+],
+[
+"W4400883154",
+"Evaluating the environmental impacts of textile and fashion industries"
+],
+[
+"W4281258770",
+"Factors Affecting Behavioral and Psychological Perspective of Young Vietnamese Customers in Buying Second-Hand Clothes"
+],
+[
+"W3165325220",
+"Intelligent pricing strategy for B2B platform in the fashion industry"
+],
+[
+"W4401889575",
+"AI Technology Integrated Education Model for Empowering Fashion Design Ideation"
+],
+[
+"W3183468565",
+"APLIKASI PEWARNA ALAM DAN TEKNIK BLOCK PRINTING PADA RESORT WEAR WANITA"
+],
+[
+"W4310438830",
+"Vegan Leather from Kombucha Tea and Scoby"
+],
+[
+"W4224285729",
+"Práticas para Transição à Economia Circular em Confecções: uma revisão sistêmica da literatura"
+],
+[
+"W4253861346",
+"Assessment of Seam Properties of Ahimsa Silk Union Fabrics"
+]
+]
+},
+"digitalart": {
+"q": "\"digital art\" OR \"computer art\" OR \"new media art\"",
+"range": "t",
+"relevant": 8,
+"titles": [
+[
+"W4391336387",
+"Call For Proposals: “Towards a More Inclusive Digital Art History”"
+],
+[
+"W4414815739",
+"Features of New Media Art Aesthetic Experience among Psychology and Design Students"
+],
+[
+"W4389390632",
+"Creation mechanism of new media art combining artificial intelligence and internet of things technology in a metaverse environment"
+],
+[
+"W2488005248",
+"Race cars and the hellbox: Understanding the development of proficiency among digital art students"
+],
+[
+"W7104178499",
+"Home Digital Art Spectacle (HITS) as a Space for Student Appreciation"
+],
+[
+"W4379655728",
+"The theoretical construction of new media art design and cultural thinking"
+],
+[
+"W2966599187",
+"The Philosophy of Digital Art"
+],
+[
+"W3007470766",
+"Computer Graphic Re-visited : The Virtual Reconstruction of One of the First Computer Art Exhibitions"
+],
+[
+"W4393951944",
+"Intelligent Optimization Using Multi-objective Genetic Algorithms in New Media Art Design"
+],
+[
+"W2782230551",
+"Study on Influence and Significance of New Media Art for Image Art"
+]
+]
+},
+"genart": {
+"q": "\"AI-generated art\" OR \"text-to-image\" OR \"generative art\"",
+"range": "a",
+"relevant": 7,
+"titles": [
+[
+"W4416531049",
+"Patch Matters: Training-free Fine-grained Image Caption Enhancement via Local Perception"
+],
+[
+"W4416557542",
+"Erasing Concepts, Steering Generations: A Comprehensive Survey of Concept Suppression"
+],
+[
+"W7153970925",
+"Denoising Diffusion Probabilistic Models: Foundations, Advances, and Applications in Generative AI"
+],
+[
+"W4407892698",
+"AI-driven design exploration: Utilizing brand logos as an inspiration source for architectural design"
+],
+[
+"W4415348169",
+"Backdoors in Conditional Diffusion: Threats to Responsible Synthetic Data Pipelines"
+],
+[
+"W7116702858",
+"Script-to-Scene: Cinematic Scene Generation via Fine-Tuning Stable Diffusion with DreamBooth and LoRA"
+],
+[
+"W4410950075",
+"Efficient Medical Vision-Language Alignment Through Adapting Masked Vision Models"
+],
+[
+"W4387595857",
+"ObjectComposer: Consistent Generation of Multiple Objects Without Fine-tuning"
+],
+[
+"W4399997725",
+"A MISLEADING GALLERY OF FLUID MOTION BY GENERATIVE ARTIFICIAL INTELLIGENCE"
+],
+[
+"W7115583159",
+"EverybodyDance: Music-Driven Video Generation for Diverse Characters"
+]
+]
+}
+}
+}

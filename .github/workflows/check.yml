@@ -1,0 +1,19 @@
+# 每次更新程式或資料時，自動檢查資料完整性
+name: 資料完整性檢查
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check.js
+      - run: node tools/test-check.js

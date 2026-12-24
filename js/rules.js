@@ -1,6 +1,6 @@
 /* 規則：可信度怎麼算、資料怎麼檢查。網站與命令列（tools/check.js）共用這一份，不碰畫面。 */
 const Rules = (() => {
-  const okId = /^[a-z][a-z0-9]*$/i, STRONG = ['ma','rv','pf'], OFFICIAL = ['統計或報告原文'], COURT = ['thaler'];
+  const okId = /^[a-z][a-z0-9]*$/i, STRONG = ['ma','rep','pf'], OFFICIAL = ['統計或報告原文'], COURT = ['thaler'];
   /* 一筆來源實際能算什麼。沒讀到內容的「直接支持」最多只算間接 */
   const pair = (W, [s, rel]) => {
     const p = s.startsWith('r:'), m = p ? W.refMeta[s.slice(2)] : W.srcMeta[s], read = m ? (p ? m[1] : m[1] >= 2 ? 2 : 0) : 0;
@@ -10,7 +10,7 @@ const Rules = (() => {
   const judge = (W, l) => {
     const S = W.support[l.id] || [], P = S.map(x => ({ ...pair(W, x), same: !!x[3] })), D = P.filter(x => x.rel === 'D'), indep = D.filter((x, i) => !x.same).length;
     const base = !S.length ? 'X' : D.length ? 'D' : P.some(x => x.rel === 'I') ? 'I' : 'E';
-    let conf = base === 'D' ? (indep >= 2 || D.some(x => x.strong) ? '高' : '中') : '低', why = base === 'D' ? indep >= 2 ? `${indep} 個互相獨立的來源直接支持` : D.some(x => x.strong) ? '有整合多項研究的文獻、統計原文或判決直接支持' : '只有一個來源直接支持' : base === 'I' ? '來源只間接支持，或沒讀到內容' : base === 'E' ? '引用的來源沒有談到兩者的關係' : '沒有來源，是編輯推論';
+    let conf = base === 'D' ? (indep >= 2 || D.some(x => x.strong) ? '高' : '中') : '低', why = base === 'D' ? indep >= 2 ? `${indep} 個互相獨立的來源直接支持` : D.some(x => x.strong) ? '有統合分析、重複實驗、證明、統計原文或判決直接支持' : '只有一個來源直接支持' : base === 'I' ? '來源只間接支持，或沒讀到內容' : base === 'E' ? '引用的來源沒有談到兩者的關係' : '沒有來源，是編輯推論';
     if (l.type === 'pot' && conf === '高') { conf = '中'; why += '；但影響還沒發生，最高只給中'; }
     return { base, conf, why };
   };
@@ -19,7 +19,27 @@ const Rules = (() => {
     const f = W.frontier.topics[id]; if (!f) return null; const c = f[1], A = W.frontier.all, y0 = W.frontier.years[0], sh = (a, b) => { let n = 0, d = 0; for (let y = a; y <= b; y++) { n += c[y-y0]; d += A[y-y0]; } return n/d; }, r = sh(2022, 2024)/(sh(2019, 2021) || NaN), n = c.slice(2022-y0, 2025-y0).reduce((a, b) => a+b, 0), old = c.slice(2019-y0, 2022-y0).reduce((a, b) => a+b, 0);
     return { r, n, old, k: n < 300 ? 'few' : old < 150 && r >= 3 ? 'new' : r >= 1.5 ? 'up2' : r >= 1.15 ? 'up' : r >= .87 ? 'flat' : 'down' };
   };
-  const quality = (W, id) => { const l = (W.refsOf[id] || []).map(r => [r, W.refMeta[r]]).filter(x => x[1]); return { tier: l.length ? Math.max(...l.map(x => W.designs[x[1][0]][1])) : -1, list: l }; };
+  /* 第二個資料庫（PubMed）的熱度，只有生醫主題有 */
+  const heat2 = (W, id) => { const p = W.frontier.topics[id]?.[2]?.pm, a = W.frontier.pmAll; return p && p[0] ? p[1]/p[0]*a[0]/a[1] : null; };
+  /* 一個主題的研究證據。逐項列出，不合成分數；代表論文少於 3 篇時 level 為 few，畫面必須顯示「資料不足」 */
+  const REVIEW = ['ma','sr','rv'], OTHER = ['fw','db'];
+  const evidence = (W, id) => {
+    const l = (W.refsOf[id] || []).map(r => [r, W.refMeta[r]]).filter(x => x[1]), n = l.length, ty = x => x[1][0], tier = n ? Math.max(...l.map(x => W.designs[ty(x)][1])) : -1, dist = {}; l.forEach(x => dist[ty(x)] = (dist[ty(x)] || 0)+1);
+    const f = W.frontier.topics[id]?.[2] || null, st = W.status[id] || [], ids = l.map(x => x[0]), same = W.sameTeam.filter(p => ids.includes(p[0]) && ids.includes(p[1])), firms = ids.filter(r => W.refTeam[r]?.[1]).map(r => [r, W.refTeam[r]]), old = n && l.every(x => +String(W.refs[x[0]][4]).slice(0, 4) < +W.checked.slice(0, 4)-10);
+    const o = { list:l, n, level:!n ? 'none' : n < 3 ? 'few' : 'ok', tier, top:l.filter(x => W.designs[ty(x)][1] === tier).length, dist, orig:l.filter(x => !REVIEW.includes(ty(x)) && !OTHER.includes(ty(x))).length, rev:l.filter(x => REVIEW.includes(ty(x))).length, synth:l.filter(x => ['ma','sr'].includes(ty(x))).length, pool:f, proof:st[0], same, firms, limits:[] }, L = o.limits;
+    if (!n) L.push('本站還沒有代表論文'); else if (n < 3) L.push(`只有 ${n} 篇代表論文，看不出整個主題的研究品質`);
+    if (st[0] === 'P') L.push('還沒有其他團隊重複做出來'); if (st[0] === 'M') L.push('不同研究的結果不一致'); if (st[0] === 'N') L.push('還沒有可以檢驗的證據');
+    if (n && !o.orig) L.push('代表論文都是綜述或概念說明，沒有原始研究');
+    if (n && tier === 1) L.push('代表論文以展示、模型或個案為主，沒有對照');
+    if (dist.cs) L.push('有代表論文只包含個案或極少數樣本'); if (dist.tr) L.push('臨床試驗沒有隨機分組，不能排除其他原因');
+    if (same.length) L.push(`${same.length === 1 ? '有兩篇' : '有幾篇'}代表論文的作者重疊，不能當成互相獨立的證據`);
+    if (firms.length) L.push(`${firms.length} 篇代表論文有企業作者（${[...new Set(firms.flatMap(x => x[1][2].split('、')))].slice(0, 3).join('、')}）`);
+    if (l.some(x => x[1][1] === 0)) L.push('有代表論文沒有取得摘要'); if (old) L.push('代表論文都超過十年，不一定反映現況');
+    return o;
+  };
+  /* 統計過期：統計或報告類來源，發布超過 18 個月 */
+  const months = (a, b) => (+b.slice(0, 4)-+a.slice(0, 4))*12+(+b.slice(5, 7) || 1)-(+a.slice(5, 7) || 1);
+  const stale = (W, today) => Object.entries(W.sources).filter(([k, s]) => W.srcMeta[k]?.[0] === '統計或報告原文' && /^\d{4}/.test(s[2]) && months(s[2], today) > 18).map(([k, s]) => [k, s[0], s[2], months(s[2], today)]);
 
   /* 完整性檢查。每一項回傳 { g 類別, n 名稱, sev error|warn|info, total 檢查數, bad: [[說明, 網址]] , how 怎麼檢查 } */
   const audit = W => {
@@ -42,11 +62,13 @@ const Rules = (() => {
     add('主題', '指標掛到不存在的主題', 'error', Object.keys(W.marks).length+Object.keys(W.status).length, [...Object.keys(W.marks), ...Object.keys(W.status), ...Object.keys(W.refsOf), ...Object.keys(W.frontier.topics)].filter(i => !TT[i]).map(i => [i]), '');
     add('主題', '狀態互相矛盾', 'warn', W.tech.length, W.tech.filter(t => { const s = W.status[t.id]; if (!s) return false; const st = t.stage; return t.kind !== 'R' && ((st >= 5 && s[1] !== 'k' && s[1] < 3) || (st <= 2 && s[1] !== 'k' && s[1] >= 3)) || (s[0] === 'N' && s[1] !== 'k' && s[1] >= 3); }).map(t => [`${t.name}：第 ${t.stage} 階段，${W.uses[W.status[t.id][1]][0]}`, 't-'+t.id]), '例如標為高階段，應用狀態卻還在試用');
     add('主題', '可信度高但證據不足', 'warn', W.tech.length, W.tech.filter(t => t.conf === '高' && ['P','N'].includes(W.status[t.id]?.[0])).map(t => [`${t.name}：${W.proofs[W.status[t.id][0]][0]}`, 't-'+t.id]), '舊的可信度是指「資料正確」，不是「技術已證實」，兩者不同時列出');
+    add('主題', '代表論文少於三篇', 'info', W.tech.length, W.tech.filter(t => { const n = (W.refsOf[t.id] || []).length; return n > 0 && n < 3; }).map(t => [`${t.name}：${W.refsOf[t.id].length} 篇`, 't-'+t.id]), '研究品質顯示「資料不足」，不推估整個主題');
+    add('主題', '代表論文的作者重疊', 'info', W.sameTeam.length, W.sameTeam.map(p => { const t = Object.keys(W.refsOf).find(i => W.refsOf[i].includes(p[0]) && W.refsOf[i].includes(p[1])); return [`${tn(t)}：${W.refs[p[0]][1]} 與 ${W.refs[p[1]][1]}，共同作者 ${p[2]} 人`, 't-'+t]; }), '不能當成互相獨立的證據');
     add('主題', '沒有代表論文', 'info', W.tech.length, W.tech.filter(t => !(W.refsOf[t.id] || []).length).map(t => [t.name, 't-'+t.id]), '多半是產業型主題');
     const deg = {}; L.forEach(l => [l.a, l.b].forEach(i => deg[i] = (deg[i] || 0)+1));
     add('主題', '沒有任何關聯', 'warn', W.tech.length, W.tech.filter(t => !deg[t.id]).map(t => [t.name, 't-'+t.id]), '');
     /* 3 來源與論文 */
-    const holders = [['主題', W.tech, 't'], ['訊號', W.signals, 's'], ['近期研究', W.papers, 'r'], ['未解問題', W.problems, 'q'], ['機會', W.opps, 'o'], ['融合', W.fusions, 'f'], ['趨勢', W.trends, '']], refUse = [...holders.flatMap(([n, l, p]) => l.map(x => [n, x.name || x.id, x.src, p && p+'-'+x.id])), ...W.domains.flatMap(d => d.breaks.map(b => ['領域突破', d.name, b[1], 'd-'+d.id])), ...L.flatMap(l => (W.linkEv[l.id]?.[2] ? W.linkEv[l.id][2].split(',') : []).map(s => ['關聯', ln(l), s, 'x-'+l.a])), ...W.futures.flatMap(f => f.src.map(s => ['未來情境', f.name, s, 'e-'+f.id])), ...Object.entries(W.unknown).flatMap(([d, u]) => u.src.map(s => ['未知問題', DD[d]?.name || d, s, 'u-'+d])), ...Object.entries(W.srcMore).flatMap(([t, l]) => l.map(s => ['主題補充', tn(t), s, 't-'+t])), ...Object.entries(W.refsOf).flatMap(([t, l]) => l.map(s => ['代表論文', tn(t), 'r:'+s, 't-'+t]))];
+    const holders = [['主題', W.tech, 't'], ['訊號', W.signals, 's'], ['近期研究', W.papers, 'r'], ['未解問題', W.problems, 'q'], ['機會', W.opps, 'o'], ['融合', W.fusions, 'f'], ['趨勢', W.trends, '']], refUse = [...holders.flatMap(([n, l, p]) => l.map(x => [n, x.name || x.id, x.src, p && p+'-'+x.id])), ...W.domains.flatMap(d => d.breaks.map(b => ['領域突破', d.name, b[1], 'd-'+d.id])), ...L.flatMap(l => l.srcs.map(s => ['關聯', ln(l), s, 'x-'+l.a])), ...W.futures.flatMap(f => f.src.map(s => ['未來情境', f.name, s, 'e-'+f.id])), ...Object.entries(W.unknown).flatMap(([d, u]) => u.src.map(s => ['未知問題', DD[d]?.name || d, s, 'u-'+d])), ...Object.entries(W.srcMore).flatMap(([t, l]) => l.map(s => ['主題補充', tn(t), s, 't-'+t])), ...Object.entries(W.refsOf).flatMap(([t, l]) => l.map(s => ['代表論文', tn(t), 'r:'+s, 't-'+t]))];
     add('來源', '引用了不存在的來源或論文', 'error', refUse.length, refUse.filter(x => !src(x[2])).map(x => [`${x[0]}「${x[1]}」引用 ${x[2]}`, x[3]]), '所有引用都要找得到對應的登錄');
     add('來源', '來源登錄不完整', 'error', Object.keys(W.sources).length, Object.entries(W.sources).filter(([k, s]) => !s[0] || !/^https?:\/\//.test(s[1]) || !s[2] || !W.srcMeta[k]).map(([k, s]) => [`${k} ${s[0] || ''}`]), '要有名稱、網址、日期、類型與查證層級');
     const doi = Object.entries(W.refs).map(([k, r]) => [k, String(r[5]).toLowerCase()]);
@@ -63,11 +85,17 @@ const Rules = (() => {
     add('關聯', '起點或終點不存在', 'error', L.length, L.filter(l => !TT[l.a] || !TT[l.b] || l.a === l.b).map(l => [`${l.a} → ${l.b}`]), '');
     add('關聯', '重複的關聯', 'error', L.length, dup(L.map(l => l.a+'>'+l.b)).map(x => [x.split('>').map(tn).join(' → ')]), '方向相反的兩條不算重複');
     add('關聯', '類型或原因缺漏', 'error', L.length, L.filter(l => !W.linkTypes[l.type] || !l.why).map(l => [ln(l), 'x-'+l.a]), '');
-    add('關聯', '3.0 的關聯被改動', 'error', B.links.length, B.links.map((x, i) => [x, L[i]]).filter(([x, l]) => !l || l.a !== x[0] || l.b !== x[1] || l.type !== x[2] || l.why !== x[4] || W.linkEv[l.id][1] !== x[3]).map(([x]) => [`${tn(x[0])} → ${tn(x[1])}`]), '起點、終點、類型、原因與舊可信度都要保留');
+    add('關聯', '3.0 的關聯被改動', 'error', B.links.length, B.links.map((x, i) => [x, L[i]]).filter(([x, l]) => !l || l.a !== x[0] || l.b !== x[1] || (l.type0 || l.type) !== x[2] || (l.why0 || l.why) !== x[4] || W.linkEv[l.id][1] !== x[3]).map(([x]) => [`${tn(x[0])} → ${tn(x[1])}`]), '起點、終點與舊可信度不變；更正過的類型與原因要保留原值');
     add('關聯', '引用沒有標明支持關係', 'error', L.reduce((a, l) => a+l.srcs.length, 0), L.filter(l => { const a = [...l.srcs].sort().join(), S = W.support[l.id] || []; return a !== S.map(x => x[0]).sort().join() || S.some(x => !W.rels[x[1]] || !x[2]); }).map(l => [ln(l), 'x-'+l.a]), '每一筆引用都要說明來源實際講了什麼');
     add('關聯', '可信度和規則不符', 'error', L.length, L.filter(l => { const j = judge(W, l); return j.conf !== l.conf || j.base !== l.base; }).map(l => [`${ln(l)}：顯示${l.conf}，規則為${judge(W, l).conf}`, 'x-'+l.a]), '用規則重新計算一次');
     add('關聯', '有引用但不支持關係', 'warn', L.length, L.filter(l => l.base === 'E').map(l => [ln(l), 'x-'+l.a]), '來源只談到其中一端，可信度一律為低，等待更好的來源');
     add('關聯', '編輯推論，沒有來源', 'info', L.length, L.filter(l => l.base === 'X').map(l => [ln(l), 'x-'+l.a]), '');
+    add('關聯', '沒有標明性質、狀態與方向', 'error', L.length, L.filter(l => !W.natures[l.nat] || !W.states[l.st] || ![0,1,9].includes(l.dir)).map(l => [ln(l), 'x-'+l.a]), '每條都要說明是因果、採用、間接、相關或比較，以及發生了沒有');
+    add('關聯', '沒有來源卻寫出判斷', 'error', L.length, L.filter(l => l.base === 'X' && (l.nat !== 'N' || l.st !== 9 || l.dir !== 9)).map(l => [ln(l), 'x-'+l.a]), '編輯推論一律標為無法判定、未查證');
+    add('關聯', '把可能寫成已發生', 'error', L.length, L.filter(l => l.type === 'eff' && (l.base !== 'D' || l.st !== 1)).map(l => [ln(l), 'x-'+l.a]), '標為「已觀察到的影響」時，必須有來源直接記錄它已經發生');
+    add('關聯', '只有相關，卻標為影響', 'warn', L.length, L.filter(l => l.type === 'eff' && l.nat === 'R').map(l => [ln(l), 'x-'+l.a]), '來源只看到一起變化，需要更強的證據才能說是影響');
+    add('關聯', '更正沒有保留原值或原因', 'error', Object.keys(W.linkFix).length, Object.entries(W.linkFix).filter(([i, f]) => !L[i] || Object.entries(f).some(([k, v]) => L[i][k+'0'] === undefined || !v[1])).map(([i]) => [L[i] ? ln(L[i]) : i]), '');
+    add('關聯', '來源也支持反方向', 'info', L.length, L.filter(l => l.dir === 1).map(l => [ln(l), 'x-'+l.a]), '兩者互相影響，箭頭只代表本站選的主要方向');
     add('關聯', '代表路徑斷掉', 'error', W.chains.length, W.chains.filter(c => c.path.some((b, i) => i && !L.some(l => l.a === c.path[i-1] && l.b === b))).map(c => [c.name]), '路徑上每一步都要有關聯');
     /* 5 未來情境與未知問題 */
     const F = W.futures, tops = t => new Set([...(W.refsOf[t] || []).map(r => 'r:'+r), TT[t]?.src, ...(W.srcMore[t] || [])]), eras = W.eras.map(e => e[0]);
@@ -81,9 +109,15 @@ const Rules = (() => {
     /* 6 趨勢 */
     const FT = Object.entries(W.frontier.topics), ny = W.frontier.years[1]-W.frontier.years[0]+1;
     add('研究趨勢', '沒有標明期間與來源', 'error', FT.length+W.trends.length, [...FT.filter(([, f]) => !f[0] || f[1].length !== ny || f[1].some(n => !(n >= 0))).map(([i]) => [tn(i), 't-'+i]), ...W.trends.filter(t => !W.sources[t.src] || !(t.pts?.length > 1) || !t.unit).map(t => [t.name])], '論文趨勢要有查詢式與每一年的數字；其他趨勢要有來源、單位與年份');
-    add('研究趨勢', '尚未評估數量與熱度', 'info', W.tech.length, W.tech.filter(t => !W.frontier.topics[t.id]).map(t => [t.name, 't-'+t.id]), '多為產業、金融與娛樂主題，論文數不適合代表它們');
+    add('研究趨勢', '沒有記錄查詢方法與抽查', 'error', FT.length, FT.filter(([, f]) => { const m = f[2]; return !m || !['a','t'].includes(m.m) || !(m.hit >= 0 && m.hit <= 10) || !(m.sr >= 0) || !(m.rev >= 0); }).map(([i]) => [tn(i), 't-'+i]), '每個查詢都要記錄範圍、抽查結果與論文類型');
+    add('研究趨勢', '抽查誤收太多', 'error', FT.length, FT.filter(([, f]) => f[2] && f[2].hit < 7).map(([i, f]) => [`${tn(i)}：10 篇只有 ${f[2].hit} 篇相關`, 't-'+i]), '10 篇中少於 7 篇相關就不採用');
+    add('研究趨勢', '抽查有三成不相關', 'info', FT.length, FT.filter(([, f]) => f[2]?.hit === 7).map(([i]) => [tn(i), 't-'+i]), '可以看方向，數字不宜細比');
+    add('研究趨勢', '查詢找不到本站的代表論文', 'info', FT.filter(([, f]) => f[2]?.rec).length, FT.filter(([, f]) => f[2]?.rec && !f[2].rec[0]).map(([i]) => [tn(i), 't-'+i]), '表示關鍵字會漏掉用詞不同的論文，實際數量比顯示的多');
+    add('研究趨勢', '兩個資料庫的方向相反', 'warn', FT.filter(([i]) => heat2(W, i)).length, FT.filter(([i]) => { const p = heat2(W, i), h = heat(W, i); return p && h.k !== 'few' && ((h.r >= 1.15 && p < 1) || (h.r < .87 && p > 1)); }).map(([i]) => [`${tn(i)}：OpenAlex ${heat(W, i).r.toFixed(2)} 倍，PubMed ${heat2(W, i).toFixed(2)} 倍`, 't-'+i]), '生醫主題用 PubMed 再查一次，方向相反時不要採信');
+    add('研究趨勢', '沒有評估，也沒有說明原因', 'error', W.tech.length, W.tech.filter(t => !W.frontier.topics[t.id] && !W.frontier.skip[t.id]).map(t => [t.name, 't-'+t.id]), '');
+    add('研究趨勢', '不適合用論文數衡量', 'info', W.tech.length, W.tech.filter(t => !W.frontier.topics[t.id] && W.frontier.skip[t.id]).map(t => [`${t.name}：${W.frontier.skip[t.id]}`, 't-'+t.id]), '');
     return out;
   };
-  return { pair, judge, heat, quality, audit };
+  return { pair, judge, heat, heat2, evidence, stale, months, audit };
 })();
 if (typeof globalThis !== 'undefined') globalThis.Rules = Rules;

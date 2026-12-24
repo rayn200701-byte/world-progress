@@ -39,7 +39,7 @@ const evLeg = () => Object.keys(WP.proofs).map(k => `<span>${evIcon(k)}${WP.proo
 const whenLeg = () => `<span>${evIcon('V')}已發生</span><span>${evIcon('P')}進行中</span><span>${evIcon('D')}推論</span><span>${evIcon('N')}未驗證假設</span>`;
 
 /* 大型資料用到才載入。need(['proof']) 回傳 Promise；都載好了回傳 null */
-const LAZY = { proof:'refs', measure:'marks', unknown:'unknown', future:'futures', map:'map', frontier:'frontier', baseline:'baseline' }, waits = {};
+const LAZY = { proof:'refs', measure:'marks', unknown:'unknown', future:'futures', map:'map', frontier:'frontier', baseline:'baseline', live:'live' }, waits = {};
 const need = l => { const m = l.filter(n => !WP[LAZY[n]]); return m.length ? Promise.all(m.map(n => waits[n] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `data/${n}.js`; s.onload = ok; s.onerror = () => { delete waits[n]; s.remove(); no(new Error(n)); }; document.head.append(s); }))) : null; };
 
 /* 20 個領域的圖示：同一套細線，形狀各自不同 */
