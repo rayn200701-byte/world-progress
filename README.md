@@ -108,7 +108,7 @@ Understanding the evolution of human civilization.
 | **需要人工觸發** | 更新頁面上的論文數、核對新論文書目、修改證據狀態與關聯、寫週報、更新 Claude 版本 |
 | **尚未完成** | 自動判斷什麼是研究突破、專利與新創數量、即時價格 |
 
-自動流程只寫入 `data/live.js`，不會改動判讀過的資料。需要處理的事會列在「資料」頁的「程式建議人工複核」。GitHub 排程可能延遲；專案 60 天沒有任何更動時，GitHub 會停用排程，要到 Actions 頁面重新啟用。
+自動流程只寫入 `data/live.js`，不會改動判讀過的資料。需要處理的事會列在「資料」頁的「程式建議人工複核」。OpenAlex 忙碌時會限制沒有金鑰的查詢，沒查完的主題下次會從最久沒查的接著查，頁面會寫出這次查了幾個。想一次查完，可以到 OpenAlex 申請免費金鑰，存成名為 `OPENALEX_API_KEY` 的 GitHub Actions secret。GitHub 排程可能延遲；專案 60 天沒有任何更動時，GitHub 會停用排程，要到 Actions 頁面重新啟用。
 
 ## 9. 已知限制
 

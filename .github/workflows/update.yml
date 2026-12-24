@@ -13,6 +13,7 @@ permissions:
   pages: write
 concurrency:
   group: update
+  cancel-in-progress: true
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -22,7 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # OPENALEX_API_KEY 可以不設；沒有金鑰時可能被限流，會分次輪流查完
       - run: node tools/update.js
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
       - run: node tools/check.js
       - name: 存回結果
         run: |
