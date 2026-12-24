@@ -2,7 +2,7 @@
 {
 const NAV = [['home','地球','旋轉、點擊，走進任何一個領域'],['overview','總覽','所有主題走到哪個階段'],['domains','領域','20 個領域與全部主題'],['cross','關聯','影響追蹤、關聯證據與融合'],['future','文明進程','過去、現在與三段可能的未來'],['unknown','未知問題','人類還不知道什麼'],['research','研究','論文、已知與未解問題'],['radar','雷達','44 個訊號、趨勢與情境'],['global','全球','七個地區的相對位置'],['culture','文化','娛樂、遊戲、音樂與創作'],['business','機會','依你的權重排序'],['brief','週報','每週未來報告'],['watch','我的探索','收藏、比較、路線、筆記與備份'],['data','資料','來源、品質檢查與判斷標準']], MAIN = 9;
 /* 每一頁需要的大型資料，進到那一頁才載入 */
-const NEED = { overview:['map'], global:['map','proof'], domains:[], business:['proof'], culture:['proof'], t:['proof','measure','unknown','future'], d:['proof','measure','unknown'], future:['proof','future'], unknown:['proof','unknown'], watch:['proof','measure'], data:['proof','measure','unknown','future'] };
+const NEED = { overview:['map'], global:['map','proof'], domains:[], business:['proof'], culture:['proof'], t:['proof','measure','unknown','future','frontier'], d:['proof','measure','unknown','frontier'], future:['proof','future'], unknown:['proof','unknown'], watch:['proof','measure','frontier'], research:['proof','frontier'], cross:['proof','frontier'], data:['proof','measure','unknown','future','frontier','baseline','map'] };
 const root = document.documentElement;
 const ROUTE = { d:'domains', t:'domains', s:'radar', f:'cross', x:'cross', o:'business', r:'research', q:'research', e:'future', u:'unknown' };
 let last = '', then = '', here = 'home';
@@ -11,10 +11,11 @@ window.toast = t => { $$('.toast').forEach(x => x.remove()); const e = document.
 let turn = 0;
 window.render = keep => {
   const h = location.hash.slice(1) || 'home', gm = Explore.is(h), m = h.match(/^([dtsfoxrqeu])-([a-z0-9]+)$/), key = gm ? 'home' : m ? (m[1] === 'd' || m[1] === 't' ? m[1] : ROUTE[m[1]]) : Object.hasOwn(V, h) ? h : 'home', fn = V[key], y = scrollY;
-  if (key === 'home' && Explore.live) { if (keep) Explore.refresh(); else { closeSig(); Explore.nav(h); last = h; here = 'home'; pop(''); } return; }
+  if (key === 'home' && Explore.live) { turn++; $('#main').removeAttribute('aria-busy'); if (keep) Explore.refresh(); else { closeSig(); Explore.nav(h); last = h; here = 'home'; pop(''); } return; }
   const wait = key === 'home' ? null : need(NEED[key] || ['proof']), my = ++turn;
   if (wait) { $('#main').setAttribute('aria-busy', 'true'); wait.then(() => my === turn && render(keep), () => { if (my !== turn) return; Explore.leave(); root.removeAttribute('data-globe'); $('#main').removeAttribute('aria-busy'); $('#main').innerHTML = '<div class="wrap phead"><h1 class="cn">這一頁的資料沒有載入</h1><p>可能是網路中斷。</p><div class="acts"><button type="button" class="btn pri" id="again">再試一次</button><a class="btn" href="#home">回到地球</a></div></div>'; $('#again').onclick = () => render(); }); return; }
   const paint = () => {
+    if (h !== (location.hash.slice(1) || 'home')) return; /* 換頁動畫等待期間又去了別頁：不畫過期的頁面 */
     ros.forEach(r => r.disconnect()); ros = []; if (!keep) closeSig();
     Explore.leave(); root.toggleAttribute('data-globe', key === 'home');
     const v = key === 'home' ? Explore.view(h) : fn(m ? m[2] : '', m ? m[1] : ''); $('#main').innerHTML = v.html;

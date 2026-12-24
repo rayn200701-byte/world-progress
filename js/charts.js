@@ -8,28 +8,38 @@ const avg = id => { const l = ofDom(id); return l.reduce((a, t) => a + stageOf(t
 const ordered = () => WP.groups.flatMap(g => g[3]).map(dom);
 const SHORT = ['基礎', '實驗', '原型', '工程', '商業', '普及'], RSHORT = ['提問', '模型', '初證', '重現', '接受', '基礎'];
 
-/* 證據分類。cls：A 已實驗驗證、B 已實際應用、C 研究或開發中、D 推測或預測；warn＝沒有足夠證據的假設 */
+/* 兩個維度。證據狀態用圓形：越實心，證據越獨立。應用狀態用階梯：格數越多，用得越廣。
+   舊的 A–D 換算（clsOf、clsT）只留給資料頁的遷移對照 */
 const KNOW = ['science','ecology','humanities'];
 const clsOf = (ev, d, fix) => fix || (ev === 'A' ? KNOW.includes(d) ? 'A' : 'B' : ev === 'B' ? 'C' : 'D');
 const clsT = t => clsOf(t.ev, t.kind === 'R' ? 'science' : '', WP.clsFix.t[t.id]);
-function evShape(c, x, y, r, warn) {
-  if (c === 'B') return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ink)"/>`;
-  if (c === 'A') return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="var(--ink)"/>`;
-  if (c === 'C') return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="var(--ink)"/>`;
-  return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--${warn ? 'warn' : 'mute'})" stroke-width="1.8" stroke-dasharray="2.6 2"/>`;
+const pOf = t => WP.status[t.id][0], uOf = t => WP.status[t.id][1];
+function evShape(c, x, y, r) {
+  const ring = `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  if (c === 'V') return `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ink)"/>`;
+  if (c === 'S') return `${ring}<circle cx="${x}" cy="${y}" r="${r*.5}" fill="var(--ink)"/>`;
+  if (c === 'P') return `${ring}<path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}Z" fill="var(--ink)"/>`;
+  if (c === 'M') return `${ring}<path d="M${x} ${y}V${y-r}A${r} ${r} 0 0 0 ${x-r} ${y}ZM${x} ${y}V${y+r}A${r} ${r} 0 0 0 ${x+r} ${y}Z" fill="var(--ink)"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r-.75}" fill="var(--bg)" stroke="var(--${c === 'N' ? 'warn' : 'mute'})" stroke-width="1.8" stroke-dasharray="2.6 2"/>`;
 }
-const evIcon = (c, warn) => `<svg class="ic" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">${evShape(c, 7, 7, 6, warn)}</svg>`;
-const cTag = (c, old = '') => `<span class="ev" data-tip="${WP.classes[c][0]}|${c === 'D' && old ? (old === 'D' ? '沒有足夠證據的假設' : '依現有資料延伸的推論') : WP.classes[c][1]}">${evIcon(c, old === 'D')}${WP.classes[c][0]}</span>`;
-const evTag = (ev, d, fix) => cTag(clsOf(ev, d, fix), ev);
-const tTag = t => cTag(clsT(t), t.ev);
-/* 時間軸事件：已經發生的事不套用證據分類 */
-const whenCls = e => e[0] > 2026 ? 'D' : e[2] === 'A' ? 'B' : e[2] === 'B' ? 'C' : 'D';
-const whenTag = e => { const c = whenCls(e); return c === 'B' ? `<span class="ev">${evIcon('B')}已發生</span>` : cTag(c, e[2]); };
-const evLeg = () => Object.keys(WP.classes).map(k => `<span>${evIcon(k, k === 'D')}${WP.classes[k][0]}</span>`).join('');
-const whenLeg = () => `<span>${evIcon('B')}已發生</span><span>${evIcon('C')}研究或開發中</span><span>${evIcon('D')}推論</span><span>${evIcon('D', 1)}未驗證假設</span>`;
+const evIcon = c => `<svg class="ic" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true">${evShape(c, 7, 7, 6)}</svg>`;
+const uIcon = u => `<svg class="ic" width="15" height="13" viewBox="0 0 16 14" aria-hidden="true">${u === 'k' ? '<path d="M8 1.5L14 7L8 12.5L2 7Z" fill="none" stroke="var(--ink)" stroke-width="1.5"/>' : [1,2,3,4].map(i => `<rect x="${(i-1)*4+.5}" y="${11-i*2.4}" width="2.8" height="${i*2.4+2}" rx="1" fill="var(--${i <= u ? 'ink' : 'rule'})"/>`).join('')}</svg>`;
+const pTag = (c, why) => `<span class="ev" data-tip="證據：${WP.proofs[c][0]}|${esc(why || WP.proofs[c][1])}">${evIcon(c)}${WP.proofs[c][0]}</span>`;
+const uTag = (u, why) => `<span class="ev" data-tip="應用：${WP.uses[u][0]}|${esc(why || WP.uses[u][1])}">${uIcon(u)}${WP.uses[u][0]}</span>`;
+const tTag = t => { const s = WP.status[t.id]; return pTag(s[0], s[2])+uTag(s[1], s[3]); };
+/* 推測：不是證據狀態，而是「還沒發生」 */
+const specTag = hypo => `<span class="ev" data-tip="推測，還沒發生|${hypo ? '沒有足夠證據的假設' : '依現有資料延伸的推論'}">${evIcon(hypo ? 'N' : 'D')}${hypo ? '推測（假設）' : '推測（推論）'}</span>`;
+/* 單筆資料（突破、訊號、研究）的標籤：由舊代碼換算，沒有應用資訊就不標應用 */
+const evTag = (ev, d, fix) => { const c = clsOf(ev, d, fix); return c === 'A' ? pTag('S') : c === 'B' ? pTag('S', '有實際案例或統計')+uTag(3, '已有人在使用，或已經發生') : c === 'C' ? pTag('P') : specTag(ev === 'D'); };
+const evWord = (ev, d, fix) => ({ A:'有實證支持', B:'有實證支持，部分應用', C:'初步證據', D:'推測' }[clsOf(ev, d, fix)]);
+/* 時間軸事件：已經發生的事不套用證據狀態 */
+const whenCls = e => e[0] > 2026 ? e[2] === 'D' ? 'N' : 'D' : e[2] === 'A' ? 'V' : e[2] === 'B' ? 'P' : e[2] === 'D' ? 'N' : 'D';
+const whenTag = e => { const c = whenCls(e); return c === 'V' ? `<span class="ev">${evIcon('V')}已發生</span>` : c === 'P' ? `<span class="ev">${evIcon('P')}進行中</span>` : specTag(c === 'N'); };
+const evLeg = () => Object.keys(WP.proofs).map(k => `<span>${evIcon(k)}${WP.proofs[k][0]}</span>`).join('');
+const whenLeg = () => `<span>${evIcon('V')}已發生</span><span>${evIcon('P')}進行中</span><span>${evIcon('D')}推論</span><span>${evIcon('N')}未驗證假設</span>`;
 
 /* 大型資料用到才載入。need(['proof']) 回傳 Promise；都載好了回傳 null */
-const LAZY = { proof:'refs', measure:'marks', unknown:'unknown', future:'futures', map:'map' }, waits = {};
+const LAZY = { proof:'refs', measure:'marks', unknown:'unknown', future:'futures', map:'map', frontier:'frontier', baseline:'baseline' }, waits = {};
 const need = l => { const m = l.filter(n => !WP[LAZY[n]]); return m.length ? Promise.all(m.map(n => waits[n] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `data/${n}.js`; s.onload = ok; s.onerror = () => { delete waits[n]; s.remove(); no(new Error(n)); }; document.head.append(s); }))) : null; };
 
 /* 20 個領域的圖示：同一套細線，形狀各自不同 */
@@ -82,7 +92,7 @@ function drawCurve(svg, items, sel, names) {
   const cnt = {}; let last = '';
   const ss = sel && items.find(t => t.id === sel), sst = ss && stageOf(ss);
   [...items].sort((a, b) => (b.id === sel)-(a.id === sel)).forEach(t => { const s = stageOf(t), k = cnt[s] = (cnt[s] || 0)+1, [x, y0] = xy(u(s)), y = y0-(k-1)*17-(s === sst && k > 1 ? 6 : 0), on = t.id === sel;
-    const m = `<a href="#t-${t.id}" class="hit" aria-label="${esc(t.name)}" data-tip="${esc(t.name)}|${names[s-1]}"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/>${on ? `<circle cx="${x}" cy="${y}" r="11" fill="var(--navy)"/>` : evShape(clsT(t), x, y, 6, t.ev === 'D')}</a>`;
+    const m = `<a href="#t-${t.id}" class="hit" aria-label="${esc(t.name)}" data-tip="${esc(t.name)}|${names[s-1]}"><circle cx="${x}" cy="${y}" r="11" fill="transparent"/>${on ? `<circle cx="${x}" cy="${y}" r="11" fill="var(--navy)"/>` : evShape(pOf(t), x, y, 6)}</a>`;
     if (on) { const e = s > 3; last = m + `<text x="${x+(e ? -18 : 18)}" y="${y+5}" text-anchor="${e ? 'end' : 'start'}" style="fill:var(--ink);font-weight:700;font-size:16px;paint-order:stroke;stroke:var(--bg);stroke-width:5px">${esc(t.name)}</text>`; } else g += m; });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g + last;
 }
@@ -95,7 +105,7 @@ function drawTime(svg, only, sel) {
   let g = `<rect x="${X(2026.98)}" y="${Tt-6}" width="${W-X(2026.98)}" height="${H-Tt}" fill="var(--sunk)"/>`;
   (W < 620 ? [1950, 2000, 2026, 2050] : [1850, 1900, 1950, 1975, 2000, 2010, 2020, 2026, 2030, 2040, 2050]).forEach(y => g += `<path d="M${X(y)} ${Tt-6}V${H}" stroke="var(--line)"/><text x="${X(y)}" y="16" text-anchor="middle">${y}</text>`);
   ds.forEach((d, i) => { const y = Tt+(i+.5)*rh; g += `<path d="M0 ${Tt+(i+1)*rh}H${W}" stroke="var(--line)"/><a href="#d-${d.id}" class="hit"><rect x="0" y="${y-rh/2}" width="${L}" height="${rh}" fill="transparent"/><text x="0" y="${y+5}" style="fill:var(--ink);font-size:${W < 620 ? 13 : 15}px">${d.short}</text></a>`;
-    d.tl.forEach((e, k) => { const id = d.id+k, on = sel === id; g += `<g class="hit" role="button" tabindex="0" data-te="${id}" aria-label="${e[0]} ${esc(e[1])}" data-tip="${e[0]} ${d.short}|${esc(e[1])}"><circle cx="${X(e[0])}" cy="${y}" r="13" fill="transparent"/>${on ? `<circle cx="${X(e[0])}" cy="${y}" r="11" fill="none" stroke="var(--blue)" stroke-width="2.5"/>` : ''}${evShape(whenCls(e), X(e[0]), y, 5.5, e[2] === 'D')}</g>`; }); });
+    d.tl.forEach((e, k) => { const id = d.id+k, on = sel === id; g += `<g class="hit" role="button" tabindex="0" data-te="${id}" aria-label="${e[0]} ${esc(e[1])}" data-tip="${e[0]} ${d.short}|${esc(e[1])}"><circle cx="${X(e[0])}" cy="${y}" r="13" fill="transparent"/>${on ? `<circle cx="${X(e[0])}" cy="${y}" r="11" fill="none" stroke="var(--blue)" stroke-width="2.5"/>` : ''}${evShape(whenCls(e), X(e[0]), y, 5.5)}</g>`; }); });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
 }
 
