@@ -327,7 +327,7 @@ h1:focus,h2:focus{outline:none}
 @media(max-width:1000px){.mx .cell:not(:empty)::before{content:attr(data-im);display:block;font-size:14px;color:var(--mute);padding-top:14px}}
 
 /* 滑桿、連線圖例、成熟度環、趨勢線 */
-input[type=range]{-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;cursor:pointer;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:var(--rule)}input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--rule)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--navy);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--navy);transition:transform var(--t1)}input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--navy);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--navy)}
 input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
